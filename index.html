@@ -10,9 +10,9 @@
   <style>
     :root {
       --bg-void: #070a0f;
-      --glass-bg: rgba(11, 16, 26, 0.78);
-      --glass-card: rgba(14, 21, 34, 0.82);
-      --glass-sub: rgba(8, 13, 22, 0.72);
+      --glass-bg: rgba(11, 16, 26, 0.72);
+      --glass-card: rgba(14, 21, 34, 0.76);
+      --glass-sub: rgba(8, 13, 22, 0.68);
       --border-cyan: rgba(56, 226, 255, 0.28);
       --border-gold: rgba(217, 179, 98, 0.36);
       --cyan: #38e2ff;
@@ -42,13 +42,16 @@
       position: relative;
     }
 
-    /* Fondo fijo Endless | ARENA */
+    /* Fondo fijo Endless | ARENA — más visible y encuadrado completo */
     .bg-layer {
       position: fixed;
       inset: 0;
       z-index: -2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background:
-        radial-gradient(circle at 50% 42%, rgba(28, 175, 214, 0.18) 0%, rgba(12, 18, 28, 0.72) 52%, rgba(5, 8, 13, 0.96) 100%);
+        radial-gradient(circle at 50% 48%, rgba(28, 175, 214, 0.24) 0%, rgba(12, 18, 28, 0.78) 58%, rgba(5, 8, 13, 0.98) 100%);
       overflow: hidden;
     }
 
@@ -56,10 +59,12 @@
     .bg-layer svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      max-width: 100vw;
+      max-height: 100vh;
+      object-fit: contain;
       object-position: center center;
-      opacity: 0.42;
-      filter: saturate(1.12) contrast(1.06);
+      opacity: 0.74;
+      filter: saturate(1.15) contrast(1.06);
       display: block;
     }
 
@@ -68,7 +73,7 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(180deg, rgba(6, 9, 15, 0.78) 0%, rgba(6, 9, 15, 0.48) 45%, rgba(6, 9, 15, 0.88) 100%);
+        radial-gradient(circle at 50% 50%, rgba(6, 9, 15, 0.18) 0%, rgba(6, 9, 15, 0.62) 78%, rgba(6, 9, 15, 0.85) 100%);
       pointer-events: none;
     }
 
@@ -218,8 +223,8 @@
       gap: 0.75rem;
       background: var(--glass-bg);
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 16px;
       padding: 0.75rem 1.1rem;
       margin-bottom: 1.25rem;
@@ -291,8 +296,8 @@
       text-align: center;
       background: var(--glass-bg);
       border: 1px solid var(--border-cyan);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 20px;
       padding: 1.65rem 1.25rem;
       margin-bottom: 1.35rem;
@@ -360,8 +365,8 @@
     .card {
       background: var(--glass-card);
       border: 1px solid var(--border-cyan);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 18px;
       padding: 1.25rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -700,10 +705,10 @@
     .result-panel {
       position: sticky;
       top: 1rem;
-      background: linear-gradient(165deg, rgba(13, 22, 36, 0.9), rgba(8, 12, 22, 0.92));
+      background: linear-gradient(165deg, rgba(13, 22, 36, 0.84), rgba(8, 12, 22, 0.86));
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: 20px;
       padding: 1.4rem;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 226, 255, 0.1);
@@ -866,8 +871,8 @@
       margin-top: 1.5rem;
       background: var(--glass-bg);
       border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 20px;
       padding: 1.45rem;
     }
@@ -955,7 +960,7 @@
   <!-- FONDO ENDLESS | ARENA -->
   <div class="bg-layer" id="bgContainer">
     <img id="bgImage" src="assets/fondo.jpg" alt="Endless Arena" onerror="this.style.display='none'; document.getElementById('bgFallbackSvg').style.display='block';" />
-    <svg id="bgFallbackSvg" style="display:none;" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <svg id="bgFallbackSvg" style="display:none;" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="bgGlow" cx="50%" cy="46%" r="48%">
           <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
@@ -1025,13 +1030,6 @@
       passInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') unlock();
       });
-
-      window.lockCalculator = function () {
-        document.body.classList.add('locked');
-        lockScreen.classList.remove('hidden');
-        lockError.textContent = '';
-        setTimeout(function () { passInput.focus(); }, 50);
-      };
     })();
   </script>
 
@@ -1045,7 +1043,6 @@
       <div class="topbar-actions">
         <button type="button" class="btn-pill active" id="btnLangEs" onclick="setLang('es')">ES</button>
         <button type="button" class="btn-pill" id="btnLangEn" onclick="setLang('en')">EN</button>
-        <button type="button" class="btn-pill" onclick="window.lockCalculator()" id="btnLock">🔒 Bloquear</button>
       </div>
     </div>
 
@@ -1222,7 +1219,7 @@
           <p class="helper-note" data-i18n="gearNote">Cada pieza aporta de 0% a 8% (paso 0,1%). Las 6 piezas se suman en un único divisor multiplicativo.</p>
         </section>
 
-        <!-- 05 MASCOTAS -->
+        <!-- 05 MASCOTAS (Sirena Marina | Dragón | Sirena Mutante | Dragón Mutante) -->
         <section class="card">
           <div class="card-header">
             <div class="card-title-group">
@@ -1246,20 +1243,6 @@
               <div class="check-pill">✓</div>
             </div>
 
-            <div class="pet-toggle" data-pet="mutantMermaid" onclick="togglePet('mutantMermaid', this)">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/mutant_mermaid.png" alt="Sirena Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4c1d95" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fde68a"/><path d="M16 32 Q32 12 48 32" fill="#facc15"/><polygon points="24,18 32,10 40,18" fill="#38bdf8"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petMutantMermaid">Sirena Mutante</div>
-                  <div class="pet-bonus">+30%</div>
-                </div>
-              </div>
-              <div class="check-pill">✓</div>
-            </div>
-
             <div class="pet-toggle" data-pet="dragon" onclick="togglePet('dragon', this)">
               <div class="pet-info">
                 <div class="item-icon round">
@@ -1269,6 +1252,20 @@
                 <div>
                   <div class="pet-name" data-i18n="petDragon">Dragón</div>
                   <div class="pet-bonus">+25%</div>
+                </div>
+              </div>
+              <div class="check-pill">✓</div>
+            </div>
+
+            <div class="pet-toggle" data-pet="mutantMermaid" onclick="togglePet('mutantMermaid', this)">
+              <div class="pet-info">
+                <div class="item-icon round">
+                  <img src="assets/mutant_mermaid.png" alt="Sirena Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4c1d95" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fde68a"/><path d="M16 32 Q32 12 48 32" fill="#facc15"/><polygon points="24,18 32,10 40,18" fill="#38bdf8"/></svg>
+                </div>
+                <div>
+                  <div class="pet-name" data-i18n="petMutantMermaid">Sirena Mutante</div>
+                  <div class="pet-bonus">+30%</div>
                 </div>
               </div>
               <div class="check-pill">✓</div>
@@ -1504,7 +1501,6 @@
         mathCardTitle: 'Intervalos de 200 ms y multiplicadores',
         mathP1: 'El valor 0 ms es matemáticamente imposible; el tope mínimo real es <strong>200 ms</strong> (luego 400 ms, 600 ms, etc.). Un héroe con 1500 ms base sin mejoras ataca en 1,6 s, 3,2 s y 4,8 s.',
         mathP2: 'Las mejoras no se suman entre sí, se multiplican como divisores independientes: tres mejoras de 20%, 35% y 55% equivalen a <strong>1,20 × 1,35 × 1,55 = ×2,511</strong> (y no a 20% + 35% + 55%).',
-        lockBtn: '🔒 Bloquear',
         capReached: '¡Tope óptimo alcanzado (≤ 200 ms)!',
         nextTick: 'Faltan {diff} ms reales para bajar al siguiente salto'
       },
@@ -1561,7 +1557,6 @@
         mathCardTitle: '200 ms Intervals & Multipliers',
         mathP1: '0 ms is mathematically impossible; the real minimum cap is <strong>200 ms</strong> (then 400 ms, 600 ms, etc.). A base 1500 ms hero with no buffs attacks at 1.6s, 3.2s, and 4.8s.',
         mathP2: 'Buffs do not add together—they multiply as independent divisors: three buffs of 20%, 35%, and 55% equal <strong>1.20 × 1.35 × 1.55 = ×2.511</strong> (not 20% + 35% + 55%).',
-        lockBtn: '🔒 Lock',
         capReached: 'Optimal cap reached (≤ 200 ms)!',
         nextTick: '{diff} ms raw reduction needed for next tick'
       }
@@ -1571,8 +1566,8 @@
     const state = {
       pets: {
         mermaid: false,
-        mutantMermaid: false,
         dragon: false,
+        mutantMermaid: false,
         mutantDragon: false
       },
       catNormal: 0,
@@ -1609,7 +1604,6 @@
       document.documentElement.lang = lang;
       document.getElementById('btnLangEs').classList.toggle('active', lang === 'es');
       document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
-      document.getElementById('btnLock').textContent = I18N[lang].lockBtn;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -1694,8 +1688,8 @@
       }
 
       if (state.pets.mermaid) addMult(t.petMermaid, 30);
-      if (state.pets.mutantMermaid) addMult(t.petMutantMermaid, 30);
       if (state.pets.dragon) addMult(t.petDragon, 25);
+      if (state.pets.mutantMermaid) addMult(t.petMutantMermaid, 30);
       if (state.pets.mutantDragon) addMult(t.petMutantDragon, 25);
       if (state.catNormal > 0) addMult(`${t.petNightCat} (${t.lvlPrefix} ${state.catNormal})`, DATA.cat[state.catNormal]);
       if (state.catMutant > 0) addMult(`${t.petMutantNightCat} (${t.lvlPrefix} ${state.catMutant})`, DATA.cat[state.catMutant]);
