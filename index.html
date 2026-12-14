@@ -367,12 +367,6 @@
       align-items: start;
     }
 
-    @media (max-width: 940px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .cards-stack {
       display: flex;
       flex-direction: column;
@@ -1147,6 +1141,258 @@
       color: #fff;
     }
 
+    /* Barra superior móvil en vivo (oculta en escritorio) */
+    .mobile-live-bar {
+      display: none;
+    }
+
+    /* Mantener el panel de resultados como columna lateral fija al lado derecho en celulares */
+    @media (max-width: 940px) {
+      .app-shell {
+        padding: 0.75rem 0.55rem 2.5rem;
+      }
+
+      .main-grid {
+        grid-template-columns: minmax(0, 1.32fr) minmax(138px, 0.92fr);
+        gap: 0.6rem;
+        align-items: start;
+      }
+
+      .cards-stack {
+        gap: 0.75rem;
+        min-width: 0;
+      }
+
+      .card {
+        padding: 0.85rem 0.75rem;
+        border-radius: 14px;
+      }
+
+      .card-header {
+        margin-bottom: 0.7rem;
+        padding-bottom: 0.55rem;
+        gap: 0.4rem;
+      }
+
+      .card-title-group {
+        gap: 0.45rem;
+      }
+
+      .step-num {
+        font-size: 0.64rem;
+        padding: 0.2rem 0.42rem;
+      }
+
+      .card-title {
+        font-size: 0.88rem;
+        line-height: 1.25;
+      }
+
+      .item-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+
+      .field-grid-3,
+      .field-grid-2,
+      .base-layout,
+      .pets-grid,
+      .gear-grid {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+      }
+
+      .speed-dial-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.35rem;
+      }
+
+      .speed-node {
+        padding: 0.5rem 0.25rem;
+      }
+
+      .speed-val {
+        font-size: 0.7rem;
+      }
+
+      .speed-tag {
+        font-size: 0.56rem;
+      }
+
+      .gear-item {
+        padding: 0.42rem 0.5rem;
+        gap: 0.35rem;
+      }
+
+      .gear-item label {
+        font-size: 0.72rem;
+        white-space: normal;
+      }
+
+      .gear-item input[type="number"] {
+        width: 58px;
+        padding: 0.35rem 0.4rem;
+        font-size: 0.74rem;
+      }
+
+      .pet-toggle,
+      .cat-box {
+        padding: 0.48rem 0.52rem;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .pet-info {
+        gap: 0.4rem;
+        min-width: 0;
+      }
+
+      .pet-name {
+        font-size: 0.74rem;
+        line-height: 1.2;
+      }
+
+      .pet-bonus {
+        font-size: 0.68rem;
+      }
+
+      .step-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 0.78rem;
+      }
+
+      .step-val {
+        min-width: 44px;
+        font-size: 0.68rem;
+      }
+
+      .result-panel {
+        position: sticky;
+        top: 0.5rem;
+        padding: 0.8rem 0.6rem;
+        border-radius: 15px;
+        min-width: 0;
+      }
+
+      .result-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.3rem;
+      }
+
+      .result-main {
+        padding: 0.55rem 0.25rem;
+        margin-bottom: 0.6rem;
+        border-radius: 11px;
+      }
+
+      .result-ms {
+        font-size: 1.28rem;
+      }
+
+      .result-unit {
+        font-size: 0.68rem;
+        line-height: 1.25;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .stat-mini {
+        padding: 0.45rem 0.5rem;
+        border-radius: 9px;
+      }
+
+      .stat-mini span {
+        font-size: 0.62rem;
+      }
+
+      .stat-mini strong {
+        font-size: 0.78rem;
+      }
+
+      .threshold-box {
+        padding: 0.5rem;
+        margin-bottom: 0.6rem;
+        border-radius: 10px;
+      }
+
+      .threshold-head {
+        flex-direction: column;
+        gap: 0.15rem;
+        font-size: 0.62rem;
+      }
+
+      .breakdown-title {
+        font-size: 0.65rem;
+      }
+
+      .breakdown-list {
+        max-height: 165px;
+        gap: 0.3rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .breakdown-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.1rem;
+        padding: 0.35rem 0.45rem;
+        font-size: 0.66rem;
+      }
+
+      .breakdown-list li span:last-child {
+        font-size: 0.64rem;
+      }
+
+      .reset-btn {
+        padding: 0.5rem 0.35rem;
+        font-size: 0.7rem;
+      }
+
+      /* Barra compacta de previsualización rápida arriba al desplazarse en móvil */
+      .mobile-live-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        margin: 0 0 0.65rem;
+        padding: 0.5rem 0.7rem;
+        border-radius: 12px;
+        background: rgba(7, 12, 22, 0.94);
+        border: 1px solid var(--border-gold);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      }
+
+      .mobile-live-ms {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--cyan);
+      }
+
+      .mobile-live-meta {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        text-align: right;
+      }
+
+      .mobile-live-meta strong {
+        color: var(--gold);
+        font-family: 'Orbitron', sans-serif;
+      }
+    }
+
     /* Sección de detalle */
     .detail-section {
       margin-top: 1.5rem;
@@ -1369,6 +1615,14 @@
 
       <div class="formula-box" data-i18n="formula">Endless</div>
     </header>
+
+    <!-- BARRA DE PREVISUALIZACIÓN RÁPIDA EN MÓVIL -->
+    <div class="mobile-live-bar" id="mobileLiveBar">
+      <span class="mobile-live-ms" id="mobOutMs">1000 ms</span>
+      <div class="mobile-live-meta">
+        <span id="mobOutRaw">1000.0 ms</span> · <strong id="mobOutMult">×1.000</strong>
+      </div>
+    </div>
 
     <div class="main-grid">
       <!-- COLUMNA IZQUIERDA: CONTROLES -->
@@ -2041,6 +2295,15 @@
       calculate();
     }
 
+    function syncMobileBar(operatingMs, rawMs, totalDivisor) {
+      const mobMs = document.getElementById('mobOutMs');
+      const mobRaw = document.getElementById('mobOutRaw');
+      const mobMult = document.getElementById('mobOutMult');
+      if (mobMs) mobMs.textContent = `${operatingMs} ms`;
+      if (mobRaw) mobRaw.textContent = `${rawMs.toFixed(1)} ms`;
+      if (mobMult) mobMult.textContent = `×${totalDivisor.toFixed(3)}`;
+    }
+
     function calculate() {
       const t = I18N[currentLang];
       const baseAs = Math.max(1, parseFloat(document.getElementById('baseAs').value) || 1000);
@@ -2093,6 +2356,7 @@
       document.getElementById('outAps').textContent = aps.toFixed(2);
       document.getElementById('outRawMs').textContent = `${rawMs.toFixed(1)} ms`;
       document.getElementById('outTotalMult').textContent = `×${totalDivisor.toFixed(3)}`;
+      syncMobileBar(operatingMs, rawMs, totalDivisor);
 
       // Barra hacia el siguiente salto de 200ms
       const bar = document.getElementById('thresholdBar');
