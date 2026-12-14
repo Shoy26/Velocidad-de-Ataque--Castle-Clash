@@ -788,32 +788,70 @@
       color: var(--cyan);
     }
 
-    /* Dotación de equipo */
+    /* Dotación de equipo — consola de ranuras */
+    .gear-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      margin-bottom: 0.75rem;
+      border-radius: 11px;
+      background: rgba(5, 10, 18, 0.85);
+      border: 1px dashed rgba(229, 190, 107, 0.38);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .gear-summary-bar strong {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      font-size: 0.86rem;
+    }
+
     .gear-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
     }
 
     @media (max-width: 560px) {
       .gear-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
       }
     }
 
     .gear-item {
-      background: var(--glass-sub);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: linear-gradient(90deg, rgba(10, 16, 28, 0.88), rgba(6, 11, 20, 0.75));
+      border: 1px solid rgba(56, 226, 255, 0.16);
+      border-left: 3px solid rgba(229, 190, 107, 0.45);
       border-radius: 11px;
-      padding: 0.55rem 0.65rem;
+      padding: 0.5rem 0.7rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .gear-item.active-slot {
+      border-color: rgba(56, 226, 255, 0.45);
+      border-left-color: var(--cyan);
     }
 
     .gear-item label {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
+      font-size: 0.78rem;
+      color: #e2e8f0;
       font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .gear-item input[type="number"] {
+      width: 78px;
+      padding: 0.42rem 0.5rem;
+      text-align: right;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
     }
 
     .helper-note {
@@ -1205,61 +1243,8 @@
     body.custom-cursor-active .lvl-btn,
     body.custom-cursor-active .step-btn,
     body.custom-cursor-active .speed-node,
-    body.custom-cursor-active .lang-flag-btn,
-    body.custom-cursor-active .cursor-choice-btn,
-    body.custom-cursor-active .cursor-upload-label {
+    body.custom-cursor-active .lang-flag-btn {
       cursor: var(--active-pointer, pointer);
-    }
-
-    .cursor-switcher-pill {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      margin: 0.85rem auto 0;
-      padding: 0.35rem 0.6rem;
-      border-radius: 14px;
-      background: rgba(5, 10, 18, 0.86);
-      border: 1px solid rgba(56, 226, 255, 0.25);
-    }
-
-    .cursor-pill-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-right: 0.2rem;
-    }
-
-    .cursor-choice-btn,
-    .cursor-upload-label {
-      padding: 0.28rem 0.65rem;
-      border-radius: 9px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(12, 19, 32, 0.9);
-      color: var(--text-muted);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .cursor-choice-btn:hover,
-    .cursor-upload-label:hover {
-      border-color: var(--cyan);
-      color: #fff;
-    }
-
-    .cursor-choice-btn.active {
-      background: linear-gradient(135deg, rgba(56, 226, 255, 0.24), rgba(229, 190, 107, 0.2));
-      border-color: var(--gold);
-      color: #fff;
-      box-shadow: 0 0 12px rgba(56, 226, 255, 0.2);
     }
 
     footer {
@@ -1381,17 +1366,6 @@
       </div>
       <h1 class="hero-title" data-i18n="title">Calculadora de Velocidad de Ataque</h1>
       <p class="hero-desc" data-i18n="subtitle">Calcula la velocidad de ataque operativa exacta de tu héroe tras aplicar todos los multiplicadores y el redondeo de ticks del juego.</p>
-
-      <div class="cursor-switcher-pill" role="group" aria-label="Selector de cursor">
-        <span class="cursor-pill-label" data-i18n="cursorLabel">Cursor:</span>
-        <button type="button" class="cursor-choice-btn active" data-cursor="dragon" onclick="selectCursorMode('dragon')" data-i18n="curDragon">Dragón Endless</button>
-        <button type="button" class="cursor-choice-btn" data-cursor="crosshair" onclick="selectCursorMode('crosshair')" data-i18n="curCrosshair">Mira Táctica</button>
-        <button type="button" class="cursor-choice-btn" data-cursor="default" onclick="selectCursorMode('default')" data-i18n="curDefault">Sistema</button>
-        <label class="cursor-upload-label" title="Subir imagen propia como cursor">
-          <span data-i18n="curCustom">Elegir imagen…</span>
-          <input type="file" id="customCursorFile" accept="image/*" style="display:none;" onchange="handleCustomCursorUpload(event)" />
-        </label>
-      </div>
 
       <div class="formula-box" data-i18n="formula">VelOperativa = TECHO( VelBase ÷ [(1 + Talento) × (1 + Emblema) × …] ÷ 200 ) × 200</div>
     </header>
@@ -1549,33 +1523,37 @@
               <h2 class="card-title" data-i18n="secGear">Dotación de Equipo</h2>
             </div>
           </div>
+          <div class="gear-summary-bar">
+            <span data-i18n="gearTotalLabel">Aporte acumulado (6 ranuras · máx. 8% c/u):</span>
+            <strong id="gearSumDisplay">+0.0%</strong>
+          </div>
           <div class="gear-grid">
             <div class="gear-item">
-              <label for="gearHelmet" data-i18n="gearHelmet">Casco (%)</label>
+              <label for="gearHelmet" data-i18n="gearHelmet">Casco</label>
               <input type="number" id="gearHelmet" min="0" max="8" step="0.1" value="0" />
             </div>
             <div class="gear-item">
-              <label for="gearArmor" data-i18n="gearArmor">Armadura (%)</label>
-              <input type="number" id="gearArmor" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearWeapons" data-i18n="gearWeapons">Armas (%)</label>
-              <input type="number" id="gearWeapons" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearBoots" data-i18n="gearBoots">Botas (%)</label>
-              <input type="number" id="gearBoots" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearNecklace" data-i18n="gearNecklace">Collar (%)</label>
+              <label for="gearNecklace" data-i18n="gearNecklace">Collar</label>
               <input type="number" id="gearNecklace" min="0" max="8" step="0.1" value="0" />
             </div>
             <div class="gear-item">
-              <label for="gearRing" data-i18n="gearRing">Anillo (%)</label>
+              <label for="gearArmor" data-i18n="gearArmor">Armadura</label>
+              <input type="number" id="gearArmor" min="0" max="8" step="0.1" value="0" />
+            </div>
+            <div class="gear-item">
+              <label for="gearRing" data-i18n="gearRing">Anillo</label>
               <input type="number" id="gearRing" min="0" max="8" step="0.1" value="0" />
             </div>
+            <div class="gear-item">
+              <label for="gearWeapons" data-i18n="gearWeapons">Armas</label>
+              <input type="number" id="gearWeapons" min="0" max="8" step="0.1" value="0" />
+            </div>
+            <div class="gear-item">
+              <label for="gearBoots" data-i18n="gearBoots">Botas</label>
+              <input type="number" id="gearBoots" min="0" max="8" step="0.1" value="0" />
+            </div>
           </div>
-          <p class="helper-note" data-i18n="gearNote">Cada pieza aporta de 0% a 8% (paso 0,1%). Las 6 piezas se suman en un único divisor multiplicativo.</p>
+          <p class="helper-note" data-i18n="gearNote">Las 6 piezas suman su porcentaje dentro de un único multiplicador compartido.</p>
         </section>
 
         <!-- 05 MASCOTAS -->
@@ -1845,13 +1823,14 @@
         furyLabel: 'Encantamiento — Furia desenfrenada',
         pursuitLabel: 'Estilo de Mascota — Golpe de persecución',
         secGear: 'Dotación de Equipo',
-        gearHelmet: 'Casco (%)',
-        gearArmor: 'Armadura (%)',
-        gearWeapons: 'Armas (%)',
-        gearBoots: 'Botas (%)',
-        gearNecklace: 'Collar (%)',
-        gearRing: 'Anillo (%)',
-        gearNote: 'Cada pieza aporta de 0% a 8% (paso 0,1%). Las 6 piezas se suman en un único divisor multiplicativo.',
+        gearTotalLabel: 'Aporte acumulado (6 ranuras · máx. 8% c/u):',
+        gearHelmet: 'Casco',
+        gearArmor: 'Armadura',
+        gearWeapons: 'Armas',
+        gearBoots: 'Botas',
+        gearNecklace: 'Collar',
+        gearRing: 'Anillo',
+        gearNote: 'Las 6 piezas suman su porcentaje dentro de un único multiplicador compartido.',
         secPets: 'Mascotas',
         petMermaid: 'Sirena Marina',
         petMutantMermaid: 'Sirena Mutante',
@@ -1870,11 +1849,6 @@
         multLabel: 'Divisor total',
         breakdownTitle: 'Desglose de multiplicadores',
         resetBtn: 'Reiniciar valores',
-        cursorLabel: 'Cursor:',
-        curDragon: 'Dragón Endless',
-        curCrosshair: 'Mira Táctica',
-        curDefault: 'Sistema',
-        curCustom: 'Elegir imagen…',
         lvlPrefix: 'Nv',
         noBuffs: 'Sin mejoras activas (×1.000)',
         gearBreakdown: 'Dotación de Equipo (suma)',
@@ -1909,13 +1883,14 @@
         furyLabel: 'Enchantment — Unbridled Fury',
         pursuitLabel: 'Pet Flair — Pursuit Strike',
         secGear: 'Gear Endowment',
-        gearHelmet: 'Helmet (%)',
-        gearArmor: 'Armor (%)',
-        gearWeapons: 'Weapons (%)',
-        gearBoots: 'Boots (%)',
-        gearNecklace: 'Necklace (%)',
-        gearRing: 'Ring (%)',
-        gearNote: 'Each slot grants 0%–8% (step 0.1%). All 6 slots sum into a single multiplicative divisor.',
+        gearTotalLabel: 'Accumulated bonus (6 slots · max 8% ea.):',
+        gearHelmet: 'Helmet',
+        gearArmor: 'Armor',
+        gearWeapons: 'Weapons',
+        gearBoots: 'Boots',
+        gearNecklace: 'Necklace',
+        gearRing: 'Ring',
+        gearNote: 'All 6 pieces combine into a single shared multiplicative bonus.',
         secPets: 'Pets',
         petMermaid: 'Marine Mermaid',
         petMutantMermaid: 'Mutant Mermaid',
@@ -1934,11 +1909,6 @@
         multLabel: 'Total divisor',
         breakdownTitle: 'Multiplier Breakdown',
         resetBtn: 'Reset all values',
-        cursorLabel: 'Cursor:',
-        curDragon: 'Endless Dragon',
-        curCrosshair: 'Tactical Crosshair',
-        curDefault: 'System',
-        curCustom: 'Choose image…',
         lvlPrefix: 'Lv',
         noBuffs: 'No active buffs (×1.000)',
         gearBreakdown: 'Gear Endowment (sum)',
@@ -2088,12 +2058,16 @@
       addMult(`${t.furyLabel} (${LEVELS.fury}/10)`, DATA.fury[LEVELS.fury]);
       addMult(`${t.pursuitLabel} (${LEVELS.pursuit}/10)`, DATA.pursuit[LEVELS.pursuit]);
 
-      const gearIds = ['gearHelmet', 'gearArmor', 'gearWeapons', 'gearBoots', 'gearNecklace', 'gearRing'];
+      const gearIds = ['gearHelmet', 'gearNecklace', 'gearArmor', 'gearRing', 'gearWeapons', 'gearBoots'];
       let gearSum = 0;
       gearIds.forEach(id => {
-        const val = Math.max(0, Math.min(8, parseFloat(document.getElementById(id).value) || 0));
+        const el = document.getElementById(id);
+        const val = Math.max(0, Math.min(8, parseFloat(el.value) || 0));
+        el.closest('.gear-item')?.classList.toggle('active-slot', val > 0);
         gearSum += val;
       });
+      const gearSumEl = document.getElementById('gearSumDisplay');
+      if (gearSumEl) gearSumEl.textContent = `+${gearSum.toFixed(1)}%`;
       if (gearSum > 0) {
         addMult(t.gearBreakdown, Number(gearSum.toFixed(1)));
       }
@@ -2198,7 +2172,7 @@
     });
 
 
-    // Selector de cursor en vivo (usa assets/cursor.png escalado a 40x40 para máxima compatibilidad)
+    // Cursor directo Dragón Endless (assets/cursor.png escalado a 40x40, sin selector)
     const FALLBACK_DRAGON_CURSOR = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
         <polygon points="3,3 31,15 18,18 15,31" fill="#14b8a6" stroke="#facc15" stroke-width="2.4" stroke-linejoin="round"/>
@@ -2206,90 +2180,31 @@
       </svg>`
     );
 
-    let currentCursorMode = 'dragon';
-    let cachedDragonDataUrl = null;
-
-    function scaleImageToCursorDataUrl(img, size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, size, size);
-      ctx.drawImage(img, 0, 0, size, size);
-      return canvas.toDataURL('image/png');
-    }
-
-    function applyCursorDataUrl(dataUrl) {
+    (function initEndlessDragonCursor() {
       const root = document.documentElement;
       document.body.classList.add('custom-cursor-active');
-      root.style.setProperty('--active-cursor', `url("${dataUrl}") 2 2, auto`);
-      root.style.setProperty('--active-pointer', `url("${dataUrl}") 2 2, pointer`);
-    }
+      root.style.setProperty('--active-cursor', `url("${FALLBACK_DRAGON_CURSOR}") 2 2, auto`);
+      root.style.setProperty('--active-pointer', `url("${FALLBACK_DRAGON_CURSOR}") 2 2, pointer`);
 
-    function selectCursorMode(mode) {
-      currentCursorMode = mode;
-      document.querySelectorAll('.cursor-choice-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.cursor === mode);
-      });
-
-      const root = document.documentElement;
-      if (mode === 'default') {
-        document.body.classList.remove('custom-cursor-active');
-        root.style.removeProperty('--active-cursor');
-        root.style.removeProperty('--active-pointer');
-        return;
-      }
-
-      if (mode === 'crosshair') {
-        document.body.classList.add('custom-cursor-active');
-        root.style.setProperty('--active-cursor', 'crosshair');
-        root.style.setProperty('--active-pointer', 'pointer');
-        return;
-      }
-
-      if (cachedDragonDataUrl) {
-        applyCursorDataUrl(cachedDragonDataUrl);
-        return;
-      }
-
-      const testImg = new Image();
-      testImg.onload = function () {
-        if (currentCursorMode === 'dragon') {
-          try {
-            cachedDragonDataUrl = scaleImageToCursorDataUrl(testImg, 40);
-            applyCursorDataUrl(cachedDragonDataUrl);
-          } catch (e) {
-            root.style.setProperty('--active-cursor', `url("assets/cursor.png") 2 2, url("${FALLBACK_DRAGON_CURSOR}") 2 2, auto`);
-            root.style.setProperty('--active-pointer', `url("assets/cursor.png") 2 2, pointer`);
-          }
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 40;
+          canvas.height = 40;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, 40, 40);
+          ctx.drawImage(img, 0, 0, 40, 40);
+          const dataUrl = canvas.toDataURL('image/png');
+          root.style.setProperty('--active-cursor', `url("${dataUrl}") 2 2, auto`);
+          root.style.setProperty('--active-pointer', `url("${dataUrl}") 2 2, pointer`);
+        } catch (e) {
+          root.style.setProperty('--active-cursor', `url("assets/cursor.png") 2 2, url("${FALLBACK_DRAGON_CURSOR}") 2 2, auto`);
+          root.style.setProperty('--active-pointer', `url("assets/cursor.png") 2 2, pointer`);
         }
       };
-      testImg.onerror = function () {
-        if (currentCursorMode === 'dragon') {
-          applyCursorDataUrl(FALLBACK_DRAGON_CURSOR);
-        }
-      };
-      testImg.src = 'assets/cursor.png';
-    }
-
-    function handleCustomCursorUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onload = function () {
-          const scaledUrl = scaleImageToCursorDataUrl(img, 40);
-          currentCursorMode = 'custom';
-          document.querySelectorAll('.cursor-choice-btn').forEach(btn => btn.classList.remove('active'));
-          applyCursorDataUrl(scaledUrl);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    selectCursorMode('dragon');
+      img.src = 'assets/cursor.png';
+    })();
 
     // Inicialización
     renderLevelWidgets();
