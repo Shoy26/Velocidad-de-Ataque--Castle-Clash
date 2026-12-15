@@ -3,2318 +3,649 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Endless | ARENA — Calculadora de Velocidad de Ataque</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>Calculadora de Velocidad de Ataque | Endless</title>
   <style>
     :root {
-      --bg-void: #070a0f;
-      --glass-bg: rgba(11, 16, 26, 0.78);
-      --glass-card: rgba(14, 21, 34, 0.84);
-      --glass-sub: rgba(8, 13, 22, 0.76);
-      --border-cyan: rgba(56, 226, 255, 0.28);
-      --border-gold: rgba(217, 179, 98, 0.36);
-      --cyan: #38e2ff;
-      --cyan-soft: rgba(56, 226, 255, 0.14);
-      --gold: #e5be6b;
-      --gold-soft: rgba(229, 190, 107, 0.16);
-      --violet: #a855f7;
+      --bg-main: #0b0f17;
+      --bg-card: #121826;
+      --bg-input: #0e131f;
+      --border-subtle: #232d42;
+      --border-gold: #c89b3c;
+      --gold-bright: #f5c242;
+      --gold-dim: #9e7b2f;
+      --cyan-accent: #38bdf8;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --danger: #f87171;
-      --success: #34d399;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-void);
+      background-color: var(--bg-main);
       color: var(--text-main);
-      min-height: 100vh;
+      padding: 20px 14px 60px;
       line-height: 1.5;
-      overflow-x: hidden;
-      position: relative;
     }
 
-    /* Fondo fijo Endless | ARENA */
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(28, 175, 214, 0.24) 0%, rgba(12, 18, 28, 0.78) 58%, rgba(5, 8, 13, 0.98) 100%);
-      overflow: hidden;
-    }
-
-    .bg-layer img,
-    .bg-layer svg {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
-      object-fit: contain;
-      object-position: center center;
-      opacity: 0.74;
-      filter: saturate(1.15) contrast(1.06);
-      display: block;
-    }
-
-    .bg-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(6, 9, 15, 0.18) 0%, rgba(6, 9, 15, 0.62) 78%, rgba(6, 9, 15, 0.85) 100%);
-      pointer-events: none;
-    }
-
-    /* Pantalla de bloqueo ENDLESS */
-    #lockScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: rgba(4, 7, 12, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    #lockScreen.hidden {
-      display: none !important;
-    }
-
-    .lock-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(160deg, rgba(16, 24, 38, 0.94), rgba(9, 13, 22, 0.96));
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 226, 255, 0.14);
-      border-radius: 20px;
-      padding: 2rem 1.75rem;
-      text-align: center;
-    }
-
-    .lock-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      background: var(--cyan-soft);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .lock-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #ffffff 10%, var(--cyan) 55%, var(--gold) 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.45rem;
-    }
-
-    .lock-sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .lock-input {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-cyan);
-      background: rgba(5, 9, 16, 0.9);
-      color: #fff;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.16em;
-      text-align: center;
-      text-transform: uppercase;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      margin-bottom: 0.85rem;
-    }
-
-    .lock-input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 226, 255, 0.2);
-    }
-
-    .lock-btn {
-      width: 100%;
-      padding: 0.85rem 1.25rem;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22d3ee 0%, #0284c7 55%, #1d4ed8 100%);
-      color: #041019;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.15s, filter 0.2s;
-    }
-
-    .lock-btn:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .lock-error {
-      margin-top: 0.75rem;
-      min-height: 1.25rem;
-      font-size: 0.82rem;
-      color: var(--danger);
-      font-weight: 500;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-7px); }
-      40%, 80% { transform: translateX(7px); }
-    }
-
-    .shake {
-      animation: shake 0.32s ease-in-out;
-    }
-
-    /* Contenedor principal */
-    .app-shell {
-      max-width: 1180px;
+    .container {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 1.25rem 1rem 3rem;
-      transition: filter 0.25s ease;
     }
 
-    body.locked .app-shell {
-      filter: blur(10px);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* Cabecera con selector de idioma flotante en esquina superior */
-    .hero-header {
-      position: relative;
-      text-align: center;
-      background: var(--glass-bg);
-      border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 22px;
-      padding: 1.75rem 1.35rem 1.65rem;
-      margin-bottom: 1.35rem;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-    }
-
-    /* Interruptor de idioma con banderas de España e Inglaterra en la esquina superior derecha */
-    .lang-dock {
-      position: absolute;
-      top: 1rem;
-      right: 1.1rem;
-      display: inline-flex;
-      align-items: center;
-      padding: 0.24rem;
-      border-radius: 14px;
-      background: rgba(5, 9, 17, 0.88);
-      border: 1px solid var(--border-cyan);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
-      gap: 0.25rem;
-      z-index: 5;
-    }
-
-    .lang-flag-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      padding: 0.36rem 0.68rem;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .lang-flag-btn:hover {
-      color: #fff;
-      background: rgba(56, 226, 255, 0.1);
-    }
-
-    .lang-flag-btn.active {
-      background: linear-gradient(135deg, rgba(56, 226, 255, 0.24), rgba(229, 190, 107, 0.22));
-      border-color: var(--gold);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(56, 226, 255, 0.22);
-      transform: translateY(-1px);
-    }
-
-    .flag-badge {
-      width: 22px;
-      height: 15px;
-      border-radius: 3px;
-      overflow: hidden;
-      display: inline-flex;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      flex-shrink: 0;
-    }
-
-    .flag-badge svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .brand-ribbon {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(7, 12, 22, 0.85);
-      border: 1px solid var(--border-gold);
-      margin-bottom: 0.65rem;
-    }
-
-    .brand-gem {
-      width: 9px;
-      height: 9px;
-      transform: rotate(45deg);
-      background: linear-gradient(135deg, var(--cyan), var(--gold));
-      box-shadow: 0 0 10px var(--cyan);
-    }
-
-    .hero-kicker {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .hero-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-      font-weight: 800;
-      background: linear-gradient(90deg, #ffffff 5%, var(--cyan) 52%, var(--gold) 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.45rem;
-    }
-
-    .hero-desc {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      max-width: 680px;
-      margin: 0 auto 1rem;
-    }
-
-    .formula-box {
-      display: inline-block;
-      padding: 0.6rem 1.1rem;
-      border-radius: 12px;
-      background: rgba(5, 10, 18, 0.85);
-      border: 1px solid var(--border-gold);
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(0.72rem, 1.5vw, 0.84rem);
-      color: var(--cyan);
-      letter-spacing: 0.03em;
-    }
-
-    .formula-box:empty {
-      display: none;
-    }
-
-    @media (max-width: 640px) {
-      .hero-header {
-        padding-top: 3.4rem;
-      }
-      .lang-dock {
-        top: 0.75rem;
-        right: 0.75rem;
-      }
-    }
-
-    /* Layout principal en dos columnas (escritorio) */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .cards-stack {
+    /* Header & Language Switcher */
+    header {
       display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-      min-width: 0;
-    }
-
-    .card {
-      background: var(--glass-card);
-      border: 1px solid var(--border-cyan);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 1.25rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.2s;
-      min-width: 0;
-    }
-
-    .card:hover {
-      border-color: rgba(229, 190, 107, 0.45);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
-
-    .card-title-group {
-      display: flex;
       align-items: center;
-      gap: 0.75rem;
-      min-width: 0;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .step-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid var(--border-gold);
-      padding: 0.25rem 0.55rem;
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--gold-bright);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .lang-switch {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    .card-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    /* Iconos y retratos */
-    .icon-row {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .item-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(6, 11, 20, 0.9);
-      border: 1px solid var(--border-gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
-    .item-icon.round {
-      border-radius: 50%;
-    }
-
-    .item-icon img,
-    .item-icon svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Controles */
-    .field-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.85rem;
-    }
-
-    .field-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-
-    @media (max-width: 680px) {
-      .field-grid-3,
-      .field-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .control-box {
-      background: var(--glass-sub);
-      border: 1px solid rgba(56, 226, 255, 0.16);
-      border-radius: 12px;
-      padding: 0.75rem;
-      transition: border-color 0.25s, box-shadow 0.25s;
-      min-width: 0;
-    }
-
-    .control-box.has-value {
-      border-color: rgba(56, 226, 255, 0.48);
-      box-shadow: inset 0 0 18px rgba(56, 226, 255, 0.08);
-    }
-
-    .control-label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--gold);
-      margin-bottom: 0.45rem;
-    }
-
-    .mini-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      overflow: hidden;
-      border: 1px solid var(--border-gold);
-      flex-shrink: 0;
-      background: #060b14;
-    }
-
-    .mini-icon img,
-    .mini-icon svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    input[type="number"] {
-      width: 100%;
-      padding: 0.58rem 0.7rem;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 226, 255, 0.25);
-      background: rgba(5, 9, 17, 0.92);
-      color: #f8fafc;
-      font-size: 0.88rem;
-      font-weight: 500;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input[type="number"]:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(56, 226, 255, 0.18);
-    }
-
-    /* 01: Selector táctico creativo de velocidad base (1000 / 1200 / 1400 ms) */
-    .base-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.45fr;
-      gap: 0.85rem;
-      align-items: stretch;
-    }
-
-    @media (max-width: 680px) {
-      .base-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .speed-dial-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.55rem;
-    }
-
-    .speed-node {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.65rem 0.45rem;
-      border-radius: 12px;
-      border: 1px solid rgba(56, 226, 255, 0.24);
-      background: radial-gradient(circle at 50% 0%, rgba(56, 226, 255, 0.08), rgba(6, 11, 20, 0.94));
+    .lang-btn {
+      background: transparent;
+      border: none;
       color: var(--text-muted);
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.25s, color 0.2s;
-    }
-
-    .speed-node::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(56, 226, 255, 0.22) 50%, transparent 80%);
-      transform: translateX(-120%);
-      transition: transform 0.55s ease;
-    }
-
-    .speed-node:hover {
-      border-color: var(--cyan);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    .speed-node:hover::before {
-      transform: translateX(120%);
-    }
-
-    .speed-node.active {
-      border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(56, 226, 255, 0.22), rgba(229, 190, 107, 0.18));
-      color: #fff;
-      box-shadow: 0 0 20px rgba(56, 226, 255, 0.24), inset 0 0 12px rgba(229, 190, 107, 0.18);
-      transform: translateY(-2px);
-    }
-
-    .speed-val {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
-
-    .speed-node.active .speed-val {
-      color: var(--cyan);
-      text-shadow: 0 0 10px rgba(56, 226, 255, 0.5);
-    }
-
-    .speed-ticks {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .speed-ticks i {
-      display: block;
-      width: 7px;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(148, 163, 184, 0.3);
-      transition: background 0.2s, box-shadow 0.2s;
-    }
-
-    .speed-node.active .speed-ticks i.lit {
-      background: var(--gold);
-      box-shadow: 0 0 6px var(--gold);
-    }
-
-    .speed-tag {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       font-weight: 700;
-      opacity: 0.85;
-    }
-
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(56, 226, 255, 0.55); }
-      100% { box-shadow: 0 0 0 12px rgba(56, 226, 255, 0); }
-    }
-
-    .pulse-once {
-      animation: pulseRing 0.45s ease-out;
-    }
-
-    /* Selector interactivo de niveles (Stepper + Barra de energía + Chips rápidos) */
-    .lvl-widget {
-      display: flex;
-      flex-direction: column;
-      gap: 0.48rem;
-      background: rgba(5, 9, 17, 0.88);
-      border: 1px solid rgba(56, 226, 255, 0.22);
-      border-radius: 11px;
-      padding: 0.55rem 0.65rem;
-    }
-
-    .lvl-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-
-    .lvl-stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .lvl-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: 1px solid rgba(56, 226, 255, 0.35);
-      background: rgba(12, 20, 34, 0.95);
-      color: var(--cyan);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lvl-btn:hover {
-      background: var(--cyan);
-      color: #041019;
-      transform: scale(1.06);
-    }
-
-    .lvl-btn:active {
-      transform: scale(0.95);
-    }
-
-    .lvl-readout {
-      min-width: 54px;
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .lvl-bonus-pill {
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--text-muted);
-      border: 1px solid rgba(148, 163, 184, 0.2);
       transition: all 0.2s ease;
     }
 
-    .lvl-bonus-pill.lit {
-      background: linear-gradient(135deg, rgba(56, 226, 255, 0.22), rgba(229, 190, 107, 0.22));
-      color: var(--cyan);
-      border-color: var(--gold);
-      box-shadow: 0 0 10px rgba(56, 226, 255, 0.2);
+    .lang-btn.active {
+      background: var(--gold-bright);
+      color: #0b0f17;
     }
 
-    .lvl-pips {
-      display: grid;
-      gap: 3px;
-      cursor: pointer;
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
-    .lvl-pip {
-      height: 7px;
-      border-radius: 3px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
-    }
-
-    .lvl-pip:hover {
-      transform: scaleY(1.35);
-      border-color: var(--cyan);
-    }
-
-    .lvl-pip.filled {
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      border-color: transparent;
-      box-shadow: 0 0 6px rgba(56, 226, 255, 0.45);
-    }
-
-    .lvl-quick-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.3rem;
-    }
-
-    .lvl-chip {
-      flex: 1;
-      padding: 0.24rem 0.25rem;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      background: rgba(10, 16, 28, 0.85);
-      color: var(--text-muted);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.66rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .lvl-chip:hover {
-      border-color: var(--cyan);
-      color: #fff;
-    }
-
-    .lvl-chip.active {
-      background: rgba(56, 226, 255, 0.2);
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    /* Dotación de equipo — consola de ranuras */
-    .gear-summary-bar {
+    .section-title {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.55rem 0.8rem;
-      margin-bottom: 0.75rem;
-      border-radius: 11px;
-      background: rgba(5, 10, 18, 0.85);
-      border: 1px dashed rgba(229, 190, 107, 0.38);
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 16px;
     }
 
-    .gear-summary-bar strong {
-      font-family: 'Orbitron', sans-serif;
-      color: var(--gold);
-      font-size: 0.86rem;
-      flex-shrink: 0;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(200, 155, 60, 0.15);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 10px;
     }
 
-    .gear-grid {
+    /* Botón ? llamativo en el encabezado de Dotación */
+    .endow-help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 25px;
+      margin-left: 10px;
+      border-radius: 50%;
+      border: 1.5px solid #f5c242;
+      background: radial-gradient(circle at 30% 30%, #ffd966, #d4941a);
+      color: #141824;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 194, 66, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: helpPulse 2.2s infinite;
+      vertical-align: middle;
+    }
+
+    .endow-help-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 18px rgba(255, 217, 102, 0.95);
+    }
+
+    @keyframes helpPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(245, 194, 66, 0.45); }
+      50% { box-shadow: 0 0 16px rgba(255, 217, 102, 0.95); }
+    }
+
+    /* Grid Inputs */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.6rem;
+      gap: 12px;
     }
 
-    @media (max-width: 560px) {
-      .gear-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
       }
     }
 
-    .gear-item {
+    .field-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-dim);
+      border-radius: 10px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      background: linear-gradient(90deg, rgba(10, 16, 28, 0.88), rgba(6, 11, 20, 0.75));
-      border: 1px solid rgba(56, 226, 255, 0.16);
-      border-left: 3px solid rgba(229, 190, 107, 0.45);
-      border-radius: 11px;
-      padding: 0.5rem 0.65rem;
-      transition: border-color 0.2s, transform 0.15s;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .gear-item.active-slot {
-      border-color: rgba(56, 226, 255, 0.45);
-      border-left-color: var(--cyan);
+    .field-box:focus-within {
+      border-color: var(--cyan-accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
     }
 
-    .gear-item label {
-      font-size: 0.78rem;
-      color: #e2e8f0;
+    .field-box label {
+      font-size: 0.92rem;
       font-weight: 600;
+      color: var(--text-main);
     }
 
-    .gear-item input[type="number"] {
-      width: 72px;
-      padding: 0.42rem 0.45rem;
-      text-align: right;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.8rem;
+    .field-box input,
+    .field-box select {
+      width: 95px;
+      background: #161e2e;
+      border: 1px solid #2c3852;
+      border-radius: 7px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      text-align: center;
+      outline: none;
+    }
+
+    .field-box select {
+      width: 145px;
+      text-align: left;
+    }
+
+    .summary-banner {
+      background: rgba(14, 19, 31, 0.85);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .summary-banner strong {
+      color: var(--gold-bright);
+      font-size: 1.05rem;
     }
 
     .helper-note {
-      margin-top: 0.65rem;
-      font-size: 0.79rem;
+      margin-top: 12px;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
-    /* Mascotas */
-    .pets-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.7rem;
+    /* Results Box */
+    .results-card {
+      background: linear-gradient(145deg, #141c2e 0%, #0f1522 100%);
+      border: 1.5px solid var(--border-gold);
     }
 
-    @media (max-width: 620px) {
-      .pets-grid {
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .result-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .pet-toggle {
-      display: flex;
+    .stat-box {
+      background: rgba(11, 15, 23, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .stat-value.highlight {
+      color: var(--cyan-accent);
+    }
+
+    /* Modal de previsualización de la imagen */
+    .guide-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 11, 18, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 13px;
-      background: var(--glass-sub);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .guide-modal-backdrop.open {
+      display: flex;
+    }
+
+    .guide-modal-box {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      background: #141926;
+      border: 1.5px solid #c89b3c;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .guide-modal-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .guide-modal-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #f5c242;
+      background: #1b2234;
+      color: #f5c242;
+      font-size: 20px;
+      font-weight: bold;
       cursor: pointer;
-      transition: all 0.18s ease;
-      user-select: none;
-    }
-
-    .pet-toggle:hover {
-      border-color: var(--cyan);
-    }
-
-    .pet-toggle.active {
-      background: linear-gradient(135deg, rgba(56, 226, 255, 0.18), rgba(229, 190, 107, 0.14));
-      border-color: var(--cyan);
-      box-shadow: 0 0 16px rgba(56, 226, 255, 0.14);
-    }
-
-    .pet-info {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .pet-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-
-    .pet-bonus {
-      font-size: 0.75rem;
-      color: var(--cyan);
-      font-weight: 700;
-    }
-
-    .check-pill {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
-      color: transparent;
-      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
-    .pet-toggle.active .check-pill {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      color: #041019;
-      font-weight: 800;
-    }
-
-    /* Gato nocturno stepper */
-    .cat-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 13px;
-      background: var(--glass-sub);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-    }
-
-    .cat-box.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(56, 226, 255, 0.14));
-      border-color: var(--violet);
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
-
-    .step-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border-cyan);
-      background: rgba(8, 13, 22, 0.95);
-      color: var(--cyan);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .step-btn:hover {
-      background: var(--cyan);
-      color: #041019;
-    }
-
-    .step-val {
-      min-width: 58px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    /* Panel sticky de resultados */
-    .result-panel {
-      position: sticky;
-      top: 1rem;
-      background: linear-gradient(165deg, rgba(13, 22, 36, 0.88), rgba(8, 12, 22, 0.92));
-      border: 1px solid var(--border-gold);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 20px;
-      padding: 1.4rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 226, 255, 0.1);
-      min-width: 0;
-    }
-
-    .result-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-align: center;
-      margin-bottom: 0.4rem;
-    }
-
-    .result-main {
-      text-align: center;
-      padding: 0.85rem 0.5rem;
-      border-radius: 14px;
-      background: rgba(5, 9, 17, 0.75);
-      border: 1px solid var(--border-cyan);
-      margin-bottom: 1rem;
-    }
-
-    .result-ms {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.2rem, 4vw, 3rem);
-      font-weight: 800;
-      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
-    }
-
-    .result-unit {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    .result-unit strong {
-      color: var(--cyan);
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-      margin-bottom: 1rem;
-    }
-
-    .stat-mini {
-      background: rgba(6, 11, 20, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 12px;
-      padding: 0.65rem 0.75rem;
-    }
-
-    .stat-mini span {
-      display: block;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-    }
-
-    .stat-mini strong {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
-      color: #fff;
-    }
-
-    /* Barra de umbral 200ms */
-    .threshold-box {
-      background: rgba(6, 11, 20, 0.78);
-      border: 1px solid rgba(56, 226, 255, 0.2);
-      border-radius: 12px;
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .threshold-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      margin-bottom: 0.45rem;
-    }
-
-    .bar-track {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(30, 41, 59, 0.9);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Desglose */
-    .breakdown-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .breakdown-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      max-height: 240px;
-      overflow-y: auto;
-      margin-bottom: 1rem;
-    }
-
-    .breakdown-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.81rem;
-      padding: 0.42rem 0.65rem;
-      border-radius: 8px;
-      background: rgba(6, 11, 20, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .breakdown-list li span:last-child {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.76rem;
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
-
-    .reset-btn {
-      width: 100%;
-      padding: 0.65rem;
-      border-radius: 11px;
-      border: 1px solid rgba(248, 113, 113, 0.38);
-      background: rgba(127, 29, 29, 0.25);
-      color: #fca5a5;
-      font-weight: 600;
-      font-size: 0.83rem;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .reset-btn:hover {
-      background: rgba(239, 68, 68, 0.28);
-      color: #fff;
-    }
-
-    /* Barra superior móvil en vivo (oculta en escritorio) */
-    .mobile-live-bar {
-      display: none;
-    }
-
-    /* Layout simétrico de 1 columna en celulares y tablets */
-    @media (max-width: 940px) {
-      .app-shell {
-        padding: 0.85rem 0.85rem 2.5rem;
-      }
-
-      .main-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-
-      .card {
-        padding: 1rem;
-        border-radius: 16px;
-      }
-
-      .card-header {
-        flex-wrap: wrap;
-        gap: 0.6rem;
-      }
-
-      .card-title {
-        font-size: 0.98rem;
-      }
-
-      .item-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-      }
-
-      /* El panel de resultados pasa abajo en flujo normal sin apretar ni tapar nada */
-      .result-panel {
-        position: static;
-        padding: 1.15rem;
-        border-radius: 18px;
-      }
-
-      /* Barra compacta fija arriba al hacer scroll en móvil */
-      .mobile-live-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.6rem;
-        position: sticky;
-        top: 0.4rem;
-        z-index: 40;
-        margin: 0 0 0.85rem;
-        padding: 0.6rem 0.85rem;
-        border-radius: 13px;
-        background: rgba(7, 12, 22, 0.95);
-        border: 1px solid var(--border-gold);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
-      }
-
-      .mobile-live-ms {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 1rem;
-        font-weight: 800;
-        color: var(--cyan);
-      }
-
-      .mobile-live-meta {
-        font-size: 0.76rem;
-        color: var(--text-muted);
-        text-align: right;
-      }
-
-      .mobile-live-meta strong {
-        color: var(--gold);
-        font-family: 'Orbitron', sans-serif;
-      }
-    }
-
-    /* Sección de detalle */
-    .detail-section {
-      margin-top: 1.5rem;
-      background: var(--glass-bg);
-      border: 1px solid var(--border-gold);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 20px;
-      padding: 1.45rem;
-    }
-
-    .detail-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .detail-header h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      color: #fff;
-    }
-
-    .mode-badge {
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    @media (max-width: 780px) {
-      .detail-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .detail-card {
-      background: var(--glass-sub);
-      border: 1px solid rgba(56, 226, 255, 0.2);
-      border-radius: 14px;
-      padding: 1.05rem;
-    }
-
-    .detail-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 0.98rem;
-      color: var(--cyan);
-      margin-bottom: 0.5rem;
-    }
-
-    .detail-card p {
-      font-size: 0.87rem;
-      color: #cbd5e1;
-      margin-bottom: 0.55rem;
-    }
-
-    .detail-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .highlight-tip {
-      padding: 0.6rem 0.75rem;
-      border-radius: 10px;
-      background: rgba(56, 226, 255, 0.09);
-      border-left: 3px solid var(--cyan);
-      font-size: 0.83rem;
-      color: #e2e8f0;
-    }
-
-    /* Cursor personalizado configurable */
-    body.custom-cursor-active,
-    body.custom-cursor-active * {
-      cursor: var(--active-cursor, auto);
-    }
-
-    body.custom-cursor-active button,
-    body.custom-cursor-active [role="button"],
-    body.custom-cursor-active .pet-toggle,
-    body.custom-cursor-active .lvl-pip,
-    body.custom-cursor-active .lvl-chip,
-    body.custom-cursor-active .lvl-btn,
-    body.custom-cursor-active .step-btn,
-    body.custom-cursor-active .speed-node,
-    body.custom-cursor-active .lang-flag-btn {
-      cursor: var(--active-pointer, pointer);
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 1.6rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+    .guide-modal-close:hover {
+      background: #f5c242;
+      color: #141824;
     }
   </style>
 </head>
-<body class="locked">
-
-  <!-- FONDO ENDLESS | ARENA -->
-  <div class="bg-layer" id="bgContainer">
-    <img id="bgImage" src="assets/fondo.jpg" alt="Endless Arena" onerror="this.style.display='none'; document.getElementById('bgFallbackSvg').style.display='block';" />
-    <svg id="bgFallbackSvg" style="display:none;" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bgGlow" cx="50%" cy="46%" r="48%">
-          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
-          <stop offset="48%" stop-color="#0e7490" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#06090f" stop-opacity="1"/>
-        </radialGradient>
-        <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#f3d078"/>
-          <stop offset="50%" stop-color="#b88934"/>
-          <stop offset="100%" stop-color="#f7df99"/>
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="1200" fill="#080c12"/>
-      <rect width="1200" height="1200" fill="url(#bgGlow)"/>
-      <circle cx="600" cy="540" r="330" fill="none" stroke="url(#goldRing)" stroke-width="22" opacity="0.72"/>
-      <circle cx="600" cy="540" r="302" fill="none" stroke="#38e2ff" stroke-width="4" opacity="0.55"/>
-      <polygon points="600,175 630,220 600,265 570,220" fill="#38e2ff" stroke="url(#goldRing)" stroke-width="5"/>
-      <polygon points="600,905 630,860 600,815 570,860" fill="#38e2ff" stroke="url(#goldRing)" stroke-width="5"/>
-      <polygon points="235,540 280,510 325,540 280,570" fill="#38e2ff" stroke="url(#goldRing)" stroke-width="5"/>
-      <polygon points="965,540 920,510 875,540 920,570" fill="#38e2ff" stroke="url(#goldRing)" stroke-width="5"/>
-      <rect x="330" y="695" width="540" height="86" rx="10" fill="rgba(5,8,14,0.86)" stroke="url(#goldRing)" stroke-width="2"/>
-      <text x="600" y="753" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="52" fill="#f8fafc">Endless <tspan fill="#38e2ff">| ARENA</tspan></text>
-    </svg>
-  </div>
-  <div class="bg-vignette"></div>
-
-  <!-- PANTALLA DE CONTRASEÑA -->
-  <div id="lockScreen">
-    <div class="lock-card" id="lockCard">
-      <div class="lock-badge">Endless | ARENA</div>
-      <h2 class="lock-title">Acceso Restringido</h2>
-      <p class="lock-sub">Calculadora Velocidad de Ataque</p>
-      <input type="password" id="passInput" class="lock-input" placeholder="••••••••" autocomplete="off" />
-      <button type="button" class="lock-btn" id="unlockBtn">Entrar</button>
-      <div class="lock-error" id="lockError"></div>
-    </div>
-  </div>
-
-  <!-- SCRIPT AISLADO PARA EL BLOQUEO -->
-  <script>
-    (function () {
-      var VALID_PASS = 'ENDLESS';
-      var lockScreen = document.getElementById('lockScreen');
-      var lockCard = document.getElementById('lockCard');
-      var passInput = document.getElementById('passInput');
-      var unlockBtn = document.getElementById('unlockBtn');
-      var lockError = document.getElementById('lockError');
-
-      function unlock() {
-        var val = (passInput.value || '').trim().toUpperCase();
-        if (val === VALID_PASS) {
-          lockScreen.classList.add('hidden');
-          document.body.classList.remove('locked');
-          lockError.textContent = '';
-          passInput.value = '';
-        } else {
-          lockError.textContent = 'Contraseña incorrecta. Intenta de nuevo.';
-          lockCard.classList.remove('shake');
-          void lockCard.offsetWidth;
-          lockCard.classList.add('shake');
-          passInput.focus();
-          passInput.select();
-        }
-      }
-
-      unlockBtn.addEventListener('click', unlock);
-      passInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') unlock();
-      });
-    })();
-  </script>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <div class="app-shell">
-    <header class="hero-header">
-      <!-- SELECTOR DE IDIOMA CON BANDERAS (ESPAÑA / INGLATERRA) -->
-      <div class="lang-dock" role="group" aria-label="Idioma / Language">
-        <button type="button" class="lang-flag-btn active" id="btnLangEs" onclick="setLang('es')" title="Español">
-          <span class="flag-badge">
-            <svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg">
-              <rect width="28" height="20" fill="#AA151B"/>
-              <rect y="5" width="28" height="10" fill="#F1BF00"/>
-              <rect x="6" y="7.5" width="3" height="5" rx="0.8" fill="#AA151B"/>
-            </svg>
-          </span>
-          <span>ES</span>
-        </button>
-        <button type="button" class="lang-flag-btn" id="btnLangEn" onclick="setLang('en')" title="English (England)">
-          <span class="flag-badge">
-            <svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg">
-              <rect width="28" height="20" fill="#FFFFFF"/>
-              <rect x="11.5" width="5" height="20" fill="#CE1124"/>
-              <rect y="7.5" width="28" height="5" fill="#CE1124"/>
-            </svg>
-          </span>
-          <span>EN</span>
-        </button>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1 data-i18n="app_title">Calculadora de Velocidad de Ataque</h1>
+        <p data-i18n="app_subtitle">Castle Clash · Optimización de Breakpoints (200 ms) | Endless</p>
       </div>
-
-      <div class="brand-ribbon">
-        <span class="brand-gem"></span>
-        <span class="hero-kicker" data-i18n="kicker">ENDLESS | ARENA · Yoshi @Yohiibk</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
-      <h1 class="hero-title" data-i18n="title">Calculadora de Velocidad de Ataque</h1>
-      <p class="hero-desc" data-i18n="subtitle">Calcula la velocidad de ataque efectiva exacta de tu héroe tras aplicar todos los multiplicadores y el redondeo de ticks del juego.</p>
-
-      <div class="formula-box" data-i18n="formula">Endless</div>
     </header>
 
-    <!-- BARRA DE PREVISUALIZACIÓN RÁPIDA EN MÓVIL -->
-    <div class="mobile-live-bar" id="mobileLiveBar">
-      <span class="mobile-live-ms" id="mobOutMs">1000 ms</span>
-      <div class="mobile-live-meta">
-        <span id="mobOutRaw">1000.0 ms</span> · <strong id="mobOutMult">×1.000</strong>
-      </div>
-    </div>
-
-    <div class="main-grid">
-      <!-- COLUMNA IZQUIERDA: CONTROLES -->
-      <div class="cards-stack">
-
-        <!-- 01 VELOCIDAD BASE -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="step-num">01</span>
-              <h2 class="card-title" data-i18n="secBase">Velocidad de Ataque Base</h2>
-            </div>
-          </div>
-          <div class="base-layout">
-            <div class="control-box">
-              <label class="control-label" for="baseAs" data-i18n="baseLabel">Velocidad base del héroe (ms)</label>
-              <input type="number" id="baseAs" min="200" max="10000" step="50" value="1000" />
-            </div>
-
-            <div class="control-box">
-              <div class="control-label" data-i18n="quickSpeedsLabel">Frecuencias habituales</div>
-              <div class="speed-dial-grid">
-                <button type="button" class="speed-node active" data-base="1000">
-                  <span class="speed-val">1000 ms</span>
-                  <span class="speed-ticks"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span>
-                  <span class="speed-tag" data-i18n="spdFast">5 Ticks</span>
-                </button>
-                <button type="button" class="speed-node" data-base="1200">
-                  <span class="speed-val">1200 ms</span>
-                  <span class="speed-ticks"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span>
-                  <span class="speed-tag" data-i18n="spdMid">6 Ticks</span>
-                </button>
-                <button type="button" class="speed-node" data-base="1400">
-                  <span class="speed-val">1400 ms</span>
-                  <span class="speed-ticks"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i></span>
-                  <span class="speed-tag" data-i18n="spdHeavy">7 Ticks</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 02 TALENTOS Y EMBLEMA -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="step-num">02</span>
-              <h2 class="card-title" data-i18n="secTalents">Talentos y Emblema</h2>
-            </div>
-            <div class="icon-row">
-              <div class="item-icon" title="Talento Furioso">
-                <img src="assets/berserk.jpg" alt="Furioso" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1c1917"/><polygon points="32,6 54,18 58,42 40,58 18,54 8,32 18,12" fill="#44403c" stroke="#78716c" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="#991b1b"/><path d="M20 42 L28 20 L34 34 L44 18 L40 44 Z" fill="#f97316"/></svg>
-              </div>
-              <div class="item-icon round" title="Talento Grial Vampírico">
-                <img src="assets/grail.png" alt="Grial Vampírico" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2e1065" stroke="#eab308" stroke-width="3"/><path d="M22 18 H42 L38 34 C37 39 27 39 26 34 Z" fill="#facc15"/><rect x="30" y="37" width="4" height="10" fill="#facc15"/><rect x="24" y="47" width="16" height="4" rx="2" fill="#facc15"/><path d="M24 21 Q32 27 40 21" fill="none" stroke="#c084fc" stroke-width="3"/></svg>
-              </div>
-              <div class="item-icon" title="Emblema Marca de espectro">
-                <img src="assets/wraith.png" alt="Marca de espectro" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e1b4b" stroke="#38bdf8" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#7e22ce"/><circle cx="27" cy="28" r="3" fill="#e0f2fe"/><circle cx="37" cy="28" r="3" fill="#e0f2fe"/><path d="M26 38 H38 L35 45 H29 Z" fill="#c084fc"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="field-grid-3">
-            <div class="control-box" id="boxBerserk">
-              <div class="control-label">
-                <span class="mini-icon">
-                  <img src="assets/berserk.jpg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#7f1d1d"/><path d="M8 24 L14 8 L18 18 L24 8 L22 24 Z" fill="#fb923c"/></svg>
-                </span>
-                <span data-i18n="berserkLabel">Talento Furioso</span>
-              </div>
-              <div id="widgetBerserk"></div>
-            </div>
-
-            <div class="control-box" id="boxGrail">
-              <div class="control-label">
-                <span class="mini-icon">
-                  <img src="assets/grail.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#3b0764"/><path d="M10 8 H22 L19 18 H13 Z" fill="#facc15"/><rect x="15" y="18" width="2" height="6" fill="#facc15"/><rect x="11" y="24" width="10" height="2" fill="#facc15"/></svg>
-                </span>
-                <span data-i18n="grailLabel">Talento Grial Vampírico</span>
-              </div>
-              <div id="widgetGrail"></div>
-            </div>
-
-            <div class="control-box" id="boxWraith">
-              <div class="control-label">
-                <span class="mini-icon">
-                  <img src="assets/wraith.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1e1b4b"/><circle cx="16" cy="15" r="8" fill="#9333ea"/><circle cx="13" cy="14" r="1.5" fill="#fff"/><circle cx="19" cy="14" r="1.5" fill="#fff"/></svg>
-                </span>
-                <span data-i18n="wraithLabel">Emblema Marca de espectro</span>
-              </div>
-              <div id="widgetWraith"></div>
-            </div>
-          </div>
-          <p class="helper-note" data-i18n="talentsNote">Cada talento y emblema aplica como un divisor multiplicativo independiente.</p>
-        </section>
-
-        <!-- 03 ENCANTAMIENTO Y ESTILO DE MASCOTA -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="step-num">03</span>
-              <h2 class="card-title" data-i18n="secEnchant">Encantamiento y Estilo</h2>
-            </div>
-            <div class="icon-row">
-              <div class="item-icon round" title="Furia desenfrenada">
-                <img src="assets/fury.png" alt="Furia desenfrenada" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7f1d1d" stroke="#fde68a" stroke-width="3"/><polygon points="18,44 24,18 36,24 46,18 44,44" fill="#f8fafc"/><circle cx="28" cy="30" r="2.5" fill="#ef4444"/></svg>
-              </div>
-              <div class="item-icon round" title="Golpe de persecución">
-                <img src="assets/pursuit.png" alt="Golpe de persecución" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#78350f" stroke="#fcd34d" stroke-width="3"/><path d="M18 44 L36 18 L44 24 L26 48 Z" fill="#fbbf24"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="field-grid-2">
-            <div class="control-box" id="boxFury">
-              <div class="control-label">
-                <span class="mini-icon">
-                  <img src="assets/fury.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#7f1d1d"/><polygon points="8,24 12,8 22,12 22,24" fill="#f8fafc"/></svg>
-                </span>
-                <span data-i18n="furyLabel">Encantamiento — Furia desenfrenada</span>
-              </div>
-              <div id="widgetFury"></div>
-            </div>
-
-            <div class="control-box" id="boxPursuit">
-              <div class="control-label">
-                <span class="mini-icon">
-                  <img src="assets/pursuit.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#78350f"/><path d="M8 24 L20 8 L24 11 L12 26 Z" fill="#fbbf24"/></svg>
-                </span>
-                <span data-i18n="pursuitLabel">Estilo de Mascota — Golpe de persecución</span>
-              </div>
-              <div id="widgetPursuit"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 04 DOTACIÓN DE EQUIPO -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="step-num">04</span>
-              <h2 class="card-title" data-i18n="secGear">Dotación de Equipo</h2>
-            </div>
-          </div>
-          <div class="gear-summary-bar">
-            <span data-i18n="gearTotalLabel">Aporte acumulado (6 ranuras · máx. 8% c/u):</span>
-            <strong id="gearSumDisplay">+0.0%</strong>
-          </div>
-          <div class="gear-grid">
-            <div class="gear-item">
-              <label for="gearHelmet" data-i18n="gearHelmet">Casco</label>
-              <input type="number" id="gearHelmet" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearNecklace" data-i18n="gearNecklace">Collar</label>
-              <input type="number" id="gearNecklace" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearArmor" data-i18n="gearArmor">Armadura</label>
-              <input type="number" id="gearArmor" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearRing" data-i18n="gearRing">Anillo</label>
-              <input type="number" id="gearRing" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearWeapons" data-i18n="gearWeapons">Armas</label>
-              <input type="number" id="gearWeapons" min="0" max="8" step="0.1" value="0" />
-            </div>
-            <div class="gear-item">
-              <label for="gearBoots" data-i18n="gearBoots">Botas</label>
-              <input type="number" id="gearBoots" min="0" max="8" step="0.1" value="0" />
-            </div>
-          </div>
-          <p class="helper-note" data-i18n="gearNote">Las 6 piezas suman su porcentaje dentro de un único multiplicador compartido.</p>
-        </section>
-
-        <!-- 05 MASCOTAS -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="step-num">05</span>
-              <h2 class="card-title" data-i18n="secPets">Mascotas</h2>
-            </div>
-          </div>
-
-          <div class="pets-grid">
-            <div class="pet-toggle" data-pet="mermaid" onclick="togglePet('mermaid', this)">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/mermaid.png" alt="Sirena Marina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#831843" stroke="#a855f7" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fbcfe8"/><path d="M16 32 Q32 12 48 32" fill="#ec4899"/><polygon points="24,18 32,10 40,18" fill="#facc15"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petMermaid">Sirena Marina</div>
-                  <div class="pet-bonus">+30%</div>
-                </div>
-              </div>
-              <div class="check-pill">✓</div>
-            </div>
-
-            <div class="pet-toggle" data-pet="dragon" onclick="togglePet('dragon', this)">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/dragon.png" alt="Dragón" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7f1d1d" stroke="#a855f7" stroke-width="3"/><circle cx="32" cy="35" r="15" fill="#ef4444"/><circle cx="32" cy="18" r="6" fill="#38bdf8"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petDragon">Dragón</div>
-                  <div class="pet-bonus">+25%</div>
-                </div>
-              </div>
-              <div class="check-pill">✓</div>
-            </div>
-
-            <div class="pet-toggle" data-pet="mutantMermaid" onclick="togglePet('mutantMermaid', this)">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/mutant_mermaid.png" alt="Sirena Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4c1d95" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fde68a"/><path d="M16 32 Q32 12 48 32" fill="#facc15"/><polygon points="24,18 32,10 40,18" fill="#38bdf8"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petMutantMermaid">Sirena Mutante</div>
-                  <div class="pet-bonus">+30%</div>
-                </div>
-              </div>
-              <div class="check-pill">✓</div>
-            </div>
-
-            <div class="pet-toggle" data-pet="mutantDragon" onclick="togglePet('mutantDragon', this)">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/mutant_dragon.png" alt="Dragón Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#78350f" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="15" fill="#facc15"/><circle cx="32" cy="18" r="6" fill="#3b82f6"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petMutantDragon">Dragón Mutante</div>
-                  <div class="pet-bonus">+25%</div>
-                </div>
-              </div>
-              <div class="check-pill">✓</div>
-            </div>
-
-            <!-- Gato Nocturno -->
-            <div class="cat-box" id="catBoxNormal">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/night_cat.png" alt="Gato Nocturno" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b0764" stroke="#c084fc" stroke-width="3"/><polygon points="16,28 32,10 48,28" fill="#9333ea"/><circle cx="32" cy="37" r="12" fill="#4c1d95"/><circle cx="27" cy="36" r="2.5" fill="#facc15"/><circle cx="37" cy="36" r="2.5" fill="#facc15"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petNightCat">Gato Nocturno</div>
-                  <div class="pet-bonus" id="catNormalPct">0%</div>
-                </div>
-              </div>
-              <div class="stepper">
-                <button type="button" class="step-btn" onclick="stepCat('normal', -1)">−</button>
-                <span class="step-val" id="catNormalLvl">Nv 0</span>
-                <button type="button" class="step-btn" onclick="stepCat('normal', 1)">+</button>
-              </div>
-            </div>
-
-            <!-- Gato Nocturno Mutante -->
-            <div class="cat-box" id="catBoxMutant">
-              <div class="pet-info">
-                <div class="item-icon round">
-                  <img src="assets/mutant_night_cat.png" alt="Gato Nocturno Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1e1b4b" stroke="#38e2ff" stroke-width="3"/><polygon points="16,28 32,10 48,28" fill="#06b6d4"/><circle cx="32" cy="37" r="12" fill="#312e81"/><circle cx="27" cy="36" r="2.5" fill="#38e2ff"/><circle cx="37" cy="36" r="2.5" fill="#38e2ff"/></svg>
-                </div>
-                <div>
-                  <div class="pet-name" data-i18n="petMutantNightCat">Gato Nocturno Mutante</div>
-                  <div class="pet-bonus" id="catMutantPct">0%</div>
-                </div>
-              </div>
-              <div class="stepper">
-                <button type="button" class="step-btn" onclick="stepCat('mutant', -1)">−</button>
-                <span class="step-val" id="catMutantLvl">Nv 0</span>
-                <button type="button" class="step-btn" onclick="stepCat('mutant', 1)">+</button>
-              </div>
-            </div>
-          </div>
-          <p class="helper-note" data-i18n="petsNote">Cada mascota activada actúa como un divisor multiplicativo independiente.</p>
-        </section>
-
-        <!-- 06 RECUERDO Y CONJUNTO DE EQUIPO -->
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title-group">
-              <span class="step-num">06</span>
-              <h2 class="card-title" data-i18n="secKeepsake">Recuerdo y Conjunto de Equipo</h2>
-            </div>
-            <div class="icon-row">
-              <div class="item-icon" title="Recuerdo — Mural elevado">
-                <img src="assets/keepsake.png" alt="Mural elevado" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e293b" stroke="#e5be6b" stroke-width="3"/><rect x="16" y="14" width="32" height="36" rx="4" fill="#334155" stroke="#38e2ff" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#38e2ff"/></svg>
-              </div>
-              <div class="item-icon" title="Conjunto Alado">
-                <img src="assets/winged.png" alt="Conjunto Alado" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0f172a" stroke="#38e2ff" stroke-width="3"/><path d="M12 36 Q24 14 32 30 Q40 14 52 36 Q38 42 32 48 Q26 42 12 36 Z" fill="#38e2ff"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="field-grid-2">
-            <div class="control-box" id="boxKeepsake">
-              <div class="control-label" data-i18n="keepsakeLabel">Recuerdo — Mural elevado</div>
-              <div id="widgetKeepsake"></div>
-            </div>
-
-            <div class="control-box">
-              <div class="control-label" data-i18n="setLabel">Conjunto de Equipo</div>
-              <div class="pet-toggle" id="wingedToggle" onclick="toggleWinged()">
-                <div class="pet-info">
-                  <div>
-                    <div class="pet-name" data-i18n="wingedName">Conjunto Alado</div>
-                    <div class="pet-bonus">+100%</div>
-                  </div>
-                </div>
-                <div class="check-pill">✓</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- COLUMNA DERECHA: RESULTADOS EN VIVO -->
-      <aside class="result-panel">
-        <div class="result-label" data-i18n="resTitle">Velocidad de Ataque Efectiva</div>
-
-        <div class="result-main">
-          <div class="result-ms" id="outOperatingMs">1000 ms</div>
-          <div class="result-unit">
-            = <strong id="outAps">1.00</strong> <span data-i18n="apsUnit">ataques por segundo</span>
-          </div>
+    <!-- 01 BASE ATK SPD -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="badge">01</span>
+        <span data-i18n="sec1_title">VELOCIDAD DE ATAQUE BASE</span>
+      </h2>
+      <div class="grid-2">
+        <div class="field-box">
+          <label for="baseSpd" data-i18n="base_spd_label">Vel. Ataque Base (ms)</label>
+          <select id="baseSpd">
+            <option value="600">600 ms</option>
+            <option value="800">800 ms</option>
+            <option value="1000" selected>1000 ms</option>
+            <option value="1200">1200 ms</option>
+            <option value="1500">1500 ms</option>
+          </select>
         </div>
-
-        <div class="stats-strip">
-          <div class="stat-mini">
-            <span data-i18n="rawLabel">Valor exacto sin redondeo</span>
-            <strong id="outRawMs">1000.0 ms</strong>
-          </div>
-          <div class="stat-mini">
-            <span data-i18n="multLabel">Divisor total</span>
-            <strong id="outTotalMult">×1.000</strong>
-          </div>
-        </div>
-
-        <div class="threshold-box">
-          <div class="threshold-head">
-            <span id="thresholdLabel">Umbral objetivo: ≤ 200 ms</span>
-            <span id="thresholdStatus">1000 ms</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="thresholdBar"></div>
-          </div>
-        </div>
-
-        <div class="breakdown-title" data-i18n="breakdownTitle">Desglose de multiplicadores</div>
-        <ul class="breakdown-list" id="breakdownList"></ul>
-
-        <button type="button" class="reset-btn" onclick="resetAll()" data-i18n="resetBtn">Reiniciar valores</button>
-      </aside>
-    </div>
-
-    <!-- SECCIÓN DE DETALLE -->
-    <section class="detail-section">
-      <div class="detail-header">
-        <h2 data-i18n="detailTitle">Detalle: ¿Cómo funciona la Velocidad de Ataque?</h2>
-        <span class="mode-badge" data-i18n="modeBadge">Aplica en modos como Arena</span>
-      </div>
-
-      <div class="detail-grid">
-        <div class="detail-card">
-          <h3 data-i18n="arenaCardTitle">Arena y Revitalizar</h3>
-          <p data-i18n="arenaP1">En modos como Arena, la primera activación de habilidad de un héroe con Revitalizar depende directamente de su velocidad de ataque. Como el juego redondea cada 200 ms hacia arriba, un héroe con 150 ms de velocidad real activará a los 200 ms (mientras que 205 ms ya salta a 400 ms).</p>
-          <div class="highlight-tip" data-i18n="arenaTip">
-            <strong>Ejemplo con Celestica:</strong> Como Celestica inflige Confusión en las primeras 4 prioridades, lograr que redondee a 200 ms hace que lance su habilidad lo antes posible y aplique Confusión antes que los rivales, volviendo las habilidades enemigas en su contra.
-          </div>
-        </div>
-
-        <div class="detail-card">
-          <h3 data-i18n="mathCardTitle">Intervalos de 200 ms y multiplicadores</h3>
-          <p data-i18n="mathP1">El valor 0 ms es matemáticamente imposible; el tope mínimo real es <strong>200 ms</strong> (luego 400 ms, 600 ms, etc.). Un héroe con 1500 ms base sin mejoras ataca en 1,6 s, 3,2 s y 4,8 s.</p>
-          <p data-i18n="mathP2">Las mejoras no se suman entre sí, se multiplican como divisores independientes: tres mejoras de 20%, 35% y 55% equivalen a <strong>1,20 × 1,35 × 1,55 = ×2,511</strong> (y no a 20% + 35% + 55%).</p>
+        <div class="field-box">
+          <label for="skillBuff" data-i18n="skill_buff_label">Habilidad / Buff (%)</label>
+          <input type="number" id="skillBuff" min="0" max="500" step="0.1" value="0" placeholder="0" />
         </div>
       </div>
     </section>
 
-    <footer>
-      Endless | ARENA · Castle Clash Attack Speed Calculator
-    </footer>
+    <!-- 02 TALENT / INSIGNIA / PET -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="badge">02</span>
+        <span data-i18n="sec2_title">TALENTO, INSIGNIA Y MASCOTA</span>
+      </h2>
+      <div class="grid-2">
+        <div class="field-box">
+          <label for="talentBuff" data-i18n="talent_label">Talento / Insignia (%)</label>
+          <input type="number" id="talentBuff" min="0" max="300" step="0.1" value="0" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="petBuff" data-i18n="pet_label">Mascota / Reliquia (%)</label>
+          <input type="number" id="petBuff" min="0" max="300" step="0.1" value="0" placeholder="0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SPELLS / ALLIES -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="badge">03</span>
+        <span data-i18n="sec3_title">ALIADOS Y HECHIZOS</span>
+      </h2>
+      <div class="grid-2">
+        <div class="field-box">
+          <label for="pdStacks" data-i18n="pd_label">Calabaza (Stacks)</label>
+          <input type="number" id="pdStacks" min="0" max="15" step="1" value="0" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="extraBuff" data-i18n="extra_label">Otros Buffs (%)</label>
+          <input type="number" id="extraBuff" min="0" max="500" step="0.1" value="0" placeholder="0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 GEAR ENDOWMENT -->
+    <section class="card">
+      <h2 class="section-title">
+        <span class="badge">04</span>
+        <span data-i18n="sec4_title">DOTACIÓN DE EQUIPO</span>
+        <button
+          type="button"
+          class="endow-help-btn"
+          id="openEndowGuideBtn"
+          aria-label="Ayuda sobre Dotación de Equipo"
+          title="¿Dónde veo este aumento?"
+        >?</button>
+      </h2>
+
+      <div class="summary-banner">
+        <span data-i18n="endow_accum_label">Bonificación acumulada (6 ranuras · máx 8% c/u):</span>
+        <strong id="endowTotalDisplay">+0.0%</strong>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-box">
+          <label for="endowHelmet" data-i18n="slot_helmet">Casco</label>
+          <input type="number" class="endow-input" id="endowHelmet" min="0" max="8" step="0.1" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="endowNecklace" data-i18n="slot_necklace">Collar</label>
+          <input type="number" class="endow-input" id="endowNecklace" min="0" max="8" step="0.1" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="endowArmor" data-i18n="slot_armor">Armadura</label>
+          <input type="number" class="endow-input" id="endowArmor" min="0" max="8" step="0.1" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="endowRing" data-i18n="slot_ring">Anillo</label>
+          <input type="number" class="endow-input" id="endowRing" min="0" max="8" step="0.1" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="endowWeapons" data-i18n="slot_weapons">Armas</label>
+          <input type="number" class="endow-input" id="endowWeapons" min="0" max="8" step="0.1" placeholder="0" />
+        </div>
+        <div class="field-box">
+          <label for="endowBoots" data-i18n="slot_boots">Botas</label>
+          <input type="number" class="endow-input" id="endowBoots" min="0" max="8" step="0.1" placeholder="0" />
+        </div>
+      </div>
+
+      <p class="helper-note" data-i18n="endow_note">
+        Las 6 piezas se combinan en una única bonificación multiplicativa compartida.
+      </p>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="card results-card">
+      <h2 class="section-title">
+        <span class="badge">★</span>
+        <span data-i18n="res_title">RESULTADO EN BATALLA</span>
+      </h2>
+      <div class="result-grid">
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="res_raw">Vel. Calculada</div>
+          <div class="stat-value" id="rawSpdResult">1000 ms</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="res_effective">Velocidad Real (Tick)</div>
+          <div class="stat-value highlight" id="effectiveSpdResult">1000 ms</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="res_aps">Golpes / Seg</div>
+          <div class="stat-value" id="apsResult">1.00 /s</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal de previsualización de guía de Dotación -->
+  <div class="guide-modal-backdrop" id="endowGuideModal" role="dialog" aria-modal="true">
+    <div class="guide-modal-box">
+      <button type="button" class="guide-modal-close" id="closeEndowGuideBtn" aria-label="Cerrar">&times;</button>
+      <img id="endowGuideImg" src="assets/endow_guide_es.jpg" alt="Guía de Dotación de Equipo" />
+    </div>
   </div>
 
   <script>
-    const DATA = {
-      berserk: [0, 10, 15, 20, 25, 30, 40, 50, 70, 90, 120],
-      grail: [0, 4, 8, 12, 16, 21, 26, 32, 39, 47, 55],
-      wraith: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50],
-      fury: [0, 10, 14, 19, 24, 30, 40, 50, 60, 70, 80],
-      pursuit: [0, 20, 22, 24, 26, 28, 30, 32, 34, 36, 40],
-      keepsake: [0, 5, 7, 10, 12, 14, 16, 20],
-      cat: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45]
-    };
-
-    const LEVELS = {
-      berserk: 0,
-      grail: 0,
-      wraith: 0,
-      fury: 0,
-      pursuit: 0,
-      keepsake: 0
-    };
-
-    const WIDGET_META = [
-      { key: 'berserk', containerId: 'widgetBerserk', boxId: 'boxBerserk', max: 10, chips: [0, 8, 9, 10] },
-      { key: 'grail', containerId: 'widgetGrail', boxId: 'boxGrail', max: 10, chips: [0, 8, 9, 10] },
-      { key: 'wraith', containerId: 'widgetWraith', boxId: 'boxWraith', max: 10, chips: [0, 8, 9, 10] },
-      { key: 'fury', containerId: 'widgetFury', boxId: 'boxFury', max: 10, chips: [0, 5, 8, 10] },
-      { key: 'pursuit', containerId: 'widgetPursuit', boxId: 'boxPursuit', max: 10, chips: [0, 5, 8, 10] },
-      { key: 'keepsake', containerId: 'widgetKeepsake', boxId: 'boxKeepsake', max: 7, chips: [0, 4, 6, 7] }
-    ];
-
     const I18N = {
       es: {
-        kicker: 'ENDLESS | ARENA · Yoshii @Yohiibk',
-        title: 'Calculadora de Velocidad de Ataque',
-        subtitle: 'Calcula la velocidad de ataque efectiva exacta de tu héroe tras aplicar todos los multiplicadores y el redondeo de ticks del juego.',
-        formula: '',
-        secBase: 'Velocidad de Ataque Base',
-        baseLabel: 'Velocidad base del héroe (ms)',
-        quickSpeedsLabel: 'Frecuencias habituales',
-        spdFast: '5 Ticks',
-        spdMid: '6 Ticks',
-        spdHeavy: '7 Ticks',
-        secTalents: 'Talentos y Emblema',
-        berserkLabel: 'Talento Furioso',
-        grailLabel: 'Talento Grial Vampírico',
-        wraithLabel: 'Emblema Marca de espectro',
-        talentsNote: 'Cada talento y emblema aplica como un divisor multiplicativo independiente.',
-        secEnchant: 'Encantamiento y Estilo',
-        furyLabel: 'Encantamiento — Furia desenfrenada',
-        pursuitLabel: 'Estilo de Mascota — Golpe de persecución',
-        secGear: 'Dotación de Equipo',
-        gearTotalLabel: 'Aporte acumulado (6 ranuras · máx. 8% c/u):',
-        gearHelmet: 'Casco',
-        gearArmor: 'Armadura',
-        gearWeapons: 'Armas',
-        gearBoots: 'Botas',
-        gearNecklace: 'Collar',
-        gearRing: 'Anillo',
-        gearNote: 'Las 6 piezas suman su porcentaje dentro de un único multiplicador compartido.',
-        secPets: 'Mascotas',
-        petMermaid: 'Sirena Marina',
-        petMutantMermaid: 'Sirena Mutante',
-        petDragon: 'Dragón',
-        petMutantDragon: 'Dragón Mutante',
-        petNightCat: 'Gato Nocturno',
-        petMutantNightCat: 'Gato Nocturno Mutante',
-        petsNote: 'Cada mascota activada actúa como un divisor multiplicativo independiente.',
-        secKeepsake: 'Recuerdo y Conjunto de Equipo',
-        keepsakeLabel: 'Recuerdo — Mural elevado',
-        setLabel: 'Conjunto de Equipo',
-        wingedName: 'Conjunto Alado',
-        resTitle: 'Velocidad de Ataque Efectiva',
-        apsUnit: 'ataques por segundo',
-        rawLabel: 'Valor exacto sin redondeo',
-        multLabel: 'Divisor total',
-        breakdownTitle: 'Desglose de multiplicadores',
-        resetBtn: 'Reiniciar valores',
-        lvlPrefix: 'Nv',
-        noBuffs: 'Sin mejoras activas (×1.000)',
-        gearBreakdown: 'Dotación de Equipo (suma)',
-        detailTitle: 'Detalle: ¿Cómo funciona la Velocidad de Ataque?',
-        modeBadge: 'Aplica en modos como Arena',
-        arenaCardTitle: 'Arena y Revitalizar',
-        arenaP1: 'En modos como Arena, la primera activación de habilidad de un héroe con Revitalizar depende directamente de su velocidad de ataque. Como el juego redondea cada 200 ms hacia arriba, un héroe con 150 ms de velocidad real activará a los 200 ms (mientras que 205 ms ya salta a 400 ms).',
-        arenaTip: '<strong>Ejemplo con Celestica:</strong> Como Celestica inflige Confusión en las primeras 4 prioridades, lograr que redondee a 200 ms hace que lance su habilidad lo antes posible y aplique Confusión antes que los rivales, volviendo las habilidades enemigas en su contra.',
-        mathCardTitle: 'Intervalos de 200 ms y multiplicadores',
-        mathP1: 'El valor 0 ms es matemáticamente imposible; el tope mínimo real es <strong>200 ms</strong> (luego 400 ms, 600 ms, etc.). Un héroe con 1500 ms base sin mejoras ataca en 1,6 s, 3,2 s y 4,8 s.',
-        mathP2: 'Las mejoras no se suman entre sí, se multiplican como divisores independientes: tres mejoras de 20%, 35% y 55% equivalen a <strong>1,20 × 1,35 × 1,55 = ×2,511</strong> (y no a 20% + 35% + 55%).',
-        capReached: '¡Tope óptimo alcanzado (≤ 200 ms)!',
-        nextTick: 'Faltan {diff} ms reales para bajar al siguiente salto'
+        app_title: 'Calculadora de Velocidad de Ataque',
+        app_subtitle: 'Castle Clash · Optimización de Breakpoints (200 ms) | Endless',
+        sec1_title: 'VELOCIDAD DE ATAQUE BASE',
+        base_spd_label: 'Vel. Ataque Base (ms)',
+        skill_buff_label: 'Habilidad / Buff (%)',
+        sec2_title: 'TALENTO, INSIGNIA Y MASCOTA',
+        talent_label: 'Talento / Insignia (%)',
+        pet_label: 'Mascota / Reliquia (%)',
+        sec3_title: 'ALIADOS Y HECHIZOS',
+        pd_label: 'Calabaza (Stacks)',
+        extra_label: 'Otros Buffs (%)',
+        sec4_title: 'DOTACIÓN DE EQUIPO',
+        endow_accum_label: 'Bonificación acumulada (6 ranuras · máx 8% c/u):',
+        slot_helmet: 'Casco',
+        slot_necklace: 'Collar',
+        slot_armor: 'Armadura',
+        slot_ring: 'Anillo',
+        slot_weapons: 'Armas',
+        slot_boots: 'Botas',
+        endow_note: 'Las 6 piezas se combinan en una única bonificación multiplicativa compartida.',
+        res_title: 'RESULTADO EN BATALLA',
+        res_raw: 'Vel. Calculada',
+        res_effective: 'Velocidad Real (Tick)',
+        res_aps: 'Golpes / Seg',
+        guide_src: 'assets/endow_guide_es.jpg',
+        guide_alt: 'Ejemplo de velocidad de ataque en Dotación de Equipo',
+        guide_tooltip: '¿Dónde veo este aumento?'
       },
       en: {
-        kicker: 'ENDLESS | ARENA · Yoshi @Yohiibk',
-        title: 'Attack Speed Calculator',
-        subtitle: 'Calculate your hero’s exact effective attack speed after applying all multiplicative buffs and 200 ms tick rounding.',
-        formula: 'Endless',
-        secBase: 'Base Attack Speed',
-        baseLabel: 'Hero base ATK SPD (ms)',
-        quickSpeedsLabel: 'Common base speeds',
-        spdFast: '5 Ticks',
-        spdMid: '6 Ticks',
-        spdHeavy: '7 Ticks',
-        secTalents: 'Talents & Insignia',
-        berserkLabel: 'Berserk Talent',
-        grailLabel: 'Vampiric Grail Talent',
-        wraithLabel: 'Wraith Mark Insignia',
-        talentsNote: 'Each talent and insignia applies as an independent multiplicative divisor.',
-        secEnchant: 'Enchantment & Pet Flair',
-        furyLabel: 'Enchantment — Unbridled Fury',
-        pursuitLabel: 'Pet Flair — Pursuit Strike',
-        secGear: 'Gear Endowment',
-        gearTotalLabel: 'Accumulated bonus (6 slots · max 8% ea.):',
-        gearHelmet: 'Helmet',
-        gearArmor: 'Armor',
-        gearWeapons: 'Weapons',
-        gearBoots: 'Boots',
-        gearNecklace: 'Necklace',
-        gearRing: 'Ring',
-        gearNote: 'All 6 pieces combine into a single shared multiplicative bonus.',
-        secPets: 'Pets',
-        petMermaid: 'Marine Mermaid',
-        petMutantMermaid: 'Mutant Mermaid',
-        petDragon: 'Dragon',
-        petMutantDragon: 'Mutant Dragon',
-        petNightCat: 'Night Cat',
-        petMutantNightCat: 'Mutant Night Cat',
-        petsNote: 'Each active pet acts as an independent multiplicative divisor.',
-        secKeepsake: 'Keepsake & Equipment Set',
-        keepsakeLabel: 'Keepsake',
-        setLabel: 'Equipment Set',
-        wingedName: 'Pinion Set',
-        resTitle: 'Effective attack speed',
-        apsUnit: 'attacks per second',
-        rawLabel: 'Exact unrounded value',
-        multLabel: 'Total divisor',
-        breakdownTitle: 'Multiplier Breakdown',
-        resetBtn: 'Reset all values',
-        lvlPrefix: 'Lv',
-        noBuffs: 'No active buffs (×1.000)',
-        gearBreakdown: 'Gear Endowment (sum)',
-        detailTitle: 'Details: How Attack Speed Works',
-        modeBadge: 'Applies in modes like Arena',
-        arenaCardTitle: 'Arena & Revitalize',
-        arenaP1: 'In modes like Arena, the first skill activation of a hero with Revitalize depends directly on attack speed. Because the game rounds up every 200 ms, a hero with 150 ms raw speed triggers at 200 ms (whereas 205 ms jumps to 400 ms).',
-        arenaTip: '<strong>Example with Celestica:</strong> Since Celestica inflicts Confusion on the first 4 priorities, rounding her down to 200 ms lets her cast as early as possible and apply Confusion before enemy heroes, turning their own skills against them.',
-        mathCardTitle: '200 ms Intervals & Multipliers',
-        mathP1: '0 ms is mathematically impossible; the real minimum cap is <strong>200 ms</strong> (then 400 ms, 600 ms, etc.). A base 1500 ms hero with no buffs attacks at 1.6s, 3.2s, and 4.8s.',
-        mathP2: 'Buffs do not add together—they multiply as independent divisors: three buffs of 20%, 35%, and 55% equal <strong>1.20 × 1.35 × 1.55 = ×2.511</strong> (not 20% + 35% + 55%).',
-        capReached: 'Optimal cap reached (≤ 200 ms)!',
-        nextTick: '{diff} ms raw reduction needed for next tick'
+        app_title: 'Attack Speed Calculator',
+        app_subtitle: 'Castle Clash · Breakpoint Optimization (200 ms) | Endless',
+        sec1_title: 'BASE ATTACK SPEED',
+        base_spd_label: 'Base ATK SPD (ms)',
+        skill_buff_label: 'Skill / Buff (%)',
+        sec2_title: 'TALENT, INSIGNIA & PET',
+        talent_label: 'Talent / Insignia (%)',
+        pet_label: 'Pet / Relic (%)',
+        sec3_title: 'ALLIES & SPELLS',
+        pd_label: 'Pumpkin Duke (Stacks)',
+        extra_label: 'Other Buffs (%)',
+        sec4_title: 'GEAR ENDOWMENT',
+        endow_accum_label: 'Accumulated bonus (6 slots · max 8% ea.):',
+        slot_helmet: 'Helmet',
+        slot_necklace: 'Necklace',
+        slot_armor: 'Armor',
+        slot_ring: 'Ring',
+        slot_weapons: 'Weapons',
+        slot_boots: 'Boots',
+        endow_note: 'All 6 pieces combine into a single shared multiplicative bonus.',
+        res_title: 'BATTLE RESULT',
+        res_raw: 'Calculated SPD',
+        res_effective: 'Effective Speed (Tick)',
+        res_aps: 'Hits / Sec',
+        guide_src: 'assets/endow_guide_en.jpg',
+        guide_alt: 'Gear Endowment Attack Speed example',
+        guide_tooltip: 'Where do I find this bonus?'
       }
     };
 
     let currentLang = 'es';
-    const state = {
-      pets: {
-        mermaid: false,
-        dragon: false,
-        mutantMermaid: false,
-        mutantDragon: false
-      },
-      catNormal: 0,
-      catMutant: 0,
-      winged: false
-    };
 
-    function renderLevelWidgets() {
-      const t = I18N[currentLang];
-      WIDGET_META.forEach(meta => {
-        const container = document.getElementById(meta.containerId);
-        const box = document.getElementById(meta.boxId);
-        const cur = LEVELS[meta.key];
-        const pct = DATA[meta.key][cur];
+    const openEndowGuideBtn = document.getElementById('openEndowGuideBtn');
+    const endowGuideModal = document.getElementById('endowGuideModal');
+    const closeEndowGuideBtn = document.getElementById('closeEndowGuideBtn');
+    const endowGuideImg = document.getElementById('endowGuideImg');
 
-        box.classList.toggle('has-value', cur > 0);
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'es';
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
 
-        let pipsHtml = '';
-        for (let i = 1; i <= meta.max; i++) {
-          pipsHtml += `<div class="lvl-pip ${i <= cur ? 'filled' : ''}" onclick="setWidgetLevel('${meta.key}', ${i})" title="${t.lvlPrefix} ${i}/${meta.max} (+${DATA[meta.key][i]}%)"></div>`;
-        }
-
-        let chipsHtml = '';
-        meta.chips.forEach(c => {
-          const label = c === 0 ? '0' : `${t.lvlPrefix}${c}`;
-          chipsHtml += `<button type="button" class="lvl-chip ${cur === c ? 'active' : ''}" onclick="setWidgetLevel('${meta.key}', ${c})">${label}</button>`;
-        });
-
-        container.innerHTML = `
-          <div class="lvl-widget">
-            <div class="lvl-top-row">
-              <div class="lvl-stepper">
-                <button type="button" class="lvl-btn" onclick="stepWidgetLevel('${meta.key}', -1)">−</button>
-                <span class="lvl-readout">${cur}/${meta.max}</span>
-                <button type="button" class="lvl-btn" onclick="stepWidgetLevel('${meta.key}', 1)">+</button>
-              </div>
-              <span class="lvl-bonus-pill ${pct > 0 ? 'lit' : ''}">+${pct}%</span>
-            </div>
-            <div class="lvl-pips" style="grid-template-columns: repeat(${meta.max}, 1fr);">${pipsHtml}</div>
-            <div class="lvl-quick-row">${chipsHtml}</div>
-          </div>
-        `;
-      });
-    }
-
-    function setWidgetLevel(key, val) {
-      const meta = WIDGET_META.find(m => m.key === key);
-      LEVELS[key] = Math.max(0, Math.min(meta.max, val));
-      renderLevelWidgets();
-      calculate();
-    }
-
-    function stepWidgetLevel(key, delta) {
-      setWidgetLevel(key, LEVELS[key] + delta);
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      document.getElementById('btnLangEs').classList.toggle('active', lang === 'es');
-      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (I18N[lang][key] !== undefined) {
-          el.innerHTML = I18N[lang][key];
-        }
+        if (dict[key]) el.textContent = dict[key];
       });
 
-      renderLevelWidgets();
-      updateCatUI();
-      calculate();
-    }
-
-    function togglePet(key, el) {
-      state.pets[key] = !state.pets[key];
-      el.classList.toggle('active', state.pets[key]);
-      calculate();
-    }
-
-    function stepCat(type, delta) {
-      if (type === 'normal') {
-        state.catNormal = Math.max(0, Math.min(9, state.catNormal + delta));
-      } else {
-        state.catMutant = Math.max(0, Math.min(9, state.catMutant + delta));
-      }
-      updateCatUI();
-      calculate();
-    }
-
-    function updateCatUI() {
-      const t = I18N[currentLang];
-      const pN = DATA.cat[state.catNormal];
-      const pM = DATA.cat[state.catMutant];
-
-      document.getElementById('catNormalLvl').textContent = `${t.lvlPrefix} ${state.catNormal}`;
-      document.getElementById('catNormalPct').textContent = pN > 0 ? `+${pN}%` : '0%';
-      document.getElementById('catBoxNormal').classList.toggle('active', state.catNormal > 0);
-
-      document.getElementById('catMutantLvl').textContent = `${t.lvlPrefix} ${state.catMutant}`;
-      document.getElementById('catMutantPct').textContent = pM > 0 ? `+${pM}%` : '0%';
-      document.getElementById('catBoxMutant').classList.toggle('active', state.catMutant > 0);
-    }
-
-    function toggleWinged() {
-      state.winged = !state.winged;
-      document.getElementById('wingedToggle').classList.toggle('active', state.winged);
-      calculate();
-    }
-
-    function syncMobileBar(operatingMs, rawMs, totalDivisor) {
-      const mobMs = document.getElementById('mobOutMs');
-      const mobRaw = document.getElementById('mobOutRaw');
-      const mobMult = document.getElementById('mobOutMult');
-      if (mobMs) mobMs.textContent = `${operatingMs} ms`;
-      if (mobRaw) mobRaw.textContent = `${rawMs.toFixed(1)} ms`;
-      if (mobMult) mobMult.textContent = `×${totalDivisor.toFixed(3)}`;
-    }
-
-    function calculate() {
-      const t = I18N[currentLang];
-      const baseAs = Math.max(1, parseFloat(document.getElementById('baseAs').value) || 1000);
-
-      const multipliers = [];
-      const addMult = (label, pct) => {
-        if (pct > 0) {
-          multipliers.push({ label, pct, factor: 1 + pct / 100 });
-        }
-      };
-
-      addMult(`${t.berserkLabel} (${LEVELS.berserk}/10)`, DATA.berserk[LEVELS.berserk]);
-      addMult(`${t.grailLabel} (${LEVELS.grail}/10)`, DATA.grail[LEVELS.grail]);
-      addMult(`${t.wraithLabel} (${LEVELS.wraith}/10)`, DATA.wraith[LEVELS.wraith]);
-      addMult(`${t.furyLabel} (${LEVELS.fury}/10)`, DATA.fury[LEVELS.fury]);
-      addMult(`${t.pursuitLabel} (${LEVELS.pursuit}/10)`, DATA.pursuit[LEVELS.pursuit]);
-
-      const gearIds = ['gearHelmet', 'gearNecklace', 'gearArmor', 'gearRing', 'gearWeapons', 'gearBoots'];
-      let gearSum = 0;
-      gearIds.forEach(id => {
-        const el = document.getElementById(id);
-        const val = Math.max(0, Math.min(8, parseFloat(el.value) || 0));
-        el.closest('.gear-item')?.classList.toggle('active-slot', val > 0);
-        gearSum += val;
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
       });
-      const gearSumEl = document.getElementById('gearSumDisplay');
-      if (gearSumEl) gearSumEl.textContent = `+${gearSum.toFixed(1)}%`;
-      if (gearSum > 0) {
-        addMult(t.gearBreakdown, Number(gearSum.toFixed(1)));
-      }
 
-      if (state.pets.mermaid) addMult(t.petMermaid, 30);
-      if (state.pets.dragon) addMult(t.petDragon, 25);
-      if (state.pets.mutantMermaid) addMult(t.petMutantMermaid, 30);
-      if (state.pets.mutantDragon) addMult(t.petMutantDragon, 25);
-      if (state.catNormal > 0) addMult(`${t.petNightCat} (${t.lvlPrefix} ${state.catNormal})`, DATA.cat[state.catNormal]);
-      if (state.catMutant > 0) addMult(`${t.petMutantNightCat} (${t.lvlPrefix} ${state.catMutant})`, DATA.cat[state.catMutant]);
-
-      addMult(`${t.keepsakeLabel} (${LEVELS.keepsake}/7)`, DATA.keepsake[LEVELS.keepsake]);
-      if (state.winged) addMult(t.wingedName, 100);
-
-      let totalDivisor = 1;
-      multipliers.forEach(m => { totalDivisor *= m.factor; });
-
-      const rawMs = baseAs / totalDivisor;
-      const operatingMs = Math.max(200, Math.ceil((rawMs - 1e-9) / 200) * 200);
-      const aps = 1000 / operatingMs;
-
-      document.getElementById('outOperatingMs').textContent = `${operatingMs} ms`;
-      document.getElementById('outAps').textContent = aps.toFixed(2);
-      document.getElementById('outRawMs').textContent = `${rawMs.toFixed(1)} ms`;
-      document.getElementById('outTotalMult').textContent = `×${totalDivisor.toFixed(3)}`;
-      syncMobileBar(operatingMs, rawMs, totalDivisor);
-
-      // Barra hacia el siguiente salto de 200ms
-      const bar = document.getElementById('thresholdBar');
-      const statusEl = document.getElementById('thresholdStatus');
-      if (operatingMs <= 200) {
-        bar.style.width = '100%';
-        statusEl.textContent = t.capReached;
-        statusEl.style.color = '#34d399';
-      } else {
-        const prevTick = operatingMs - 200;
-        const diff = Math.max(0.1, rawMs - prevTick).toFixed(1);
-        const progress = Math.max(5, Math.min(98, ((operatingMs - rawMs) / 200) * 100));
-        bar.style.width = `${progress}%`;
-        statusEl.textContent = t.nextTick.replace('{diff}', diff);
-        statusEl.style.color = '#38e2ff';
-      }
-
-      // Lista de desglose
-      const list = document.getElementById('breakdownList');
-      list.innerHTML = '';
-      if (multipliers.length === 0) {
-        const li = document.createElement('li');
-        li.innerHTML = `<span>${t.noBuffs}</span><span>×1.000</span>`;
-        list.appendChild(li);
-      } else {
-        multipliers.forEach(m => {
-          const li = document.createElement('li');
-          li.innerHTML = `<span>${m.label} (+${m.pct}%)</span><span>÷ ${m.factor.toFixed(3)}</span>`;
-          list.appendChild(li);
-        });
-      }
+      endowGuideImg.src = dict.guide_src;
+      endowGuideImg.alt = dict.guide_alt;
+      openEndowGuideBtn.title = dict.guide_tooltip;
     }
 
-    function resetAll() {
-      document.getElementById('baseAs').value = 1000;
-      document.querySelectorAll('.speed-node').forEach(b => b.classList.toggle('active', b.dataset.base === '1000'));
-      Object.keys(LEVELS).forEach(k => { LEVELS[k] = 0; });
-      ['gearHelmet', 'gearArmor', 'gearWeapons', 'gearBoots', 'gearNecklace', 'gearRing'].forEach(id => {
-        document.getElementById(id).value = '0';
+    function calculateAttackSpeed() {
+      const baseSpd = parseFloat(document.getElementById('baseSpd').value) || 1000;
+      const skillBuff = parseFloat(document.getElementById('skillBuff').value) || 0;
+      const talentBuff = parseFloat(document.getElementById('talentBuff').value) || 0;
+      const petBuff = parseFloat(document.getElementById('petBuff').value) || 0;
+      const pdStacks = parseInt(document.getElementById('pdStacks').value, 10) || 0;
+      const extraBuff = parseFloat(document.getElementById('extraBuff').value) || 0;
+
+      let endowSum = 0;
+      document.querySelectorAll('.endow-input').forEach((inp) => {
+        let val = parseFloat(inp.value) || 0;
+        if (val > 8) val = 8;
+        if (val < 0) val = 0;
+        endowSum += val;
       });
-      Object.keys(state.pets).forEach(k => { state.pets[k] = false; });
-      document.querySelectorAll('.pet-toggle[data-pet]').forEach(el => el.classList.remove('active'));
-      state.catNormal = 0;
-      state.catMutant = 0;
-      state.winged = false;
-      document.getElementById('wingedToggle').classList.remove('active');
-      renderLevelWidgets();
-      updateCatUI();
-      calculate();
+
+      document.getElementById('endowTotalDisplay').textContent = `+${endowSum.toFixed(1)}%`;
+
+      const additiveMult = 1 + (skillBuff + talentBuff + petBuff + extraBuff) / 100;
+      const pdMult = Math.pow(1.65, pdStacks);
+      const endowMult = 1 + endowSum / 100;
+
+      const rawSpd = baseSpd / (additiveMult * pdMult * endowMult);
+      // Breakpoints de Castle Clash en múltiplos de 200 ms (mínimo 200 ms)
+      const effectiveSpd = Math.max(200, Math.ceil(rawSpd / 200) * 200);
+      const aps = 1000 / effectiveSpd;
+
+      document.getElementById('rawSpdResult').textContent = `${Math.round(rawSpd)} ms`;
+      document.getElementById('effectiveSpdResult').textContent = `${effectiveSpd} ms`;
+      document.getElementById('apsResult').textContent = `${aps.toFixed(2)} /s`;
     }
 
-    // Eventos velocidad base
-    document.getElementById('baseAs').addEventListener('input', () => {
-      const val = document.getElementById('baseAs').value;
-      document.querySelectorAll('.speed-node').forEach(b => b.classList.toggle('active', b.dataset.base === val));
-      calculate();
+    // Eventos de idioma
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
     });
 
-    document.querySelectorAll('.speed-node').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const input = document.getElementById('baseAs');
-        input.value = btn.dataset.base;
-        document.querySelectorAll('.speed-node').forEach(b => b.classList.toggle('active', b === btn));
-        btn.classList.remove('pulse-once');
-        void btn.offsetWidth;
-        btn.classList.add('pulse-once');
-        input.classList.remove('pulse-once');
-        void input.offsetWidth;
-        input.classList.add('pulse-once');
-        calculate();
-      });
+    // Eventos de cálculo
+    document.querySelectorAll('input, select').forEach((el) => {
+      el.addEventListener('input', calculateAttackSpeed);
+      el.addEventListener('change', calculateAttackSpeed);
     });
 
-    ['gearHelmet', 'gearArmor', 'gearWeapons', 'gearBoots', 'gearNecklace', 'gearRing'].forEach(id => {
-      document.getElementById(id).addEventListener('input', calculate);
-      document.getElementById(id).addEventListener('change', calculate);
+    // Eventos del modal de ayuda (?)
+    openEndowGuideBtn.addEventListener('click', () => {
+      applyLanguage(currentLang);
+      endowGuideModal.classList.add('open');
     });
 
-    // Cursor directo Dragón Endless (assets/cursor.png escalado a 40x40, sin selector)
-    const FALLBACK_DRAGON_CURSOR = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
-        <polygon points="3,3 31,15 18,18 15,31" fill="#14b8a6" stroke="#facc15" stroke-width="2.4" stroke-linejoin="round"/>
-        <circle cx="12" cy="12" r="2.4" fill="#fde047"/>
-      </svg>`
-    );
+    closeEndowGuideBtn.addEventListener('click', () => {
+      endowGuideModal.classList.remove('open');
+    });
 
-    (function initEndlessDragonCursor() {
-      const root = document.documentElement;
-      document.body.classList.add('custom-cursor-active');
-      root.style.setProperty('--active-cursor', `url("${FALLBACK_DRAGON_CURSOR}") 2 2, auto`);
-      root.style.setProperty('--active-pointer', `url("${FALLBACK_DRAGON_CURSOR}") 2 2, pointer`);
+    endowGuideModal.addEventListener('click', (e) => {
+      if (e.target === endowGuideModal) {
+        endowGuideModal.classList.remove('open');
+      }
+    });
 
-      const img = new Image();
-      img.onload = function () {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 40;
-          canvas.height = 40;
-          const ctx = canvas.getContext('2d');
-          ctx.clearRect(0, 0, 40, 40);
-          ctx.drawImage(img, 0, 0, 40, 40);
-          const dataUrl = canvas.toDataURL('image/png');
-          root.style.setProperty('--active-cursor', `url("${dataUrl}") 2 2, auto`);
-          root.style.setProperty('--active-pointer', `url("${dataUrl}") 2 2, pointer`);
-        } catch (e) {
-          root.style.setProperty('--active-cursor', `url("assets/cursor.png") 2 2, url("${FALLBACK_DRAGON_CURSOR}") 2 2, auto`);
-          root.style.setProperty('--active-pointer', `url("assets/cursor.png") 2 2, pointer`);
-        }
-      };
-      img.src = 'assets/cursor.png';
-    })();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && endowGuideModal.classList.contains('open')) {
+        endowGuideModal.classList.remove('open');
+      }
+    });
 
     // Inicialización
-    setLang('es');
+    applyLanguage('es');
+    calculateAttackSpeed();
   </script>
 </body>
 </html>
