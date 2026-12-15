@@ -427,38 +427,44 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid #ffd97d;
       background: radial-gradient(circle at 30% 30%, #ffe082, #d4941a);
       color: #070a0f;
       font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
+      font-weight: 800;
       line-height: 1;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(229, 190, 107, 0.65);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: endowHelpPulse 2.2s infinite;
+      box-shadow: 0 0 12px rgba(229, 190, 107, 0.65), 0 0 22px rgba(56, 226, 255, 0.35);
+      animation: helpBeacon 2.2s infinite ease-in-out;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
 
     .endow-help-btn:hover {
-      transform: scale(1.16);
-      box-shadow: 0 0 20px rgba(56, 226, 255, 0.85), 0 0 14px rgba(229, 190, 107, 0.95);
+      transform: scale(1.16) rotate(6deg);
+      box-shadow: 0 0 18px rgba(255, 224, 130, 0.95), 0 0 28px rgba(56, 226, 255, 0.6);
     }
 
-    @keyframes endowHelpPulse {
-      0%, 100% { box-shadow: 0 0 8px rgba(229, 190, 107, 0.5); }
-      50% { box-shadow: 0 0 18px rgba(229, 190, 107, 0.95), 0 0 8px rgba(56, 226, 255, 0.45); }
+    @keyframes helpBeacon {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(229, 190, 107, 0.55), 0 0 16px rgba(56, 226, 255, 0.25);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(255, 224, 130, 0.95), 0 0 28px rgba(56, 226, 255, 0.55);
+        transform: scale(1.07);
+      }
     }
 
     /* Modal de previsualización de guía de Dotación */
     .guide-modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 9998;
+      z-index: 9500;
       display: none;
       align-items: center;
       justify-content: center;
@@ -475,24 +481,23 @@
     .guide-modal-box {
       position: relative;
       width: 100%;
-      max-width: 960px;
-      background: linear-gradient(160deg, rgba(16, 24, 38, 0.96), rgba(8, 12, 22, 0.98));
-      border: 1.5px solid var(--border-gold);
+      max-width: 980px;
+      background: linear-gradient(160deg, rgba(16, 24, 38, 0.96), rgba(8, 12, 20, 0.98));
+      border: 1.5px solid var(--gold);
       border-radius: 16px;
-      padding: 0.6rem;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 226, 255, 0.16);
-      animation: modalFadeIn 0.2s ease-out;
+      padding: 0.65rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 226, 255, 0.2);
+      animation: modalZoomIn 0.22s ease-out;
     }
 
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.96); }
+    @keyframes modalZoomIn {
+      from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
     }
 
     .guide-modal-box img {
       display: block;
       width: 100%;
-      height: auto;
       max-height: 82vh;
       object-fit: contain;
       border-radius: 10px;
@@ -506,7 +511,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
-      background: #0d1524;
+      background: #0b111e;
       color: var(--gold);
       font-family: 'Orbitron', sans-serif;
       font-size: 1.1rem;
@@ -515,7 +520,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
       transition: all 0.18s ease;
     }
 
@@ -1292,9 +1297,9 @@
       }
 
       .endow-help-btn {
-        width: 22px;
-        height: 22px;
-        font-size: 0.72rem;
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
       }
 
       .item-icon {
@@ -1886,13 +1891,7 @@
             <div class="card-title-group">
               <span class="step-num">04</span>
               <h2 class="card-title" data-i18n="secGear">Dotación de Equipo</h2>
-              <button
-                type="button"
-                class="endow-help-btn"
-                id="openEndowGuideBtn"
-                aria-label="Ayuda sobre Dotación de Equipo"
-                title="¿Dónde veo este aumento?"
-              >?</button>
+              <button type="button" class="endow-help-btn" id="openEndowGuideBtn" onclick="openEndowGuide()" title="¿Dónde veo este aumento?" aria-label="Ayuda sobre Dotación de Equipo">?</button>
             </div>
           </div>
           <div class="gear-summary-bar">
@@ -2145,10 +2144,10 @@
     </footer>
   </div>
 
-  <!-- MODAL DE PREVISUALIZACIÓN DE GUÍA DE DOTACIÓN -->
-  <div class="guide-modal-backdrop" id="endowGuideModal" role="dialog" aria-modal="true">
+  <!-- MODAL DE PREVISUALIZACIÓN DE GUÍA (DOTACIÓN DE EQUIPO) -->
+  <div class="guide-modal-backdrop" id="endowGuideModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeEndowGuide()">
     <div class="guide-modal-box">
-      <button type="button" class="guide-modal-close" id="closeEndowGuideBtn" aria-label="Cerrar">&times;</button>
+      <button type="button" class="guide-modal-close" id="closeEndowGuideBtn" onclick="closeEndowGuide()" aria-label="Cerrar">&times;</button>
       <img id="endowGuideImg" src="assets/endow_guide_es.jpg" alt="Ejemplo de velocidad de ataque en Dotación de Equipo" />
     </div>
   </div>
@@ -2203,9 +2202,6 @@
         furyLabel: 'Encantamiento — Furia desenfrenada',
         pursuitLabel: 'Estilo de Mascota — Golpe de persecución',
         secGear: 'Dotación de Equipo',
-        gearHelpTooltip: '¿Dónde veo este aumento?',
-        gearGuideSrc: 'assets/endow_guide_es.jpg',
-        gearGuideAlt: 'Ejemplo de velocidad de ataque en Dotación de Equipo',
         gearTotalLabel: 'Aporte acumulado (6 ranuras · máx. 8% c/u):',
         gearHelmet: 'Casco',
         gearArmor: 'Armadura',
@@ -2214,6 +2210,9 @@
         gearNecklace: 'Collar',
         gearRing: 'Anillo',
         gearNote: 'Las 6 piezas suman su porcentaje dentro de un único multiplicador compartido.',
+        guideImgSrc: 'assets/endow_guide_es.jpg',
+        guideImgAlt: 'Ejemplo de velocidad de ataque en Dotación de Equipo',
+        guideTooltip: '¿Dónde veo este aumento?',
         secPets: 'Mascotas',
         petMermaid: 'Sirena Marina',
         petMutantMermaid: 'Sirena Mutante',
@@ -2266,9 +2265,6 @@
         furyLabel: 'Enchantment — Unbridled Fury',
         pursuitLabel: 'Pet Flair — Pursuit Strike',
         secGear: 'Gear Endowment',
-        gearHelpTooltip: 'Where do I find this bonus?',
-        gearGuideSrc: 'assets/endow_guide_en.jpg',
-        gearGuideAlt: 'Gear Endowment Attack Speed example',
         gearTotalLabel: 'Accumulated bonus (6 slots · max 8% ea.):',
         gearHelmet: 'Helmet',
         gearArmor: 'Armor',
@@ -2277,6 +2273,9 @@
         gearNecklace: 'Necklace',
         gearRing: 'Ring',
         gearNote: 'All 6 pieces combine into a single shared multiplicative bonus.',
+        guideImgSrc: 'assets/endow_guide_en.jpg',
+        guideImgAlt: 'Gear Endowment Attack Speed example',
+        guideTooltip: 'Where do I find this bonus?',
         secPets: 'Pets',
         petMermaid: 'Marine Mermaid',
         petMutantMermaid: 'Mutant Mermaid',
@@ -2324,16 +2323,25 @@
       winged: false
     };
 
-    function updateEndowGuideAsset() {
+    function openEndowGuide() {
       const t = I18N[currentLang];
-      const openBtn = document.getElementById('openEndowGuideBtn');
-      const guideImg = document.getElementById('endowGuideImg');
-      if (openBtn) openBtn.title = t.gearHelpTooltip;
-      if (guideImg) {
-        guideImg.src = t.gearGuideSrc;
-        guideImg.alt = t.gearGuideAlt;
+      const img = document.getElementById('endowGuideImg');
+      const modal = document.getElementById('endowGuideModal');
+      if (img) {
+        img.src = t.guideImgSrc;
+        img.alt = t.guideImgAlt;
       }
+      if (modal) modal.classList.add('open');
     }
+
+    function closeEndowGuide() {
+      const modal = document.getElementById('endowGuideModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeEndowGuide();
+    });
 
     function renderLevelWidgets() {
       const t = I18N[currentLang];
@@ -2392,12 +2400,19 @@
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (I18N[lang][key] !== undefined) {
+        if (I18N[lang][key]) {
           el.innerHTML = I18N[lang][key];
         }
       });
 
-      updateEndowGuideAsset();
+      const helpBtn = document.getElementById('openEndowGuideBtn');
+      const guideImg = document.getElementById('endowGuideImg');
+      if (helpBtn) helpBtn.title = I18N[lang].guideTooltip;
+      if (guideImg) {
+        guideImg.src = I18N[lang].guideImgSrc;
+        guideImg.alt = I18N[lang].guideImgAlt;
+      }
+
       renderLevelWidgets();
       updateCatUI();
       calculate();
@@ -2579,33 +2594,6 @@
       document.getElementById(id).addEventListener('change', calculate);
     });
 
-    // Eventos del modal de ayuda (?) en Dotación de Equipo
-    (function initEndowGuideModal() {
-      const openBtn = document.getElementById('openEndowGuideBtn');
-      const modal = document.getElementById('endowGuideModal');
-      const closeBtn = document.getElementById('closeEndowGuideBtn');
-
-      openBtn.addEventListener('click', () => {
-        updateEndowGuideAsset();
-        modal.classList.add('open');
-      });
-
-      closeBtn.addEventListener('click', () => {
-        modal.classList.remove('open');
-      });
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('open');
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) {
-          modal.classList.remove('open');
-        }
-      });
-    })();
 
     // Cursor directo Dragón Endless (assets/cursor.png escalado a 40x40, sin selector)
     const FALLBACK_DRAGON_CURSOR = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -2642,7 +2630,6 @@
     })();
 
     // Inicialización
-    updateEndowGuideAsset();
     renderLevelWidgets();
     updateCatUI();
     calculate();
