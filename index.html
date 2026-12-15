@@ -6,7 +6,11 @@
   <title>Endless | ARENA — Calculadora de Velocidad de Ataque</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/fondo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  </noscript>
   <style>
     :root {
       --bg-void: #070a0f;
@@ -42,7 +46,7 @@
       position: relative;
     }
 
-    /* Fondo fijo Endless | ARENA */
+    /* Fondo fijo Endless | ARENA con carga progresiva instantánea */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -57,15 +61,31 @@
 
     .bg-layer img,
     .bg-layer svg {
+      position: absolute;
+      inset: 0;
+      margin: auto;
       width: 100%;
       height: 100%;
       max-width: 100vw;
       max-height: 100vh;
       object-fit: contain;
       object-position: center center;
-      opacity: 0.74;
-      filter: saturate(1.15) contrast(1.06);
       display: block;
+    }
+
+    .bg-layer svg {
+      opacity: 0.72;
+      transition: opacity 0.45s ease;
+    }
+
+    .bg-layer img {
+      opacity: 0;
+      filter: saturate(1.15) contrast(1.06);
+      transition: opacity 0.45s ease;
+    }
+
+    .bg-layer img.loaded {
+      opacity: 0.74;
     }
 
     .bg-vignette {
@@ -337,7 +357,7 @@
       margin: 0 auto 1rem;
     }
 
-    .-box {
+    .formula-box {
       display: inline-block;
       padding: 0.6rem 1.1rem;
       border-radius: 12px;
@@ -359,7 +379,7 @@
       }
     }
 
-    /* Layout principal en dos columnas */
+    /* Layout principal en dos columnas en PC */
     .main-grid {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -401,7 +421,8 @@
     .card-title-group {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
+      flex-wrap: wrap;
     }
 
     .step-num {
@@ -422,7 +443,47 @@
       color: #fff;
     }
 
-    /* Iconos y retratos */
+    /* Botón destacado ? al lado de Dotación de Equipo */
+    @keyframes helpPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55), 0 0 14px rgba(56, 226, 255, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(250, 204, 21, 0), 0 0 22px rgba(250, 204, 21, 0.65);
+      }
+    }
+
+    .help-q-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #fef08a;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 52%, #38e2ff 100%);
+      color: #050a14;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      animation: helpPulse 2.4s infinite ease-in-out;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s;
+    }
+
+    .help-q-btn:hover {
+      transform: scale(1.15) rotate(6deg);
+      filter: brightness(1.12);
+    }
+
+    .help-q-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Iconos y retratos con SVG instantáneo + fade-in de imagen real */
     .icon-row {
       display: flex;
       align-items: center;
@@ -430,6 +491,7 @@
     }
 
     .item-icon {
+      position: relative;
       width: 44px;
       height: 44px;
       border-radius: 12px;
@@ -447,12 +509,27 @@
       border-radius: 50%;
     }
 
-    .item-icon img,
-    .item-icon svg {
+    .item-icon svg,
+    .mini-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .item-icon img.lazy-asset,
+    .mini-icon img.lazy-asset {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .item-icon img.lazy-asset.loaded,
+    .mini-icon img.lazy-asset.loaded {
+      opacity: 1;
     }
 
     /* Controles */
@@ -499,6 +576,7 @@
     }
 
     .mini-icon {
+      position: relative;
       width: 26px;
       height: 26px;
       border-radius: 7px;
@@ -506,14 +584,6 @@
       border: 1px solid var(--border-gold);
       flex-shrink: 0;
       background: #060b14;
-    }
-
-    .mini-icon img,
-    .mini-icon svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     input[type="number"] {
@@ -647,7 +717,7 @@
       animation: pulseRing 0.45s ease-out;
     }
 
-    /* Selector interactivo de niveles (Stepper + Barra de energía + Chips rápidos) */
+    /* Selector interactivo de niveles */
     .lvl-widget {
       display: flex;
       flex-direction: column;
@@ -976,7 +1046,7 @@
       color: var(--gold);
     }
 
-    /* Panel sticky de resultados */
+    /* Panel sticky de resultados en PC */
     .result-panel {
       position: sticky;
       top: 1rem;
@@ -1146,243 +1216,63 @@
       display: none;
     }
 
-    /* Mantener el panel de resultados como columna lateral fija al lado derecho en celulares */
+    /* En celular: quitar columna lateral, dejar solo barra fija arriba y panel completo abajo */
     @media (max-width: 940px) {
       .app-shell {
-        padding: 0.75rem 0.55rem 2.5rem;
+        padding: 0.85rem 0.75rem 2.5rem;
       }
 
       .main-grid {
-        grid-template-columns: minmax(0, 1.32fr) minmax(138px, 0.92fr);
-        gap: 0.6rem;
-        align-items: start;
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
       }
 
       .cards-stack {
-        gap: 0.75rem;
+        gap: 0.9rem;
         min-width: 0;
       }
 
       .card {
-        padding: 0.85rem 0.75rem;
-        border-radius: 14px;
-      }
-
-      .card-header {
-        margin-bottom: 0.7rem;
-        padding-bottom: 0.55rem;
-        gap: 0.4rem;
-      }
-
-      .card-title-group {
-        gap: 0.45rem;
-      }
-
-      .step-num {
-        font-size: 0.64rem;
-        padding: 0.2rem 0.42rem;
-      }
-
-      .card-title {
-        font-size: 0.88rem;
-        line-height: 1.25;
-      }
-
-      .item-icon {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
-      }
-
-      .field-grid-3,
-      .field-grid-2,
-      .base-layout,
-      .pets-grid,
-      .gear-grid {
-        grid-template-columns: 1fr;
-        gap: 0.55rem;
-      }
-
-      .speed-dial-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.35rem;
-      }
-
-      .speed-node {
-        padding: 0.5rem 0.25rem;
-      }
-
-      .speed-val {
-        font-size: 0.7rem;
-      }
-
-      .speed-tag {
-        font-size: 0.56rem;
-      }
-
-      .gear-item {
-        padding: 0.42rem 0.5rem;
-        gap: 0.35rem;
-      }
-
-      .gear-item label {
-        font-size: 0.72rem;
-        white-space: normal;
-      }
-
-      .gear-item input[type="number"] {
-        width: 58px;
-        padding: 0.35rem 0.4rem;
-        font-size: 0.74rem;
-      }
-
-      .pet-toggle,
-      .cat-box {
-        padding: 0.48rem 0.52rem;
-        gap: 0.35rem;
-        flex-wrap: wrap;
-      }
-
-      .pet-info {
-        gap: 0.4rem;
-        min-width: 0;
-      }
-
-      .pet-name {
-        font-size: 0.74rem;
-        line-height: 1.2;
-      }
-
-      .pet-bonus {
-        font-size: 0.68rem;
-      }
-
-      .step-btn {
-        width: 22px;
-        height: 22px;
-        font-size: 0.78rem;
-      }
-
-      .step-val {
-        min-width: 44px;
-        font-size: 0.68rem;
+        padding: 1rem 0.9rem;
+        border-radius: 16px;
       }
 
       .result-panel {
-        position: sticky;
-        top: 0.5rem;
-        padding: 0.8rem 0.6rem;
-        border-radius: 15px;
-        min-width: 0;
+        position: static;
+        top: auto;
+        padding: 1.15rem 1rem;
+        border-radius: 18px;
       }
 
-      .result-label {
-        font-size: 0.6rem;
-        letter-spacing: 0.06em;
-        margin-bottom: 0.3rem;
-      }
-
-      .result-main {
-        padding: 0.55rem 0.25rem;
-        margin-bottom: 0.6rem;
-        border-radius: 11px;
-      }
-
-      .result-ms {
-        font-size: 1.28rem;
-      }
-
-      .result-unit {
-        font-size: 0.68rem;
-        line-height: 1.25;
-      }
-
-      .stats-strip {
-        grid-template-columns: 1fr;
-        gap: 0.4rem;
-        margin-bottom: 0.6rem;
-      }
-
-      .stat-mini {
-        padding: 0.45rem 0.5rem;
-        border-radius: 9px;
-      }
-
-      .stat-mini span {
-        font-size: 0.62rem;
-      }
-
-      .stat-mini strong {
-        font-size: 0.78rem;
-      }
-
-      .threshold-box {
-        padding: 0.5rem;
-        margin-bottom: 0.6rem;
-        border-radius: 10px;
-      }
-
-      .threshold-head {
-        flex-direction: column;
-        gap: 0.15rem;
-        font-size: 0.62rem;
-      }
-
-      .breakdown-title {
-        font-size: 0.65rem;
-      }
-
-      .breakdown-list {
-        max-height: 165px;
-        gap: 0.3rem;
-        margin-bottom: 0.65rem;
-      }
-
-      .breakdown-list li {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.1rem;
-        padding: 0.35rem 0.45rem;
-        font-size: 0.66rem;
-      }
-
-      .breakdown-list li span:last-child {
-        font-size: 0.64rem;
-      }
-
-      .reset-btn {
-        padding: 0.5rem 0.35rem;
-        font-size: 0.7rem;
-      }
-
-      /* Barra compacta de previsualización rápida arriba al desplazarse en móvil */
+      /* Barra compacta de previsualización rápida fija arriba en celular */
       .mobile-live-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.5rem;
+        gap: 0.6rem;
         position: sticky;
-        top: 0;
+        top: 0.35rem;
         z-index: 40;
-        margin: 0 0 0.65rem;
-        padding: 0.5rem 0.7rem;
+        margin: 0 0 0.85rem;
+        padding: 0.58rem 0.85rem;
         border-radius: 12px;
         background: rgba(7, 12, 22, 0.94);
         border: 1px solid var(--border-gold);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+        cursor: pointer;
       }
 
       .mobile-live-ms {
         font-family: 'Orbitron', sans-serif;
-        font-size: 0.92rem;
+        font-size: 1rem;
         font-weight: 800;
         color: var(--cyan);
       }
 
       .mobile-live-meta {
-        font-size: 0.68rem;
+        font-size: 0.76rem;
         color: var(--text-muted);
         text-align: right;
       }
@@ -1391,6 +1281,204 @@
         color: var(--gold);
         font-family: 'Orbitron', sans-serif;
       }
+    }
+
+    /* Modal de previsualización de Dotación de Equipo (ES / EN) */
+    .help-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(3, 6, 12, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    .help-modal-overlay.hidden {
+      display: none !important;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .help-modal-card {
+      width: 100%;
+      max-width: 740px;
+      background: linear-gradient(165deg, rgba(15, 23, 38, 0.97), rgba(8, 12, 22, 0.99));
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85), 0 0 36px rgba(56, 226, 255, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .help-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(6, 10, 18, 0.85);
+      flex-wrap: wrap;
+    }
+
+    .help-modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .help-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #facc15, #38e2ff);
+      color: #050a14;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .help-modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .help-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-lang-switch {
+      display: inline-flex;
+      background: rgba(5, 9, 17, 0.9);
+      border: 1px solid var(--border-cyan);
+      border-radius: 10px;
+      padding: 0.18rem;
+      gap: 0.2rem;
+    }
+
+    .modal-lang-btn {
+      padding: 0.26rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .modal-lang-btn.active {
+      background: linear-gradient(135deg, rgba(56, 226, 255, 0.24), rgba(229, 190, 107, 0.22));
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .help-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(127, 29, 29, 0.25);
+      color: #fca5a5;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s;
+    }
+
+    .help-modal-close:hover {
+      background: rgba(239, 68, 68, 0.35);
+      color: #fff;
+    }
+
+    .help-modal-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .help-preview-stage {
+      width: 100%;
+      min-height: 230px;
+      max-height: 70vh;
+      border-radius: 14px;
+      background: rgba(5, 9, 17, 0.92);
+      border: 1px solid rgba(56, 226, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.5rem;
+    }
+
+    .help-preview-stage img {
+      max-width: 100%;
+      max-height: 66vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .help-placeholder-box {
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      max-width: 480px;
+    }
+
+    .help-placeholder-box h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .help-placeholder-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .help-file-chip {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(56, 226, 255, 0.12);
+      border: 1px solid var(--border-cyan);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+    }
+
+    .help-modal-caption {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      text-align: center;
     }
 
     /* Sección de detalle */
@@ -1474,7 +1562,6 @@
       color: #e2e8f0;
     }
 
-
     /* Cursor personalizado configurable */
     body.custom-cursor-active,
     body.custom-cursor-active * {
@@ -1489,7 +1576,8 @@
     body.custom-cursor-active .lvl-btn,
     body.custom-cursor-active .step-btn,
     body.custom-cursor-active .speed-node,
-    body.custom-cursor-active .lang-flag-btn {
+    body.custom-cursor-active .lang-flag-btn,
+    body.custom-cursor-active .help-q-btn {
       cursor: var(--active-pointer, pointer);
     }
 
@@ -1503,10 +1591,9 @@
 </head>
 <body class="locked">
 
-  <!-- FONDO ENDLESS | ARENA -->
+  <!-- FONDO ENDLESS | ARENA (SVG visible al instante + fade-in suave de fondo.jpg) -->
   <div class="bg-layer" id="bgContainer">
-    <img id="bgImage" src="assets/fondo.jpg" alt="Endless Arena" onerror="this.style.display='none'; document.getElementById('bgFallbackSvg').style.display='block';" />
-    <svg id="bgFallbackSvg" style="display:none;" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <svg id="bgFallbackSvg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="bgGlow" cx="50%" cy="46%" r="48%">
           <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
@@ -1530,6 +1617,9 @@
       <rect x="330" y="695" width="540" height="86" rx="10" fill="rgba(5,8,14,0.86)" stroke="url(#goldRing)" stroke-width="2"/>
       <text x="600" y="753" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="52" fill="#f8fafc">Endless <tspan fill="#38e2ff">| ARENA</tspan></text>
     </svg>
+    <img id="bgImage" src="assets/fondo.jpg" alt="Endless Arena" decoding="async" fetchpriority="high"
+         onload="this.classList.add('loaded'); document.getElementById('bgFallbackSvg').style.opacity='0';"
+         onerror="this.style.display='none';" />
   </div>
   <div class="bg-vignette"></div>
 
@@ -1579,6 +1669,31 @@
     })();
   </script>
 
+  <!-- MODAL DE PREVISUALIZACIÓN: DOTACIÓN DE EQUIPO (ES / EN) -->
+  <div id="gearHelpModal" class="help-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gearModalTitle" onclick="if(event.target === this) closeGearHelpModal()">
+    <div class="help-modal-card">
+      <div class="help-modal-head">
+        <div class="help-modal-title-wrap">
+          <span class="help-modal-badge">?</span>
+          <h3 class="help-modal-title" id="gearModalTitle">Dotación de Equipo — Guía Visual</h3>
+        </div>
+        <div class="help-modal-actions">
+          <div class="modal-lang-switch" role="group" aria-label="Idioma de imagen">
+            <button type="button" class="modal-lang-btn active" id="modalImgEsBtn" onclick="setGearModalLang('es')">ES</button>
+            <button type="button" class="modal-lang-btn" id="modalImgEnBtn" onclick="setGearModalLang('en')">EN</button>
+          </div>
+          <button type="button" class="help-modal-close" onclick="closeGearHelpModal()" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <div class="help-modal-body">
+        <div class="help-preview-stage" id="gearPreviewStage"></div>
+        <p class="help-modal-caption" id="gearModalCaption">
+          Ingresa el porcentaje de Velocidad de Ataque (0% a 8%) de cada una de las 6 piezas de equipo.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <!-- CONTENIDO PRINCIPAL -->
   <div class="app-shell">
     <header class="hero-header">
@@ -1616,8 +1731,8 @@
       <div class="formula-box" data-i18n="formula">Endless</div>
     </header>
 
-    <!-- BARRA DE PREVISUALIZACIÓN RÁPIDA EN MÓVIL -->
-    <div class="mobile-live-bar" id="mobileLiveBar">
+    <!-- BARRA DE PREVISUALIZACIÓN RÁPIDA EN MÓVIL (ÚNICA FIJA EN CELULAR) -->
+    <div class="mobile-live-bar" id="mobileLiveBar" onclick="document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth' })">
       <span class="mobile-live-ms" id="mobOutMs">1000 ms</span>
       <div class="mobile-live-meta">
         <span id="mobOutRaw">1000.0 ms</span> · <strong id="mobOutMult">×1.000</strong>
@@ -1625,7 +1740,7 @@
     </div>
 
     <div class="main-grid">
-      <!-- COLUMNA IZQUIERDA: CONTROLES -->
+      <!-- COLUMNA IZQUIERDA (ARRIBA EN CELULAR): CONTROLES -->
       <div class="cards-stack">
 
         <!-- 01 VELOCIDAD BASE -->
@@ -1674,16 +1789,16 @@
             </div>
             <div class="icon-row">
               <div class="item-icon" title="Talento Furioso">
-                <img src="assets/berserk.jpg" alt="Furioso" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1c1917"/><polygon points="32,6 54,18 58,42 40,58 18,54 8,32 18,12" fill="#44403c" stroke="#78716c" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="#991b1b"/><path d="M20 42 L28 20 L34 34 L44 18 L40 44 Z" fill="#f97316"/></svg>
+                <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1c1917"/><polygon points="32,6 54,18 58,42 40,58 18,54 8,32 18,12" fill="#44403c" stroke="#78716c" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="#991b1b"/><path d="M20 42 L28 20 L34 34 L44 18 L40 44 Z" fill="#f97316"/></svg>
+                <img class="lazy-asset" src="assets/berserk.jpg" alt="Furioso" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
               <div class="item-icon round" title="Talento Grial Vampírico">
-                <img src="assets/grail.png" alt="Grial Vampírico" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2e1065" stroke="#eab308" stroke-width="3"/><path d="M22 18 H42 L38 34 C37 39 27 39 26 34 Z" fill="#facc15"/><rect x="30" y="37" width="4" height="10" fill="#facc15"/><rect x="24" y="47" width="16" height="4" rx="2" fill="#facc15"/><path d="M24 21 Q32 27 40 21" fill="none" stroke="#c084fc" stroke-width="3"/></svg>
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2e1065" stroke="#eab308" stroke-width="3"/><path d="M22 18 H42 L38 34 C37 39 27 39 26 34 Z" fill="#facc15"/><rect x="30" y="37" width="4" height="10" fill="#facc15"/><rect x="24" y="47" width="16" height="4" rx="2" fill="#facc15"/><path d="M24 21 Q32 27 40 21" fill="none" stroke="#c084fc" stroke-width="3"/></svg>
+                <img class="lazy-asset" src="assets/grail.png" alt="Grial Vampírico" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
               <div class="item-icon" title="Emblema Marca de espectro">
-                <img src="assets/wraith.png" alt="Marca de espectro" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e1b4b" stroke="#38bdf8" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#7e22ce"/><circle cx="27" cy="28" r="3" fill="#e0f2fe"/><circle cx="37" cy="28" r="3" fill="#e0f2fe"/><path d="M26 38 H38 L35 45 H29 Z" fill="#c084fc"/></svg>
+                <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e1b4b" stroke="#38bdf8" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#7e22ce"/><circle cx="27" cy="28" r="3" fill="#e0f2fe"/><circle cx="37" cy="28" r="3" fill="#e0f2fe"/><path d="M26 38 H38 L35 45 H29 Z" fill="#c084fc"/></svg>
+                <img class="lazy-asset" src="assets/wraith.png" alt="Marca de espectro" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
             </div>
           </div>
@@ -1692,8 +1807,8 @@
             <div class="control-box" id="boxBerserk">
               <div class="control-label">
                 <span class="mini-icon">
-                  <img src="assets/berserk.jpg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#7f1d1d"/><path d="M8 24 L14 8 L18 18 L24 8 L22 24 Z" fill="#fb923c"/></svg>
+                  <svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#7f1d1d"/><path d="M8 24 L14 8 L18 18 L24 8 L22 24 Z" fill="#fb923c"/></svg>
+                  <img class="lazy-asset" src="assets/berserk.jpg" alt="" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </span>
                 <span data-i18n="berserkLabel">Talento Furioso</span>
               </div>
@@ -1703,8 +1818,8 @@
             <div class="control-box" id="boxGrail">
               <div class="control-label">
                 <span class="mini-icon">
-                  <img src="assets/grail.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#3b0764"/><path d="M10 8 H22 L19 18 H13 Z" fill="#facc15"/><rect x="15" y="18" width="2" height="6" fill="#facc15"/><rect x="11" y="24" width="10" height="2" fill="#facc15"/></svg>
+                  <svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#3b0764"/><path d="M10 8 H22 L19 18 H13 Z" fill="#facc15"/><rect x="15" y="18" width="2" height="6" fill="#facc15"/><rect x="11" y="24" width="10" height="2" fill="#facc15"/></svg>
+                  <img class="lazy-asset" src="assets/grail.png" alt="" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </span>
                 <span data-i18n="grailLabel">Talento Grial Vampírico</span>
               </div>
@@ -1714,8 +1829,8 @@
             <div class="control-box" id="boxWraith">
               <div class="control-label">
                 <span class="mini-icon">
-                  <img src="assets/wraith.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1e1b4b"/><circle cx="16" cy="15" r="8" fill="#9333ea"/><circle cx="13" cy="14" r="1.5" fill="#fff"/><circle cx="19" cy="14" r="1.5" fill="#fff"/></svg>
+                  <svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#1e1b4b"/><circle cx="16" cy="15" r="8" fill="#9333ea"/><circle cx="13" cy="14" r="1.5" fill="#fff"/><circle cx="19" cy="14" r="1.5" fill="#fff"/></svg>
+                  <img class="lazy-asset" src="assets/wraith.png" alt="" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </span>
                 <span data-i18n="wraithLabel">Emblema Marca de espectro</span>
               </div>
@@ -1734,12 +1849,12 @@
             </div>
             <div class="icon-row">
               <div class="item-icon round" title="Furia desenfrenada">
-                <img src="assets/fury.png" alt="Furia desenfrenada" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7f1d1d" stroke="#fde68a" stroke-width="3"/><polygon points="18,44 24,18 36,24 46,18 44,44" fill="#f8fafc"/><circle cx="28" cy="30" r="2.5" fill="#ef4444"/></svg>
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7f1d1d" stroke="#fde68a" stroke-width="3"/><polygon points="18,44 24,18 36,24 46,18 44,44" fill="#f8fafc"/><circle cx="28" cy="30" r="2.5" fill="#ef4444"/></svg>
+                <img class="lazy-asset" src="assets/fury.png" alt="Furia desenfrenada" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
               <div class="item-icon round" title="Golpe de persecución">
-                <img src="assets/pursuit.png" alt="Golpe de persecución" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#78350f" stroke="#fcd34d" stroke-width="3"/><path d="M18 44 L36 18 L44 24 L26 48 Z" fill="#fbbf24"/></svg>
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#78350f" stroke="#fcd3d8" stroke-width="3"/><path d="M18 44 L36 18 L44 24 L26 48 Z" fill="#fbbf24"/></svg>
+                <img class="lazy-asset" src="assets/pursuit.png" alt="Golpe de persecución" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
             </div>
           </div>
@@ -1748,8 +1863,8 @@
             <div class="control-box" id="boxFury">
               <div class="control-label">
                 <span class="mini-icon">
-                  <img src="assets/fury.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#7f1d1d"/><polygon points="8,24 12,8 22,12 22,24" fill="#f8fafc"/></svg>
+                  <svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#7f1d1d"/><polygon points="8,24 12,8 22,12 22,24" fill="#f8fafc"/></svg>
+                  <img class="lazy-asset" src="assets/fury.png" alt="" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </span>
                 <span data-i18n="furyLabel">Encantamiento — Furia desenfrenada</span>
               </div>
@@ -1759,8 +1874,8 @@
             <div class="control-box" id="boxPursuit">
               <div class="control-label">
                 <span class="mini-icon">
-                  <img src="assets/pursuit.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 32 32"><rect width="32" height="32" fill="#78350f"/><path d="M8 24 L20 8 L24 11 L12 26 Z" fill="#fbbf24"/></svg>
+                  <svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#78350f"/><path d="M8 24 L20 8 L24 11 L12 26 Z" fill="#fbbf24"/></svg>
+                  <img class="lazy-asset" src="assets/pursuit.png" alt="" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </span>
                 <span data-i18n="pursuitLabel">Estilo de Mascota — Golpe de persecución</span>
               </div>
@@ -1769,12 +1884,15 @@
           </div>
         </section>
 
-        <!-- 04 DOTACIÓN DE EQUIPO -->
+        <!-- 04 DOTACIÓN DE EQUIPO (CON SÍMBOLO ? DESTACADO) -->
         <section class="card">
           <div class="card-header">
             <div class="card-title-group">
               <span class="step-num">04</span>
               <h2 class="card-title" data-i18n="secGear">Dotación de Equipo</h2>
+              <button type="button" class="help-q-btn" id="gearHelpBtn" onclick="openGearHelpModal()" aria-label="Ayuda Dotación de Equipo" title="Ver guía visual de Dotación de Equipo">
+                <span>?</span>
+              </button>
             </div>
           </div>
           <div class="gear-summary-bar">
@@ -1823,8 +1941,8 @@
             <div class="pet-toggle" data-pet="mermaid" onclick="togglePet('mermaid', this)">
               <div class="pet-info">
                 <div class="item-icon round">
-                  <img src="assets/mermaid.png" alt="Sirena Marina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#831843" stroke="#a855f7" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fbcfe8"/><path d="M16 32 Q32 12 48 32" fill="#ec4899"/><polygon points="24,18 32,10 40,18" fill="#facc15"/></svg>
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#831843" stroke="#a855f7" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fbcfe8"/><path d="M16 32 Q32 12 48 32" fill="#ec4899"/><polygon points="24,18 32,10 40,18" fill="#facc15"/></svg>
+                  <img class="lazy-asset" src="assets/mermaid.png" alt="Sirena Marina" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </div>
                 <div>
                   <div class="pet-name" data-i18n="petMermaid">Sirena Marina</div>
@@ -1837,8 +1955,8 @@
             <div class="pet-toggle" data-pet="dragon" onclick="togglePet('dragon', this)">
               <div class="pet-info">
                 <div class="item-icon round">
-                  <img src="assets/dragon.png" alt="Dragón" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7f1d1d" stroke="#a855f7" stroke-width="3"/><circle cx="32" cy="35" r="15" fill="#ef4444"/><circle cx="32" cy="18" r="6" fill="#38bdf8"/></svg>
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#7f1d1d" stroke="#a855f7" stroke-width="3"/><circle cx="32" cy="35" r="15" fill="#ef4444"/><circle cx="32" cy="18" r="6" fill="#38bdf8"/></svg>
+                  <img class="lazy-asset" src="assets/dragon.png" alt="Dragón" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </div>
                 <div>
                   <div class="pet-name" data-i18n="petDragon">Dragón</div>
@@ -1851,8 +1969,8 @@
             <div class="pet-toggle" data-pet="mutantMermaid" onclick="togglePet('mutantMermaid', this)">
               <div class="pet-info">
                 <div class="item-icon round">
-                  <img src="assets/mutant_mermaid.png" alt="Sirena Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4c1d95" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fde68a"/><path d="M16 32 Q32 12 48 32" fill="#facc15"/><polygon points="24,18 32,10 40,18" fill="#38bdf8"/></svg>
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#4c1d95" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="14" fill="#fde68a"/><path d="M16 32 Q32 12 48 32" fill="#facc15"/><polygon points="24,18 32,10 40,18" fill="#38bdf8"/></svg>
+                  <img class="lazy-asset" src="assets/mutant_mermaid.png" alt="Sirena Mutante" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </div>
                 <div>
                   <div class="pet-name" data-i18n="petMutantMermaid">Sirena Mutante</div>
@@ -1865,8 +1983,8 @@
             <div class="pet-toggle" data-pet="mutantDragon" onclick="togglePet('mutantDragon', this)">
               <div class="pet-info">
                 <div class="item-icon round">
-                  <img src="assets/mutant_dragon.png" alt="Dragón Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#78350f" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="15" fill="#facc15"/><circle cx="32" cy="18" r="6" fill="#3b82f6"/></svg>
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#78350f" stroke="#facc15" stroke-width="3"/><circle cx="32" cy="35" r="15" fill="#facc15"/><circle cx="32" cy="18" r="6" fill="#3b82f6"/></svg>
+                  <img class="lazy-asset" src="assets/mutant_dragon.png" alt="Dragón Mutante" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </div>
                 <div>
                   <div class="pet-name" data-i18n="petMutantDragon">Dragón Mutante</div>
@@ -1880,8 +1998,8 @@
             <div class="cat-box" id="catBoxNormal">
               <div class="pet-info">
                 <div class="item-icon round">
-                  <img src="assets/night_cat.png" alt="Gato Nocturno" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b0764" stroke="#c084fc" stroke-width="3"/><polygon points="16,28 32,10 48,28" fill="#9333ea"/><circle cx="32" cy="37" r="12" fill="#4c1d95"/><circle cx="27" cy="36" r="2.5" fill="#facc15"/><circle cx="37" cy="36" r="2.5" fill="#facc15"/></svg>
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3b0764" stroke="#c084fc" stroke-width="3"/><polygon points="16,28 32,10 48,28" fill="#9333ea"/><circle cx="32" cy="37" r="12" fill="#4c1d95"/><circle cx="27" cy="36" r="2.5" fill="#facc15"/><circle cx="37" cy="36" r="2.5" fill="#facc15"/></svg>
+                  <img class="lazy-asset" src="assets/night_cat.png" alt="Gato Nocturno" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </div>
                 <div>
                   <div class="pet-name" data-i18n="petNightCat">Gato Nocturno</div>
@@ -1899,8 +2017,8 @@
             <div class="cat-box" id="catBoxMutant">
               <div class="pet-info">
                 <div class="item-icon round">
-                  <img src="assets/mutant_night_cat.png" alt="Gato Nocturno Mutante" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                  <svg style="display:none;" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1e1b4b" stroke="#38e2ff" stroke-width="3"/><polygon points="16,28 32,10 48,28" fill="#06b6d4"/><circle cx="32" cy="37" r="12" fill="#312e81"/><circle cx="27" cy="36" r="2.5" fill="#38e2ff"/><circle cx="37" cy="36" r="2.5" fill="#38e2ff"/></svg>
+                  <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1e1b4b" stroke="#38e2ff" stroke-width="3"/><polygon points="16,28 32,10 48,28" fill="#06b6d4"/><circle cx="32" cy="37" r="12" fill="#312e81"/><circle cx="27" cy="36" r="2.5" fill="#38e2ff"/><circle cx="37" cy="36" r="2.5" fill="#38e2ff"/></svg>
+                  <img class="lazy-asset" src="assets/mutant_night_cat.png" alt="Gato Nocturno Mutante" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
                 </div>
                 <div>
                   <div class="pet-name" data-i18n="petMutantNightCat">Gato Nocturno Mutante</div>
@@ -1926,12 +2044,12 @@
             </div>
             <div class="icon-row">
               <div class="item-icon" title="Recuerdo — Mural elevado">
-                <img src="assets/keepsake.png" alt="Mural elevado" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e293b" stroke="#e5be6b" stroke-width="3"/><rect x="16" y="14" width="32" height="36" rx="4" fill="#334155" stroke="#38e2ff" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#38e2ff"/></svg>
+                <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e293b" stroke="#e5be6b" stroke-width="3"/><rect x="16" y="14" width="32" height="36" rx="4" fill="#334155" stroke="#38e2ff" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="#38e2ff"/></svg>
+                <img class="lazy-asset" src="assets/keepsake.png" alt="Mural elevado" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
               <div class="item-icon" title="Conjunto Alado">
-                <img src="assets/winged.png" alt="Conjunto Alado" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg style="display:none;" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0f172a" stroke="#38e2ff" stroke-width="3"/><path d="M12 36 Q24 14 32 30 Q40 14 52 36 Q38 42 32 48 Q26 42 12 36 Z" fill="#38e2ff"/></svg>
+                <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0f172a" stroke="#38e2ff" stroke-width="3"/><path d="M12 36 Q24 14 32 30 Q40 14 52 36 Q38 42 32 48 Q26 42 12 36 Z" fill="#38e2ff"/></svg>
+                <img class="lazy-asset" src="assets/winged.png" alt="Conjunto Alado" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()" />
               </div>
             </div>
           </div>
@@ -1959,8 +2077,8 @@
 
       </div>
 
-      <!-- COLUMNA DERECHA: RESULTADOS EN VIVO -->
-      <aside class="result-panel">
+      <!-- COLUMNA DERECHA EN PC (ABAJO EN CELULAR): RESULTADOS COMPLETOS -->
+      <aside class="result-panel" id="resultPanel">
         <div class="result-label" data-i18n="resTitle">Velocidad de Ataque Efectiva</div>
 
         <div class="result-main">
@@ -2061,7 +2179,7 @@
         kicker: 'ENDLESS | ARENA · Yoshii @Yohiibk',
         title: 'Calculadora de Velocidad de Ataque',
         subtitle: 'Calcula la velocidad de ataque efectiva exacta de tu héroe tras aplicar todos los multiplicadores y el redondeo de ticks del juego.',
-        formula: '',
+        formula: 'Endless',
         secBase: 'Velocidad de Ataque Base',
         baseLabel: 'Velocidad base del héroe (ms)',
         quickSpeedsLabel: 'Frecuencias habituales',
@@ -2085,6 +2203,10 @@
         gearNecklace: 'Collar',
         gearRing: 'Anillo',
         gearNote: 'Las 6 piezas suman su porcentaje dentro de un único multiplicador compartido.',
+        gearModalTitle: 'Dotación de Equipo — Guía Visual',
+        gearModalCaption: 'Ingresa el porcentaje de Velocidad de Ataque (0% a 8%) de cada una de las 6 piezas de equipo.',
+        gearPlaceholderTitle: 'Imagen de referencia en Español',
+        gearPlaceholderDesc: 'Sube tu captura en español dentro de la carpeta assets con el nombre:',
         secPets: 'Mascotas',
         petMermaid: 'Sirena Marina',
         petMutantMermaid: 'Sirena Mutante',
@@ -2145,6 +2267,10 @@
         gearNecklace: 'Necklace',
         gearRing: 'Ring',
         gearNote: 'All 6 pieces combine into a single shared multiplicative bonus.',
+        gearModalTitle: 'Gear Endowment — Visual Guide',
+        gearModalCaption: 'Enter the Attack Speed percentage (0% to 8%) shown on each of the 6 gear slots.',
+        gearPlaceholderTitle: 'English Reference Image',
+        gearPlaceholderDesc: 'Upload your English screenshot into the assets folder named:',
         secPets: 'Pets',
         petMermaid: 'Marine Mermaid',
         petMutantMermaid: 'Mutant Mermaid',
@@ -2180,6 +2306,8 @@
     };
 
     let currentLang = 'es';
+    let gearModalLang = 'es';
+
     const state = {
       pets: {
         mermaid: false,
@@ -2191,6 +2319,64 @@
       catMutant: 0,
       winged: false
     };
+
+    /* Lógica del Modal ? de Dotación de Equipo (ES / EN) */
+    function openGearHelpModal() {
+      gearModalLang = currentLang;
+      renderGearHelpPreview();
+      document.getElementById('gearHelpModal').classList.remove('hidden');
+    }
+
+    function closeGearHelpModal() {
+      document.getElementById('gearHelpModal').classList.add('hidden');
+    }
+
+    function setGearModalLang(lang) {
+      gearModalLang = lang;
+      renderGearHelpPreview();
+    }
+
+    function renderGearHelpPreview() {
+      const t = I18N[gearModalLang];
+      document.getElementById('modalImgEsBtn').classList.toggle('active', gearModalLang === 'es');
+      document.getElementById('modalImgEnBtn').classList.toggle('active', gearModalLang === 'en');
+      document.getElementById('gearModalTitle').textContent = t.gearModalTitle;
+      document.getElementById('gearModalCaption').textContent = t.gearModalCaption;
+
+      const stage = document.getElementById('gearPreviewStage');
+      const pngPath = gearModalLang === 'es' ? 'assets/gear_help_es.png' : 'assets/gear_help_en.png';
+      const jpgPath = gearModalLang === 'es' ? 'assets/gear_help_es.jpg' : 'assets/gear_help_en.jpg';
+
+      stage.innerHTML = '';
+      const img = document.createElement('img');
+      img.alt = t.gearModalTitle;
+      img.decoding = 'async';
+
+      let triedJpg = false;
+      img.onerror = function () {
+        if (!triedJpg) {
+          triedJpg = true;
+          img.src = jpgPath;
+        } else {
+          stage.innerHTML = `
+            <div class="help-placeholder-box">
+              <h4>${t.gearPlaceholderTitle}</h4>
+              <p>${t.gearPlaceholderDesc}</p>
+              <div class="help-file-chip">${pngPath}</div>
+            </div>
+          `;
+        }
+      };
+
+      img.src = pngPath;
+      stage.appendChild(img);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeGearHelpModal();
+      }
+    });
 
     function renderLevelWidgets() {
       const t = I18N[currentLang];
@@ -2358,7 +2544,6 @@
       document.getElementById('outTotalMult').textContent = `×${totalDivisor.toFixed(3)}`;
       syncMobileBar(operatingMs, rawMs, totalDivisor);
 
-      // Barra hacia el siguiente salto de 200ms
       const bar = document.getElementById('thresholdBar');
       const statusEl = document.getElementById('thresholdStatus');
       if (operatingMs <= 200) {
@@ -2374,7 +2559,6 @@
         statusEl.style.color = '#38e2ff';
       }
 
-      // Lista de desglose
       const list = document.getElementById('breakdownList');
       list.innerHTML = '';
       if (multipliers.length === 0) {
@@ -2435,8 +2619,42 @@
       document.getElementById(id).addEventListener('change', calculate);
     });
 
+    // Precarga y caché persistente en navegador (CacheStorage) para acelerar visitas posteriores
+    (function warmAssetCache() {
+      if (!('caches' in window)) return;
+      const assetsToCache = [
+        'assets/fondo.jpg',
+        'assets/berserk.jpg',
+        'assets/grail.png',
+        'assets/wraith.png',
+        'assets/fury.png',
+        'assets/pursuit.png',
+        'assets/mermaid.png',
+        'assets/dragon.png',
+        'assets/mutant_mermaid.png',
+        'assets/mutant_dragon.png',
+        'assets/night_cat.png',
+        'assets/mutant_night_cat.png',
+        'assets/keepsake.png',
+        'assets/winged.png',
+        'assets/cursor.png',
+        'assets/gear_help_es.png',
+        'assets/gear_help_en.png'
+      ];
+      caches.open('endless-arena-assets-v1').then(cache => {
+        assetsToCache.forEach(url => {
+          cache.match(url).then(match => {
+            if (!match) {
+              fetch(url, { cache: 'force-cache' }).then(res => {
+                if (res && res.ok) cache.put(url, res);
+              }).catch(() => {});
+            }
+          });
+        });
+      }).catch(() => {});
+    })();
 
-    // Cursor directo Dragón Endless (assets/cursor.png escalado a 40x40, sin selector)
+    // Cursor directo Dragón Endless (assets/cursor.png escalado a 40x40)
     const FALLBACK_DRAGON_CURSOR = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
         <polygon points="3,3 31,15 18,18 15,31" fill="#14b8a6" stroke="#facc15" stroke-width="2.4" stroke-linejoin="round"/>
@@ -2451,6 +2669,7 @@
       root.style.setProperty('--active-pointer', `url("${FALLBACK_DRAGON_CURSOR}") 2 2, pointer`);
 
       const img = new Image();
+      img.decoding = 'async';
       img.onload = function () {
         try {
           const canvas = document.createElement('canvas');
