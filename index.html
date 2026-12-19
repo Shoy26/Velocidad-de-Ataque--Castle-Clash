@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Endless | ARENA — Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2164,7 +2164,46 @@
       color: var(--cyan);
     }
 
-    /* Aviso discreto para girar el celular en vertical */
+    .div-float-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+
+    .div-float-btn.fs-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+      border-color: rgba(229, 190, 107, 0.45);
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .div-float-btn.fs-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .div-float-btn.fs-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(14, 34, 52, 0.88);
+      box-shadow: 0 0 16px rgba(56, 226, 255, 0.35);
+    }
+
+    /* Aviso interactivo para girar a horizontal y activar pantalla completa en vertical */
+    @keyframes rotateHintPulse {
+      0%, 100% {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 0 0 rgba(229, 190, 107, 0.28);
+      }
+      50% {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 0 7px rgba(229, 190, 107, 0);
+      }
+    }
+
     .div-rotate-hint {
       display: none;
       position: fixed;
@@ -2172,24 +2211,39 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
-      padding: 0.5rem 0.95rem;
+      max-width: calc(100vw - 1.5rem);
+      padding: 0.56rem 1.05rem;
       border-radius: 999px;
-      background: rgba(10, 14, 28, 0.88);
-      border: 1px solid rgba(229, 190, 107, 0.42);
+      background: rgba(10, 14, 28, 0.9);
+      border: 1px solid rgba(229, 190, 107, 0.55);
       color: #f8fafc;
       font-size: 0.76rem;
       font-weight: 600;
-      white-space: nowrap;
+      line-height: 1.25;
+      text-align: center;
+      white-space: normal;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+      animation: rotateHintPulse 2.6s ease-in-out infinite;
+    }
+
+    .div-rotate-hint:hover {
+      border-color: var(--cyan);
+      background: rgba(14, 24, 44, 0.95);
+    }
+
+    .div-rotate-hint:active {
+      transform: translateX(-50%) scale(0.97);
     }
 
     @media (max-width: 720px) and (orientation: portrait) {
       .div-rotate-hint:not(.dismissed) {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.4rem;
       }
     }
@@ -2376,6 +2430,11 @@
     #divModal123,
     #divModal45 {
       z-index: 9600;
+      padding:
+        max(0.75rem, env(safe-area-inset-top))
+        max(0.85rem, env(safe-area-inset-right))
+        max(0.75rem, env(safe-area-inset-bottom))
+        max(0.85rem, env(safe-area-inset-left));
     }
 
     @media (max-width: 640px) {
@@ -2384,6 +2443,39 @@
       }
       .div-preview-stage.is-zoomed img {
         width: 210%;
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      #divModal123 .help-modal-head,
+      #divModal45 .help-modal-head {
+        padding: 0.55rem 0.9rem;
+      }
+      #divModal123 .help-modal-body {
+        padding: 0.6rem 0.85rem;
+        gap: 0.45rem;
+      }
+      #divModal123 .div-preview-stage {
+        min-height: 150px;
+        max-height: 68dvh;
+      }
+      #divModal123 .div-preview-stage img {
+        max-height: 64dvh;
+      }
+      #divModal123 .help-modal-caption {
+        font-size: 0.74rem;
+      }
+      #divModal45 .div-modal-45-body {
+        padding: 1rem 1.1rem;
+        gap: 0.55rem;
+      }
+      .div-float-btn {
+        padding: 0.36rem 0.72rem;
+        font-size: 0.64rem;
+      }
+      .div-float-btn.fs-btn {
+        width: 30px;
+        height: 30px;
       }
     }
 
@@ -3052,10 +3144,20 @@
         <span>←</span>
         <span data-i18n="navMenu">Menú</span>
       </button>
-      <button type="button" class="div-float-btn speed-jump" onclick="openPortalView('vel-atq')">
-        <span data-i18n="navSpeed">Vel. Atq.</span>
-        <span>→</span>
-      </button>
+      <div class="div-float-right">
+        <button type="button" class="div-float-btn fs-btn" id="divFsBtn" onclick="toggleDivFullscreen()" aria-label="Pantalla completa horizontal" title="Pantalla completa horizontal">
+          <svg id="divFsIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+          </svg>
+        </button>
+        <button type="button" class="div-float-btn speed-jump" onclick="openPortalView('vel-atq')">
+          <span data-i18n="navSpeed">Vel. Atq.</span>
+          <span>→</span>
+        </button>
+      </div>
     </div>
 
     <!-- Escenario exacto 2400:1080 (la imagen ES el fondo y el menú) -->
@@ -3112,9 +3214,9 @@
       </svg>
     </div>
 
-    <!-- Aviso sutil en celulares verticales -->
-    <button type="button" class="div-rotate-hint" onclick="this.classList.add('dismissed')" data-i18n="divRotateHint">
-      ↻ Gira el celular en horizontal para verlo completo
+    <!-- Aviso interactivo en celulares verticales: activa horizontal + pantalla completa -->
+    <button type="button" class="div-rotate-hint" id="divRotateHint" onclick="handleDivRotateHintClick(this)" data-i18n="divRotateHint">
+      ↻ Toca para horizontal y pantalla completa
     </button>
   </div>
 
@@ -3333,7 +3435,10 @@
         navMenu: 'Menú',
         navSpeed: 'Vel. Atq.',
         navDiv: 'Divinidad y Sello sagrado',
-        divRotateHint: '↻ Gira el celular en horizontal para verlo completo',
+        divRotateHint: '↻ Toca para horizontal y pantalla completa',
+        divRotateManual: '↻ Gira el celular manualmente (toca para ocultar)',
+        divFsEnter: 'Pantalla completa horizontal',
+        divFsExit: 'Salir de pantalla completa',
         div123Title: 'Divinidad I, II y III',
         div123Caption: 'Cambia entre España (ES) y Reino Unido (EN) para ver la tabla en el idioma que prefieras. Toca la imagen para acercar.',
         div123PlaceholderTitle: 'Imagen de Divinidad I, II y III (Español)',
@@ -3422,7 +3527,10 @@
         navMenu: 'Menu',
         navSpeed: 'Vel. Atq.',
         navDiv: 'Divinity & Sacred Seal',
-        divRotateHint: '↻ Rotate your phone horizontally for full-screen view',
+        divRotateHint: '↻ Tap for landscape & fullscreen',
+        divRotateManual: '↻ Rotate your phone manually (tap to dismiss)',
+        divFsEnter: 'Landscape fullscreen',
+        divFsExit: 'Exit fullscreen',
         div123Title: 'Divinity I, II & III',
         div123Caption: 'Switch between Spain (ES) and United Kingdom (EN) to view the chart in your preferred language. Tap the image to zoom.',
         div123PlaceholderTitle: 'Divinity I, II & III Image (English)',
@@ -3602,10 +3710,161 @@
       document.title = (titles[currentLang] && titles[currentLang][view]) || titles.es.hub;
     }
 
+    const DIV_FS_ENTER_SVG =
+      '<path d="M8 3H5a2 2 0 0 0-2 2v3"/>' +
+      '<path d="M21 8V5a2 2 0 0 0-2-2h-3"/>' +
+      '<path d="M3 16v3a2 2 0 0 0 2 2h3"/>' +
+      '<path d="M16 21h3a2 2 0 0 0 2-2v-3"/>';
+    const DIV_FS_EXIT_SVG =
+      '<path d="M4 14h6v6"/>' +
+      '<path d="M20 10h-6V4"/>' +
+      '<path d="M14 10l7-7"/>' +
+      '<path d="M3 21l7-7"/>';
+
+    function getFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function unlockScreenOrientation() {
+      if (screen.orientation && screen.orientation.unlock) {
+        try {
+          screen.orientation.unlock();
+        } catch (_) {}
+      }
+    }
+
+    function syncDivFsButton() {
+      const btn = document.getElementById('divFsBtn');
+      const icon = document.getElementById('divFsIcon');
+      if (!btn) return;
+      const t = I18N[currentLang] || I18N.es;
+      const active = Boolean(getFullscreenElement());
+      btn.classList.toggle('active', active);
+      const label = active ? t.divFsExit : t.divFsEnter;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      if (icon) {
+        icon.innerHTML = active ? DIV_FS_EXIT_SVG : DIV_FS_ENTER_SVG;
+      }
+    }
+
+    function resetDivRotateHint() {
+      const hint = document.getElementById('divRotateHint');
+      if (!hint) return;
+      const t = I18N[currentLang] || I18N.es;
+      hint.classList.remove('dismissed');
+      delete hint.dataset.fallback;
+      hint.textContent = t.divRotateHint;
+    }
+
+    function syncDivRotateHintText() {
+      const hint = document.getElementById('divRotateHint');
+      if (!hint) return;
+      const t = I18N[currentLang] || I18N.es;
+      hint.textContent = hint.dataset.fallback === '1' ? t.divRotateManual : t.divRotateHint;
+    }
+
+    async function requestDocFullscreen() {
+      const docEl = document.documentElement;
+      if (docEl.requestFullscreen) {
+        try {
+          await docEl.requestFullscreen({ navigationUI: 'hide' });
+          return true;
+        } catch (_) {
+          try {
+            await docEl.requestFullscreen();
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+      }
+      if (docEl.webkitRequestFullscreen) {
+        try {
+          await docEl.webkitRequestFullscreen();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+      return false;
+    }
+
+    async function enterDivinidadHorizontal() {
+      let okFullscreen = Boolean(getFullscreenElement());
+      let okOrientation = false;
+
+      if (!okFullscreen) {
+        okFullscreen = await requestDocFullscreen();
+      }
+
+      if (okFullscreen && screen.orientation && screen.orientation.lock) {
+        try {
+          await screen.orientation.lock('landscape');
+          okOrientation = true;
+        } catch (_) {}
+      }
+
+      syncDivFsButton();
+      return { okFullscreen, okOrientation };
+    }
+
+    function exitDivinidadHorizontal() {
+      unlockScreenOrientation();
+      if (getFullscreenElement()) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          try { document.webkitExitFullscreen(); } catch (_) {}
+        }
+      }
+      syncDivFsButton();
+    }
+
+    async function toggleDivFullscreen() {
+      if (!getFullscreenElement()) {
+        await enterDivinidadHorizontal();
+      } else {
+        exitDivinidadHorizontal();
+      }
+    }
+
+    async function handleDivRotateHintClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.fallback === '1') {
+        btn.classList.add('dismissed');
+        return;
+      }
+
+      const { okFullscreen, okOrientation } = await enterDivinidadHorizontal();
+      const stillPortrait = window.matchMedia && window.matchMedia('(orientation: portrait)').matches;
+
+      // Si Chrome Android giró a horizontal, la media query oculta el aviso automáticamente.
+      // Si el navegador bloquea fullscreen o bloqueo de orientación (ej. iOS Safari), avisamos giro manual.
+      if ((!okFullscreen && !okOrientation) || (stillPortrait && !okOrientation)) {
+        const t = I18N[currentLang] || I18N.es;
+        btn.dataset.fallback = '1';
+        btn.textContent = t.divRotateManual;
+      }
+    }
+
+    function handleFullscreenChange() {
+      if (!getFullscreenElement()) {
+        unlockScreenOrientation();
+      }
+      syncDivFsButton();
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
     function openPortalView(view) {
       closeGearHelpModal();
       closeDivModal('123');
       closeDivModal('45');
+      if (view !== 'divinidad') {
+        exitDivinidadHorizontal();
+      }
       currentPortalView = view;
       document.body.classList.remove('view-hub', 'view-vel-atq', 'view-divinidad');
       if (view === 'vel-atq') {
@@ -3613,6 +3872,8 @@
         try { history.replaceState(null, '', '#vel-atq'); } catch (_) {}
       } else if (view === 'divinidad') {
         document.body.classList.add('view-divinidad');
+        resetDivRotateHint();
+        syncDivFsButton();
         try { history.replaceState(null, '', '#divinidad'); } catch (_) {}
       } else {
         document.body.classList.add('view-hub');
@@ -3750,6 +4011,8 @@
       });
 
       syncPortalTitle(currentPortalView);
+      syncDivRotateHintText();
+      syncDivFsButton();
       renderLevelWidgets();
       updateCatUI();
       calculate();
