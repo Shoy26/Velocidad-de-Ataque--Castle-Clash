@@ -25,12 +25,16 @@
   <link rel="preload" as="image" href="assets/gear_help_es.png">
   <link rel="preload" as="image" href="assets/gear_help_en.png">
   <link rel="preload" as="image" href="assets/fondo.jpg">
-  <!-- Precarga prioritaria de Divinidad y Sello sagrado (fondo + imágenes ES / EN de I, II y III) -->
+  <!-- Precarga prioritaria de Divinidad y Sello sagrado (fondo + imágenes ES / EN de I–III y IV–V) -->
   <link rel="preload" as="image" href="assets/fondodivinidad.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/divinidad_123_es.jpg">
-  <link rel="preload" as="image" href="assets/divinidad_123_en.jpg">
+  <link rel="preload" as="image" href="assets/divinidad_123_es.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/divinidad_123_en.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/divinidad_45_es.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/divinidad_45_en.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/divinidad_123_es.png">
   <link rel="preload" as="image" href="assets/divinidad_123_en.png">
+  <link rel="preload" as="image" href="assets/divinidad_45_es.png">
+  <link rel="preload" as="image" href="assets/divinidad_45_en.png">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
@@ -2332,142 +2336,592 @@
       color: #fff;
     }
 
-    .div-preview-stage {
-      width: 100%;
-      min-height: 260px;
-      max-height: 76vh;
-      border-radius: 14px;
-      background: rgba(5, 8, 16, 0.94);
-      border: 1px solid rgba(229, 190, 107, 0.26);
-      display: flex;
+    /* Hotspot del ícono completo Endless -> Telegram */
+    .div-hotspot-endless {
+      cursor: pointer;
+    }
+
+    .div-hotspot-endless-hit {
+      fill: rgba(56, 226, 255, 0.001);
+      stroke: rgba(56, 226, 255, 0.22);
+      stroke-width: 3;
+      stroke-linejoin: round;
+      transition: fill 0.24s ease, stroke 0.24s ease, stroke-width 0.24s ease, filter 0.24s ease;
+      animation: hotspotBreathEndless 3.2s ease-in-out infinite 0.7s;
+    }
+
+    @keyframes hotspotBreathEndless {
+      0%, 100% {
+        stroke: rgba(56, 226, 255, 0.14);
+        filter: drop-shadow(0 0 6px rgba(56, 226, 255, 0.2));
+      }
+      50% {
+        stroke: rgba(56, 226, 255, 0.52);
+        filter: drop-shadow(0 0 16px rgba(56, 226, 255, 0.52));
+      }
+    }
+
+    .div-hotspot-endless:hover .div-hotspot-endless-hit,
+    .div-hotspot-endless:focus-visible .div-hotspot-endless-hit {
+      fill: rgba(56, 226, 255, 0.1);
+      stroke: #38e2ff;
+      stroke-width: 5.5;
+      filter: drop-shadow(0 0 24px rgba(56, 226, 255, 0.85));
+      animation: none;
+    }
+
+    .div-hotspot-endless:active .div-hotspot-endless-hit {
+      fill: rgba(56, 226, 255, 0.2);
+    }
+
+    .div-hotspot-tip-endless {
+      transform: translateY(-6px);
+    }
+
+    .div-hotspot-endless:hover .div-hotspot-tip-endless,
+    .div-hotspot-endless:focus-visible .div-hotspot-tip-endless {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === BLOQUEO OBLIGATORIO DE PANTALLA COMPLETA EN #divinidad === */
+    #divinidadView,
+    #divModal123,
+    #divModal45 {
+      transition: filter 0.32s ease;
+    }
+
+    body.view-divinidad:not(.div-fs-active) #divinidadView,
+    body.view-divinidad:not(.div-fs-active) #divModal123,
+    body.view-divinidad:not(.div-fs-active) #divModal45 {
+      filter: blur(18px) brightness(0.42) saturate(0.85);
+      pointer-events: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
+    .div-fs-gate {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
       align-items: center;
       justify-content: center;
-      overflow: auto;
-      padding: 0.45rem;
+      padding:
+        max(1.25rem, env(safe-area-inset-top))
+        max(1.25rem, env(safe-area-inset-right))
+        max(1.25rem, env(safe-area-inset-bottom))
+        max(1.25rem, env(safe-area-inset-left));
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 226, 255, 0.08), transparent 52%),
+        radial-gradient(circle at 50% 60%, rgba(168, 85, 247, 0.12), transparent 60%),
+        rgba(5, 4, 14, 0.54);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      animation: modalFadeIn 0.25s ease-out;
     }
 
-    .div-preview-stage img {
-      max-width: 100%;
-      max-height: 73vh;
-      width: auto;
-      height: auto;
-      border-radius: 10px;
-      object-fit: contain;
-      display: block;
-      cursor: zoom-in;
-      transition: transform 0.2s ease;
-    }
-
-    .div-preview-stage.is-zoomed {
-      align-items: flex-start;
-      justify-content: flex-start;
-    }
-
-    .div-preview-stage.is-zoomed img {
-      max-width: none;
-      max-height: none;
-      width: 165%;
-      cursor: zoom-out;
-    }
-
-    .div-modal-45-body {
-      padding: 2rem 1.4rem;
-      text-align: center;
+    body.view-divinidad:not(.div-fs-active) .div-fs-gate {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.9rem;
     }
 
-    .div-45-crest {
-      width: 72px;
-      height: 72px;
+    .div-fs-gate-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem 1.65rem 1.55rem;
+      border-radius: 24px;
+      text-align: center;
+      background: linear-gradient(165deg, rgba(16, 20, 38, 0.92), rgba(7, 10, 22, 0.96));
+      border: 1px solid rgba(229, 190, 107, 0.56);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.82),
+        0 0 38px rgba(168, 85, 247, 0.2),
+        0 0 22px rgba(56, 226, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .div-fs-gate-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), var(--violet), transparent);
+    }
+
+    .div-fs-gate-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.05rem;
       border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 35% 25%, rgba(229, 190, 107, 0.26), rgba(32, 16, 56, 0.95));
+      background: radial-gradient(circle at 35% 25%, rgba(229, 190, 107, 0.24), rgba(20, 16, 44, 0.96));
       border: 1px solid rgba(229, 190, 107, 0.55);
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.28);
+      color: var(--gold);
+      box-shadow: 0 0 28px rgba(229, 190, 107, 0.2);
+      animation: fsGatePulse 2.4s ease-in-out infinite;
     }
 
-    .div-45-crest svg {
-      width: 40px;
-      height: 40px;
+    @keyframes fsGatePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 22px rgba(229, 190, 107, 0.18), 0 0 0 0 rgba(56, 226, 255, 0.28);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 32px rgba(56, 226, 255, 0.34), 0 0 0 10px rgba(56, 226, 255, 0);
+      }
     }
 
-    .div-modal-45-body h4 {
+    .div-fs-gate-icon svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .div-fs-gate-card h3 {
+      margin: 0 0 0.5rem;
       font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 800;
-      background: linear-gradient(90deg, #fff6dc, var(--gold), #c084fc);
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #fff8e2, var(--gold), #7dd3fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .div-modal-45-body p {
-      max-width: 500px;
-      font-size: 0.92rem;
+    .div-fs-gate-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.5;
       color: #cbd5e1;
-      line-height: 1.55;
     }
 
-    .div-45-slot {
-      margin-top: 0.35rem;
-      padding: 0.7rem 1.2rem;
-      border-radius: 12px;
-      border: 1px dashed rgba(229, 190, 107, 0.42);
-      background: rgba(8, 12, 24, 0.75);
+    .div-fs-gate-tap-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+      padding: 0.62rem 1.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 226, 255, 0.22), rgba(229, 190, 107, 0.24));
+      border: 1px solid rgba(56, 226, 255, 0.6);
+      color: #f8fafc;
       font-family: 'Orbitron', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 226, 255, 0.18);
     }
 
-    /* Overlay modal de Divinidad encima de pantalla completa */
+    .div-fs-gate-error {
+      margin-top: 0.85rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(127, 29, 29, 0.34);
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      font-size: 0.77rem;
+      line-height: 1.4;
+      color: #fecaca;
+    }
+
+    .div-fs-gate-error[hidden] {
+      display: none;
+    }
+
+    .div-fs-gate-back {
+      margin-top: 1.05rem;
+      padding: 0.44rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .div-fs-gate-back:hover {
+      border-color: rgba(229, 190, 107, 0.55);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* === VISOR DE ZOOM INTERACTIVO (Pinch, arrastre, doble toque, rueda y barra glass) === */
     #divModal123,
     #divModal45 {
       z-index: 9600;
       padding:
-        max(0.75rem, env(safe-area-inset-top))
-        max(0.85rem, env(safe-area-inset-right))
-        max(0.75rem, env(safe-area-inset-bottom))
-        max(0.85rem, env(safe-area-inset-left));
+        max(0.65rem, env(safe-area-inset-top))
+        max(0.75rem, env(safe-area-inset-right))
+        max(0.65rem, env(safe-area-inset-bottom))
+        max(0.75rem, env(safe-area-inset-left));
+    }
+
+    #divModal123 .div-modal-card,
+    #divModal45 .div-modal-card {
+      max-width: 1120px;
+      width: 100%;
+      height: min(90vh, 840px);
+      height: min(90dvh, 840px);
+    }
+
+    #divModal123 .help-modal-body,
+    #divModal45 .help-modal-body {
+      flex: 1;
+      min-height: 0;
+      padding: 0.65rem 0.75rem 0.7rem;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .div-viewer-shell {
+      position: relative;
+      flex: 1;
+      min-height: 180px;
+      width: 100%;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(30, 41, 72, 0.28), rgba(4, 7, 15, 0.98));
+      border: 1px solid rgba(229, 190, 107, 0.28);
+      overflow: hidden;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .div-zoom-canvas {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .div-zoom-canvas.is-zoomed {
+      cursor: grab;
+    }
+
+    .div-zoom-canvas.is-dragging {
+      cursor: grabbing;
+    }
+
+    .div-zoom-canvas.has-placeholder {
+      cursor: default;
+      touch-action: auto;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .div-zoom-canvas img.div-zoom-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      max-width: none;
+      max-height: none;
+      transform-origin: center center;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+      will-change: transform;
+      border-radius: 8px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      opacity: 1;
+    }
+
+    .div-zoom-canvas.smooth-anim img.div-zoom-img {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Pill superior sutil con pista gestual */
+    .div-zoom-hint {
+      position: absolute;
+      top: 0.65rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.78);
+      border: 1px solid rgba(56, 226, 255, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #dbeafe;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .div-viewer-shell.hint-hidden .div-zoom-hint,
+    .div-viewer-shell.no-image .div-zoom-hint,
+    .div-viewer-shell.no-image .div-zoom-hud {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    .div-viewer-shell.no-image .div-zoom-hud {
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    /* Barra flotante glassmorphic inferior de controles de zoom */
+    .div-zoom-hud {
+      position: absolute;
+      bottom: max(0.65rem, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(6, 10, 24, 0.84);
+      border: 1px solid rgba(229, 190, 107, 0.42);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.62),
+        0 0 18px rgba(56, 226, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      touch-action: manipulation;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      max-width: calc(100% - 1rem);
+    }
+
+    .div-hud-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.82);
+      color: #f1f5f9;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      touch-action: manipulation;
+    }
+
+    .div-hud-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: #fff;
+      background: rgba(56, 226, 255, 0.2);
+      box-shadow: 0 0 12px rgba(56, 226, 255, 0.28);
+    }
+
+    .div-hud-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+
+    .div-hud-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .div-hud-btn.reset-btn {
+      font-size: 0.92rem;
+      border-color: rgba(229, 190, 107, 0.34);
+      color: var(--gold);
+    }
+
+    .div-hud-btn.reset-btn.lit {
+      border-color: var(--gold);
+      background: rgba(229, 190, 107, 0.2);
+      color: #fff6dc;
+      box-shadow: 0 0 12px rgba(229, 190, 107, 0.32);
+    }
+
+    .div-hud-pct {
+      min-width: 56px;
+      padding: 0.28rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 226, 255, 0.26);
+      background: rgba(56, 226, 255, 0.08);
+      color: #e0f2fe;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-align: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .div-hud-pct.lit {
+      border-color: var(--cyan);
+      background: rgba(56, 226, 255, 0.2);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(56, 226, 255, 0.25);
+    }
+
+    .div-hud-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 108px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(56, 226, 255, 0.38), rgba(229, 190, 107, 0.48));
+      outline: none;
+      cursor: pointer;
+      margin: 0 0.2rem;
+    }
+
+    .div-hud-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff6dc, var(--gold));
+      border: 2px solid #0b1120;
+      box-shadow: 0 0 10px rgba(56, 226, 255, 0.65);
+      cursor: pointer;
+    }
+
+    .div-hud-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff6dc, var(--gold));
+      border: 2px solid #0b1120;
+      box-shadow: 0 0 10px rgba(56, 226, 255, 0.65);
+      cursor: pointer;
+    }
+
+    .div-priority-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(56, 226, 255, 0.1);
+      border: 1px solid rgba(56, 226, 255, 0.35);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
     }
 
     @media (max-width: 640px) {
       .div-modal-card {
         border-radius: 16px;
       }
-      .div-preview-stage.is-zoomed img {
-        width: 210%;
+      .div-hud-slider {
+        width: 72px;
+      }
+      .div-zoom-hint {
+        font-size: 0.62rem;
+        padding: 0.26rem 0.65rem;
+        max-width: calc(100% - 1.2rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
 
-    @media (max-height: 520px) and (orientation: landscape) {
+    @media (max-width: 440px) {
+      .div-hud-slider {
+        display: none;
+      }
+    }
+
+    /* Optimización dedicada para celular en HORIZONTAL: 85–90% de pantalla para la imagen */
+    @media (max-height: 540px) and (orientation: landscape) {
+      #divModal123,
+      #divModal45 {
+        padding:
+          max(0.28rem, env(safe-area-inset-top))
+          max(0.45rem, env(safe-area-inset-right))
+          max(0.28rem, env(safe-area-inset-bottom))
+          max(0.45rem, env(safe-area-inset-left));
+      }
+      #divModal123 .div-modal-card,
+      #divModal45 .div-modal-card {
+        max-width: none;
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 14px;
+      }
       #divModal123 .help-modal-head,
       #divModal45 .help-modal-head {
-        padding: 0.55rem 0.9rem;
-      }
-      #divModal123 .help-modal-body {
-        padding: 0.6rem 0.85rem;
+        padding: 0.36rem 0.72rem;
+        flex-wrap: nowrap;
         gap: 0.45rem;
       }
-      #divModal123 .div-preview-stage {
-        min-height: 150px;
-        max-height: 68dvh;
+      #divModal123 .help-modal-title,
+      #divModal45 .help-modal-title {
+        font-size: 0.88rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
-      #divModal123 .div-preview-stage img {
-        max-height: 64dvh;
+      #divModal123 .help-modal-body,
+      #divModal45 .help-modal-body {
+        padding: 0.35rem;
+        gap: 0;
       }
-      #divModal123 .help-modal-caption {
-        font-size: 0.74rem;
+      #divModal123 .help-modal-caption,
+      #divModal45 .help-modal-caption {
+        display: none;
       }
-      #divModal45 .div-modal-45-body {
-        padding: 1rem 1.1rem;
-        gap: 0.55rem;
+      .div-viewer-shell {
+        min-height: 0;
+        border-radius: 10px;
+      }
+      .div-zoom-hud {
+        bottom: 0.4rem;
+        padding: 0.24rem 0.38rem;
+        gap: 0.28rem;
+      }
+      .div-hud-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+      }
+      .div-hud-pct {
+        min-width: 50px;
+        padding: 0.22rem 0.38rem;
+        font-size: 0.62rem;
+      }
+      .div-hud-slider {
+        display: block;
+        width: 96px;
+      }
+      .div-zoom-hint {
+        top: 0.38rem;
+        font-size: 0.6rem;
+        padding: 0.2rem 0.6rem;
       }
       .div-float-btn {
         padding: 0.36rem 0.72rem;
@@ -2476,6 +2930,25 @@
       .div-float-btn.fs-btn {
         width: 30px;
         height: 30px;
+      }
+      .div-fs-gate-card {
+        max-width: 440px;
+        padding: 1.25rem 1.35rem 1.05rem;
+      }
+      .div-fs-gate-icon {
+        width: 52px;
+        height: 52px;
+        margin-bottom: 0.65rem;
+      }
+      .div-fs-gate-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+      .div-fs-gate-tap-pill {
+        margin-top: 0.75rem;
+      }
+      .div-fs-gate-back {
+        margin-top: 0.65rem;
       }
     }
 
@@ -2627,9 +3100,8 @@
           </div>
           <div>
             <h2 class="portal-card-title" data-i18n="cardDivTitle">Divinidad y Sello sagrado</h2>
-            <div class="portal-card-sub" data-i18n="cardDivSub">I · II · III  &amp;  IV · V</div>
           </div>
-          <p class="portal-card-desc" data-i18n="cardDivDesc">Menú interactivo a pantalla completa con accesos directos para Divinidad I–III y IV–V (Sello sagrado).</p>
+          <p class="portal-card-desc" data-i18n="cardDivDesc">Tablas técnicas de progresión: niveles, costes de recursos, requisitos de desbloqueo y estadísticas de mejora de Divinidad y Sello sagrado.</p>
           <div class="portal-card-cta">
             <span data-i18n="cardDivCta">Entrar</span>
             <span class="portal-arrow" aria-hidden="true">→</span>
@@ -3211,6 +3683,17 @@
             <text x="722" y="885" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="700" font-size="28" fill="#fef3c7" id="tipText45">IV · V</text>
           </g>
         </g>
+
+        <!-- BOTÓN 3: Ícono completo de ENDLESS -> Telegram (t.me/yohiibk) -->
+        <a id="hotspotEndless" class="div-hotspot-group div-hotspot-endless"
+           href="https://t.me/yohiibk" target="_blank" rel="noopener noreferrer"
+           aria-label="Abrir Telegram de Endless (t.me/yohiibk)">
+          <rect class="div-hotspot-endless-hit" x="1698" y="106" width="408" height="402" rx="40" />
+          <g class="div-hotspot-tip div-hotspot-tip-endless">
+            <rect x="1726" y="522" width="352" height="68" rx="18" fill="rgba(6,12,26,0.92)" stroke="#38e2ff" stroke-width="3"/>
+            <text x="1902" y="566" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" fill="#e0f2fe">✈ t.me/yohiibk</text>
+          </g>
+        </a>
       </svg>
     </div>
 
@@ -3220,7 +3703,7 @@
     </button>
   </div>
 
-  <!-- MENÚ / MODAL 1: DIVINIDAD I, II y III (IMAGEN ES / UK) -->
+  <!-- MENÚ / MODAL 1: DIVINIDAD I, II y III (VISOR CON ZOOM INTERACTIVO ES / UK) -->
   <div id="divModal123" class="help-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="divModal123Title" onclick="if(event.target === this) closeDivModal('123')">
     <div class="help-modal-card div-modal-card">
       <div class="help-modal-head">
@@ -3258,22 +3741,32 @@
               <span>EN</span>
             </button>
           </div>
-          <button type="button" class="div-zoom-btn" id="divZoomBtn123" onclick="toggleDivZoom()" title="Zoom" aria-label="Zoom">🔍</button>
+          <button type="button" class="div-zoom-btn" id="divZoomBtn123" onclick="toggleDivZoom('123')" title="Zoom" aria-label="Zoom">🔍</button>
           <button type="button" class="help-modal-close" onclick="closeDivModal('123')" aria-label="Cerrar">✕</button>
         </div>
       </div>
       <div class="help-modal-body">
-        <div class="div-preview-stage" id="divPreviewStage123"></div>
+        <div class="div-viewer-shell" id="divViewerShell123">
+          <div class="div-zoom-hint" id="divZoomHint123">Pellizca, arrastra o doble toque · Rueda para zoom</div>
+          <div class="div-zoom-canvas" id="divPreviewStage123"></div>
+          <div class="div-zoom-hud" id="divZoomHud123" role="toolbar" aria-label="Controles de zoom">
+            <button type="button" class="div-hud-btn" id="divZoomOut123" onclick="stepDivZoom('123', -0.45)" aria-label="Alejar">−</button>
+            <button type="button" class="div-hud-pct" id="divZoomPct123" onclick="toggleDivZoom('123')" aria-label="Alternar zoom">100%</button>
+            <input type="range" class="div-hud-slider" id="divZoomSlider123" min="1" max="4.5" step="0.05" value="1" oninput="setDivZoomFromSlider('123', this.value)" aria-label="Nivel de zoom" />
+            <button type="button" class="div-hud-btn" id="divZoomIn123" onclick="stepDivZoom('123', 0.45)" aria-label="Acercar">+</button>
+            <button type="button" class="div-hud-btn reset-btn" id="divZoomReset123" onclick="resetDivZoom('123', true)" aria-label="Ajustar a pantalla" title="Ajustar">↺</button>
+          </div>
+        </div>
         <p class="help-modal-caption" id="divModal123Caption">
-          Cambia entre España (ES) y Reino Unido (EN) para ver la tabla en el idioma que prefieras. Toca la imagen para acercar.
+          Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- MENÚ / MODAL 2: IV y V (SELLO SAGRADO) -->
+  <!-- MENÚ / MODAL 2: IV y V · SELLO SAGRADO (VISOR CON ZOOM INTERACTIVO ES / UK) -->
   <div id="divModal45" class="help-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="divModal45Title" onclick="if(event.target === this) closeDivModal('45')">
-    <div class="help-modal-card div-modal-card" style="max-width:680px;">
+    <div class="help-modal-card div-modal-card">
       <div class="help-modal-head">
         <div class="help-modal-title-wrap">
           <span class="div-modal-badge">IV · V</span>
@@ -3309,19 +3802,46 @@
               <span>EN</span>
             </button>
           </div>
+          <button type="button" class="div-zoom-btn" id="divZoomBtn45" onclick="toggleDivZoom('45')" title="Zoom" aria-label="Zoom">🔍</button>
           <button type="button" class="help-modal-close" onclick="closeDivModal('45')" aria-label="Cerrar">✕</button>
         </div>
       </div>
-      <div class="div-modal-45-body">
-        <div class="div-45-crest" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="18,3 23,13 33,14 25,21 27.5,31 18,25.5 8.5,31 11,21 3,14 13,13" fill="rgba(229,190,107,0.22)" stroke="#e5be6b" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="18" cy="18" r="5" fill="#c084fc" stroke="#fef08a" stroke-width="1.4"/>
-          </svg>
+      <div class="help-modal-body">
+        <div class="div-viewer-shell" id="divViewerShell45">
+          <div class="div-zoom-hint" id="divZoomHint45">Pellizca, arrastra o doble toque · Rueda para zoom</div>
+          <div class="div-zoom-canvas" id="divPreviewStage45"></div>
+          <div class="div-zoom-hud" id="divZoomHud45" role="toolbar" aria-label="Controles de zoom">
+            <button type="button" class="div-hud-btn" id="divZoomOut45" onclick="stepDivZoom('45', -0.45)" aria-label="Alejar">−</button>
+            <button type="button" class="div-hud-pct" id="divZoomPct45" onclick="toggleDivZoom('45')" aria-label="Alternar zoom">100%</button>
+            <input type="range" class="div-hud-slider" id="divZoomSlider45" min="1" max="4.5" step="0.05" value="1" oninput="setDivZoomFromSlider('45', this.value)" aria-label="Nivel de zoom" />
+            <button type="button" class="div-hud-btn" id="divZoomIn45" onclick="stepDivZoom('45', 0.45)" aria-label="Acercar">+</button>
+            <button type="button" class="div-hud-btn reset-btn" id="divZoomReset45" onclick="resetDivZoom('45', true)" aria-label="Ajustar a pantalla" title="Ajustar">↺</button>
+          </div>
         </div>
-        <h4 id="div45InnerTitle">Sección IV y V</h4>
-        <p id="div45InnerDesc">Este menú ya está enlazado al botón que rodea IV y V. Cuando quieras añadir sus imágenes o tabla en español e inglés, lo integramos aquí directamente.</p>
-        <div class="div-45-slot" id="div45StatusChip">Próximamente · Listo para cargar</div>
+        <p class="help-modal-caption" id="divModal45Caption">
+          Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUEO OBLIGATORIO DE PANTALLA COMPLETA AL ENTRAR A #divinidad -->
+  <div id="divFsGate" class="div-fs-gate" role="dialog" aria-modal="true" aria-labelledby="divFsGateTitle" onclick="enterDivFullscreenRequired()">
+    <div class="div-fs-gate-card">
+      <div class="div-fs-gate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
+          <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+        </svg>
+      </div>
+      <h3 id="divFsGateTitle" data-i18n="divFsGateTitle">Pantalla completa obligatoria</h3>
+      <p id="divFsGateText" data-i18n="divFsGateText">Aprieta la pantalla para activar pantalla completa y desbloquear Divinidad y Sello sagrado.</p>
+      <div class="div-fs-gate-tap-pill" data-i18n="divFsGateCta">⛶ Tocar para pantalla completa</div>
+      <p id="divFsGateError" class="div-fs-gate-error" data-i18n="divFsGateError" hidden>Tu navegador no permitió activar pantalla completa. Prueba desde Chrome/Edge en Android o PC.</p>
+      <div>
+        <button type="button" class="div-fs-gate-back" onclick="event.stopPropagation(); goToHub();" data-i18n="divFsGateBack">← Volver al menú</button>
       </div>
     </div>
   </div>
@@ -3429,8 +3949,7 @@
         cardSpeedCta: 'Abrir calculadora',
         cardDivTag: 'Menú interactivo',
         cardDivTitle: 'Divinidad y Sello sagrado',
-        cardDivSub: 'I · II · III  &  IV · V',
-        cardDivDesc: 'Menú interactivo a pantalla completa con accesos directos para Divinidad I–III y IV–V (Sello sagrado).',
+        cardDivDesc: 'Tablas técnicas de progresión: niveles, costes de recursos, requisitos de desbloqueo y estadísticas de mejora de Divinidad y Sello sagrado.',
         cardDivCta: 'Entrar',
         navMenu: 'Menú',
         navSpeed: 'Vel. Atq.',
@@ -3439,14 +3958,21 @@
         divRotateManual: '↻ Gira el celular manualmente (toca para ocultar)',
         divFsEnter: 'Pantalla completa horizontal',
         divFsExit: 'Salir de pantalla completa',
+        divFsGateTitle: 'Pantalla completa obligatoria',
+        divFsGateText: 'Aprieta la pantalla para activar pantalla completa y desbloquear Divinidad y Sello sagrado.',
+        divFsGateCta: '⛶ Tocar para pantalla completa',
+        divFsGateError: 'Tu navegador no permitió activar pantalla completa. Prueba desde Chrome/Edge en Android o PC.',
+        divFsGateBack: '← Volver al menú',
+        divZoomHint: 'Pellizca, arrastra o doble toque · Rueda para zoom',
+        divPriorityChip: 'Precarga prioritaria activa',
         div123Title: 'Divinidad I, II y III',
-        div123Caption: 'Cambia entre España (ES) y Reino Unido (EN) para ver la tabla en el idioma que prefieras. Toca la imagen para acercar.',
+        div123Caption: 'Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.',
         div123PlaceholderTitle: 'Imagen de Divinidad I, II y III (Español)',
         div123PlaceholderDesc: 'Sube tu imagen dentro de la carpeta assets con el nombre:',
         div45Title: 'IV y V · Sello sagrado',
-        div45InnerTitle: 'Sección IV y V',
-        div45InnerDesc: 'Este menú ya está enlazado al botón que rodea IV y V. Cuando quieras añadir sus imágenes o tabla en español e inglés, lo integramos aquí directamente.',
-        div45StatusChip: 'Próximamente · Listo para cargar'
+        div45Caption: 'Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.',
+        div45PlaceholderTitle: 'Imagen de Sello sagrado IV y V (Español)',
+        div45PlaceholderDesc: 'Sube tu imagen dentro de la carpeta assets con el nombre:'
       },
       en: {
         kicker: 'ENDLESS | ARENA · Yoshi @Yohiibk',
@@ -3521,8 +4047,7 @@
         cardSpeedCta: 'Open calculator',
         cardDivTag: 'Interactive menu',
         cardDivTitle: 'Divinity & Sacred Seal',
-        cardDivSub: 'I · II · III  &  IV · V',
-        cardDivDesc: 'Full-screen interactive menu with direct buttons for Divinity I–III and IV–V (Sacred Seal).',
+        cardDivDesc: 'Technical progression tables: upgrade levels, resource costs, unlock requirements, and enhancement stats for Divinity & Sacred Seal.',
         cardDivCta: 'Enter',
         navMenu: 'Menu',
         navSpeed: 'Vel. Atq.',
@@ -3531,14 +4056,21 @@
         divRotateManual: '↻ Rotate your phone manually (tap to dismiss)',
         divFsEnter: 'Landscape fullscreen',
         divFsExit: 'Exit fullscreen',
+        divFsGateTitle: 'Fullscreen required',
+        divFsGateText: 'Tap anywhere on the screen to enter fullscreen and unlock Divinity & Sacred Seal.',
+        divFsGateCta: '⛶ Tap for fullscreen',
+        divFsGateError: 'Your browser blocked or does not support fullscreen. Try Chrome/Edge on Android or desktop.',
+        divFsGateBack: '← Back to menu',
+        divZoomHint: 'Pinch, drag or double-tap · Scroll to zoom',
+        divPriorityChip: 'Priority preload active',
         div123Title: 'Divinity I, II & III',
-        div123Caption: 'Switch between Spain (ES) and United Kingdom (EN) to view the chart in your preferred language. Tap the image to zoom.',
+        div123Caption: 'Switch between Spain (ES) and United Kingdom (EN). Pinch, drag, or double-tap to inspect any detail.',
         div123PlaceholderTitle: 'Divinity I, II & III Image (English)',
         div123PlaceholderDesc: 'Upload your image inside the assets folder named:',
         div45Title: 'IV & V · Sacred Seal',
-        div45InnerTitle: 'Section IV & V',
-        div45InnerDesc: 'This menu is linked to the button surrounding IV and V. Whenever you want to add its Spanish and English images or table, we can plug them straight in.',
-        div45StatusChip: 'Coming soon · Ready to load'
+        div45Caption: 'Switch between Spain (ES) and United Kingdom (EN). Pinch, drag, or double-tap to inspect any detail.',
+        div45PlaceholderTitle: 'Sacred Seal IV & V Image (English)',
+        div45PlaceholderDesc: 'Upload your image inside the assets folder named:'
       }
     };
 
@@ -3681,7 +4213,14 @@
 
     let currentPortalView = 'hub';
     let divModalLang = 'es';
-    const divinityImageCache = { es: null, en: null };
+    const DIV_ASSET_NAMES = {
+      '123': { es: 'divinidad_123_es', en: 'divinidad_123_en' },
+      '45': { es: 'divinidad_45_es', en: 'divinidad_45_en' }
+    };
+    const divinityImageCache = {
+      '123': { es: null, en: null },
+      '45': { es: null, en: null }
+    };
 
     function handleDivBgLoaded(img) {
       img.classList.add('loaded');
@@ -3848,11 +4387,38 @@
       }
     }
 
+    function syncDivFsGate() {
+      const inDiv = document.body.classList.contains('view-divinidad');
+      const fsActive = Boolean(getFullscreenElement());
+      document.body.classList.toggle('div-fs-active', fsActive);
+
+      const locked = inDiv && !fsActive;
+      ['divinidadView', 'divModal123', 'divModal45'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.inert = locked;
+      });
+      if (!inDiv) {
+        const errEl = document.getElementById('divFsGateError');
+        if (errEl) errEl.hidden = true;
+      }
+    }
+
+    async function enterDivFullscreenRequired() {
+      const errEl = document.getElementById('divFsGateError');
+      if (errEl) errEl.hidden = true;
+      const { okFullscreen } = await enterDivinidadHorizontal();
+      if (!okFullscreen && !getFullscreenElement()) {
+        if (errEl) errEl.hidden = false;
+      }
+      syncDivFsGate();
+    }
+
     function handleFullscreenChange() {
       if (!getFullscreenElement()) {
         unlockScreenOrientation();
       }
       syncDivFsButton();
+      syncDivFsGate();
     }
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -3879,6 +4445,7 @@
         document.body.classList.add('view-hub');
         try { history.replaceState(null, '', '#menu'); } catch (_) {}
       }
+      syncDivFsGate();
       syncPortalTitle(view);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -3887,105 +4454,459 @@
       openPortalView('hub');
     }
 
-    function openDivModal(which) {
-      divModalLang = currentLang;
-      if (which === '123') {
-        resetDivZoom();
-        renderDivModal123();
-        document.getElementById('divModal123').classList.remove('hidden');
+    /* === MOTOR DE ZOOM INTERACTIVO (pinch 2 dedos, arrastre, doble toque, rueda, barra glass) === */
+    const DIV_ZOOM_MIN = 1;
+    const DIV_ZOOM_MAX = 4.5;
+    const divViewers = {
+      '123': { s: 1, tx: 0, ty: 0, fitW: 0, fitH: 0, img: null, pointers: new Map(), pinch: null, drag: null, lastTap: { t: 0, x: 0, y: 0 }, bound: false },
+      '45': { s: 1, tx: 0, ty: 0, fitW: 0, fitH: 0, img: null, pointers: new Map(), pinch: null, drag: null, lastTap: { t: 0, x: 0, y: 0 }, bound: false }
+    };
+
+    function getViewerEls(which) {
+      return {
+        shell: document.getElementById(`divViewerShell${which}`),
+        canvas: document.getElementById(`divPreviewStage${which}`),
+        hint: document.getElementById(`divZoomHint${which}`),
+        btnHead: document.getElementById(`divZoomBtn${which}`),
+        btnOut: document.getElementById(`divZoomOut${which}`),
+        btnIn: document.getElementById(`divZoomIn${which}`),
+        btnPct: document.getElementById(`divZoomPct${which}`),
+        btnReset: document.getElementById(`divZoomReset${which}`),
+        slider: document.getElementById(`divZoomSlider${which}`)
+      };
+    }
+
+    function clampNum(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function computeViewerFit(which) {
+      const v = divViewers[which];
+      const { canvas } = getViewerEls(which);
+      if (!canvas || !v.img || !v.img.naturalWidth || !v.img.naturalHeight) return false;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return false;
+      const pad = rect.height < 420 ? 10 : 18;
+      const availW = Math.max(40, rect.width - pad);
+      const availH = Math.max(40, rect.height - pad);
+      const ratio = v.img.naturalWidth / v.img.naturalHeight;
+      let fitW = availW;
+      let fitH = fitW / ratio;
+      if (fitH > availH) {
+        fitH = availH;
+        fitW = fitH * ratio;
+      }
+      v.fitW = fitW;
+      v.fitH = fitH;
+      v.img.style.width = `${fitW.toFixed(1)}px`;
+      v.img.style.height = `${fitH.toFixed(1)}px`;
+      return true;
+    }
+
+    function clampViewerPan(which, s, tx, ty) {
+      const v = divViewers[which];
+      const { canvas } = getViewerEls(which);
+      if (!canvas || s <= 1.005) return { tx: 0, ty: 0 };
+      const rect = canvas.getBoundingClientRect();
+      const padEdge = 16;
+      const maxTx = Math.max(0, (v.fitW * s - rect.width) / 2 + padEdge);
+      const maxTy = Math.max(0, (v.fitH * s - rect.height) / 2 + padEdge);
+      return {
+        tx: clampNum(tx, -maxTx, maxTx),
+        ty: clampNum(ty, -maxTy, maxTy)
+      };
+    }
+
+    function applyViewerTransform(which, smooth = false) {
+      const v = divViewers[which];
+      const els = getViewerEls(which);
+      if (!els.canvas) return;
+      const clamped = clampViewerPan(which, v.s, v.tx, v.ty);
+      v.tx = clamped.tx;
+      v.ty = clamped.ty;
+
+      if (v.img) {
+        els.canvas.classList.toggle('smooth-anim', smooth);
+        v.img.style.transform = `translate3d(calc(-50% + ${v.tx.toFixed(2)}px), calc(-50% + ${v.ty.toFixed(2)}px), 0) scale(${v.s.toFixed(4)})`;
+      }
+
+      const isZoomed = v.s > 1.02;
+      els.canvas.classList.toggle('is-zoomed', isZoomed);
+      const pct = Math.round(v.s * 100);
+      if (els.btnPct) {
+        els.btnPct.textContent = `${pct}%`;
+        els.btnPct.classList.toggle('lit', isZoomed);
+      }
+      if (els.btnHead) els.btnHead.classList.toggle('active', isZoomed);
+      if (els.btnReset) {
+        els.btnReset.classList.toggle('lit', isZoomed);
+        els.btnReset.disabled = !isZoomed;
+      }
+      if (els.btnOut) els.btnOut.disabled = v.s <= DIV_ZOOM_MIN + 0.01;
+      if (els.btnIn) els.btnIn.disabled = v.s >= DIV_ZOOM_MAX - 0.01;
+      if (els.slider) els.slider.value = v.s.toFixed(2);
+    }
+
+    function hideViewerHint(which) {
+      const { shell } = getViewerEls(which);
+      if (shell) shell.classList.add('hint-hidden');
+    }
+
+    function zoomViewerAround(which, newScale, focalX, focalY, smooth = false) {
+      const v = divViewers[which];
+      if (!v.img) return;
+      if (!v.fitW) computeViewerFit(which);
+      const oldS = v.s;
+      const targetS = clampNum(newScale, DIV_ZOOM_MIN, DIV_ZOOM_MAX);
+      if (targetS <= 1.01) {
+        v.s = 1;
+        v.tx = 0;
+        v.ty = 0;
       } else {
-        renderDivModal45();
-        document.getElementById('divModal45').classList.remove('hidden');
+        const imgX = (focalX - v.tx) / oldS;
+        const imgY = (focalY - v.ty) / oldS;
+        v.s = targetS;
+        v.tx = focalX - imgX * targetS;
+        v.ty = focalY - imgY * targetS;
+        hideViewerHint(which);
+      }
+      applyViewerTransform(which, smooth);
+    }
+
+    function stepDivZoom(which, delta) {
+      const v = divViewers[which];
+      if (!v.img) return;
+      zoomViewerAround(which, v.s + delta, 0, 0, true);
+    }
+
+    function setDivZoomFromSlider(which, val) {
+      const v = divViewers[which];
+      if (!v.img) return;
+      zoomViewerAround(which, parseFloat(val) || 1, 0, 0, false);
+    }
+
+    function toggleDivZoom(which) {
+      const v = divViewers[which];
+      if (!v.img) return;
+      const target = v.s > 1.25 ? 1 : 2.3;
+      zoomViewerAround(which, target, 0, 0, true);
+    }
+
+    function resetDivZoom(which, smooth = false) {
+      const v = divViewers[which];
+      v.s = 1;
+      v.tx = 0;
+      v.ty = 0;
+      v.pinch = null;
+      v.drag = null;
+      if (v.img) {
+        computeViewerFit(which);
+        applyViewerTransform(which, smooth);
+      } else {
+        const els = getViewerEls(which);
+        if (els.btnPct) { els.btnPct.textContent = '100%'; els.btnPct.classList.remove('lit'); }
+        if (els.btnHead) els.btnHead.classList.remove('active');
+        if (els.btnReset) { els.btnReset.classList.remove('lit'); els.btnReset.disabled = true; }
+        if (els.slider) els.slider.value = '1';
       }
     }
 
+    function bindDivZoomEvents(which) {
+      const v = divViewers[which];
+      if (v.bound) return;
+      const els = getViewerEls(which);
+      const canvas = els.canvas;
+      if (!canvas) return;
+      v.bound = true;
+
+      const getLocalPoint = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: clientX - rect.left - rect.width / 2,
+          y: clientY - rect.top - rect.height / 2
+        };
+      };
+
+      const startPinchIfTwo = () => {
+        const pts = Array.from(v.pointers.values());
+        if (pts.length !== 2) return;
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        const mid = getLocalPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
+        v.pinch = {
+          dist0: Math.max(10, Math.hypot(dx, dy)),
+          mid0: mid,
+          s0: v.s,
+          tx0: v.tx,
+          ty0: v.ty
+        };
+        v.drag = null;
+        canvas.classList.remove('smooth-anim');
+      };
+
+      canvas.addEventListener('pointerdown', e => {
+        if (!v.img) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.stopPropagation();
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        v.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (v.pointers.size === 2) {
+          startPinchIfTwo();
+        } else if (v.pointers.size === 1) {
+          v.drag = {
+            id: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            tx0: v.tx,
+            ty0: v.ty,
+            moved: false
+          };
+          canvas.classList.remove('smooth-anim');
+          if (v.s > 1.02) canvas.classList.add('is-dragging');
+        }
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!v.img || !v.pointers.has(e.pointerId)) return;
+        e.preventDefault();
+        v.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (v.pointers.size === 2 && v.pinch) {
+          const pts = Array.from(v.pointers.values());
+          const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+          const mid = getLocalPoint((pts[0].x + pts[1].x) / 2, (pts[0].y + pts[1].y) / 2);
+          const newS = clampNum(v.pinch.s0 * (dist / v.pinch.dist0), DIV_ZOOM_MIN, DIV_ZOOM_MAX);
+          const imgX = (v.pinch.mid0.x - v.pinch.tx0) / v.pinch.s0;
+          const imgY = (v.pinch.mid0.y - v.pinch.ty0) / v.pinch.s0;
+          v.s = newS;
+          v.tx = mid.x - imgX * newS;
+          v.ty = mid.y - imgY * newS;
+          hideViewerHint(which);
+          applyViewerTransform(which, false);
+        } else if (v.pointers.size === 1 && v.drag && v.drag.id === e.pointerId) {
+          const dx = e.clientX - v.drag.startX;
+          const dy = e.clientY - v.drag.startY;
+          if (Math.hypot(dx, dy) > 6) v.drag.moved = true;
+          if (v.s > 1.01 && v.drag.moved) {
+            v.tx = v.drag.tx0 + dx;
+            v.ty = v.drag.ty0 + dy;
+            hideViewerHint(which);
+            applyViewerTransform(which, false);
+          }
+        }
+      });
+
+      const endPointer = e => {
+        if (!v.pointers.has(e.pointerId)) return;
+        const wasTap = v.pointers.size === 1 && v.drag && v.drag.id === e.pointerId && !v.drag.moved && !v.pinch;
+        v.pointers.delete(e.pointerId);
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (v.pointers.size < 2) v.pinch = null;
+        if (v.pointers.size === 1) {
+          const [remId, remPt] = Array.from(v.pointers.entries())[0];
+          v.drag = { id: remId, startX: remPt.x, startY: remPt.y, tx0: v.tx, ty0: v.ty, moved: true };
+        } else {
+          v.drag = null;
+          canvas.classList.remove('is-dragging');
+        }
+
+        if (wasTap && v.img) {
+          const now = Date.now();
+          const dt = now - v.lastTap.t;
+          const dd = Math.hypot(e.clientX - v.lastTap.x, e.clientY - v.lastTap.y);
+          if (dt > 0 && dt < 320 && dd < 32) {
+            v.lastTap = { t: 0, x: 0, y: 0 };
+            const pt = getLocalPoint(e.clientX, e.clientY);
+            const target = v.s > 1.3 ? 1 : 2.35;
+            zoomViewerAround(which, target, pt.x, pt.y, true);
+          } else {
+            v.lastTap = { t: now, x: e.clientX, y: e.clientY };
+          }
+        }
+      };
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      // Respaldo extra para WebKit / navegadores móviles que intercepten touchmove
+      canvas.addEventListener('touchmove', e => {
+        if (!v.img) return;
+        if (e.touches.length >= 2 || v.s > 1.01) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Zoom con rueda de mouse centrado en el cursor
+      canvas.addEventListener('wheel', e => {
+        if (!v.img) return;
+        e.preventDefault();
+        const pt = getLocalPoint(e.clientX, e.clientY);
+        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+        zoomViewerAround(which, v.s * factor, pt.x, pt.y, false);
+      }, { passive: false });
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          if (v.img && !canvas.closest('.hidden')) {
+            computeViewerFit(which);
+            applyViewerTransform(which, false);
+          }
+        }).observe(canvas);
+      }
+    }
+
+    function refitVisibleDivViewers() {
+      ['123', '45'].forEach(which => {
+        const modal = document.getElementById(`divModal${which}`);
+        if (modal && !modal.classList.contains('hidden') && divViewers[which].img) {
+          computeViewerFit(which);
+          applyViewerTransform(which, false);
+        }
+      });
+    }
+
+    window.addEventListener('resize', refitVisibleDivViewers);
+    window.addEventListener('orientationchange', () => setTimeout(refitVisibleDivViewers, 160));
+
+    function openDivModal(which) {
+      divModalLang = currentLang;
+      bindDivZoomEvents(which);
+      const modal = document.getElementById(`divModal${which}`);
+      if (modal) modal.classList.remove('hidden');
+      renderDivModal(which);
+      requestAnimationFrame(() => {
+        computeViewerFit(which);
+        applyViewerTransform(which, false);
+      });
+    }
+
     function closeDivModal(which) {
-      const id = which === '123' ? 'divModal123' : 'divModal45';
-      const el = document.getElementById(id);
+      const el = document.getElementById(`divModal${which}`);
       if (el) el.classList.add('hidden');
-      if (which === '123') resetDivZoom();
+      resetDivZoom(which, false);
     }
 
     function setDivModalLang(lang) {
       divModalLang = lang;
-      resetDivZoom();
-      renderDivModal123();
-      renderDivModal45();
+      ['123', '45'].forEach(which => {
+        const modal = document.getElementById(`divModal${which}`);
+        if (modal && !modal.classList.contains('hidden')) {
+          renderDivModal(which);
+        } else {
+          // Actualizar también textos de cabecera por si se abre luego
+          const btnEs = document.getElementById(`div${which}BtnEs`);
+          const btnEn = document.getElementById(`div${which}BtnEn`);
+          if (btnEs) btnEs.classList.toggle('active', lang === 'es');
+          if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+        }
+      });
     }
 
-    function toggleDivZoom() {
-      const stage = document.getElementById('divPreviewStage123');
-      const btn = document.getElementById('divZoomBtn123');
-      if (!stage || !stage.querySelector('img')) return;
-      const zoomed = stage.classList.toggle('is-zoomed');
-      if (btn) btn.classList.toggle('active', zoomed);
-    }
+    function renderDivModal(which) {
+      const t = I18N[divModalLang] || I18N.es;
+      const is123 = which === '123';
+      const els = getViewerEls(which);
+      const v = divViewers[which];
+      const reqLang = divModalLang;
+      const baseName = DIV_ASSET_NAMES[which][reqLang];
+      const jpgPath = `assets/${baseName}.jpg`;
+      const pngPath = `assets/${baseName}.png`;
 
-    function resetDivZoom() {
-      const stage = document.getElementById('divPreviewStage123');
-      const btn = document.getElementById('divZoomBtn123');
-      if (stage) stage.classList.remove('is-zoomed');
-      if (btn) btn.classList.remove('active');
-    }
+      document.getElementById(`div${which}BtnEs`).classList.toggle('active', divModalLang === 'es');
+      document.getElementById(`div${which}BtnEn`).classList.toggle('active', divModalLang === 'en');
+      document.getElementById(`divModal${which}Title`).textContent = is123 ? t.div123Title : t.div45Title;
+      document.getElementById(`divModal${which}Caption`).textContent = is123 ? t.div123Caption : t.div45Caption;
+      if (els.hint) els.hint.textContent = t.divZoomHint;
+      if (els.shell) els.shell.classList.remove('hint-hidden');
 
-    function renderDivModal123() {
-      const t = I18N[divModalLang];
-      document.getElementById('div123BtnEs').classList.toggle('active', divModalLang === 'es');
-      document.getElementById('div123BtnEn').classList.toggle('active', divModalLang === 'en');
-      document.getElementById('divModal123Title').textContent = t.div123Title;
-      document.getElementById('divModal123Caption').textContent = t.div123Caption;
+      const canvas = els.canvas;
+      canvas.innerHTML = '';
+      canvas.classList.remove('has-placeholder', 'is-dragging', 'is-zoomed', 'smooth-anim');
+      v.img = null;
+      v.s = 1;
+      v.tx = 0;
+      v.ty = 0;
+      v.fitW = 0;
+      v.fitH = 0;
+      v.pointers.clear();
+      v.pinch = null;
+      v.drag = null;
 
-      const stage = document.getElementById('divPreviewStage123');
-      const jpgPath = divModalLang === 'es' ? 'assets/divinidad_123_es.jpg' : 'assets/divinidad_123_en.jpg';
-      const pngPath = divModalLang === 'es' ? 'assets/divinidad_123_es.png' : 'assets/divinidad_123_en.png';
+      const mountLoadedImage = (imgEl) => {
+        imgEl.className = 'div-zoom-img';
+        imgEl.alt = is123 ? t.div123Title : t.div45Title;
+        imgEl.draggable = false;
+        canvas.innerHTML = '';
+        canvas.classList.remove('has-placeholder');
+        if (els.shell) els.shell.classList.remove('no-image');
+        canvas.appendChild(imgEl);
+        v.img = imgEl;
+        const doFit = () => {
+          computeViewerFit(which);
+          applyViewerTransform(which, false);
+        };
+        if (!imgEl.naturalWidth) {
+          imgEl.addEventListener('load', doFit, { once: true });
+        }
+        requestAnimationFrame(doFit);
+      };
 
-      stage.innerHTML = '';
-
-      if (divinityImageCache[divModalLang]) {
-        const cachedImg = divinityImageCache[divModalLang].cloneNode(true);
-        cachedImg.alt = t.div123Title;
-        cachedImg.onclick = toggleDivZoom;
-        stage.appendChild(cachedImg);
+      const cached = divinityImageCache[which][reqLang];
+      if (cached) {
+        const clone = cached.cloneNode(true);
+        mountLoadedImage(clone);
         return;
       }
 
+      if (els.shell) els.shell.classList.add('no-image');
       const img = document.createElement('img');
-      img.alt = t.div123Title;
       img.decoding = 'sync';
-      img.onclick = toggleDivZoom;
+      try { img.fetchPriority = 'high'; } catch (_) {}
 
       let triedPng = false;
       img.onload = function () {
-        divinityImageCache[divModalLang] = img;
+        divinityImageCache[which][reqLang] = img;
+        // Evitar sobrescribir si el usuario cambió rápido de idioma mientras cargaba
+        if (divModalLang === reqLang) {
+          mountLoadedImage(img);
+        }
       };
       img.onerror = function () {
         if (!triedPng) {
           triedPng = true;
           img.src = pngPath;
         } else {
-          stage.innerHTML = `
+          v.img = null;
+          if (els.shell) els.shell.classList.add('no-image');
+          canvas.classList.add('has-placeholder');
+          canvas.innerHTML = `
             <div class="help-placeholder-box">
-              <h4>${t.div123PlaceholderTitle}</h4>
-              <p>${t.div123PlaceholderDesc}</p>
+              <h4>${is123 ? t.div123PlaceholderTitle : t.div45PlaceholderTitle}</h4>
+              <p>${is123 ? t.div123PlaceholderDesc : t.div45PlaceholderDesc}</p>
               <div class="help-file-chip">${jpgPath} / ${pngPath}</div>
+              <div class="div-priority-chip">⚡ ${t.divPriorityChip}</div>
             </div>
           `;
         }
       };
 
       img.src = jpgPath;
-      stage.appendChild(img);
     }
 
-    function renderDivModal45() {
-      const t = I18N[divModalLang];
-      document.getElementById('div45BtnEs').classList.toggle('active', divModalLang === 'es');
-      document.getElementById('div45BtnEn').classList.toggle('active', divModalLang === 'en');
-      document.getElementById('divModal45Title').textContent = t.div45Title;
-      document.getElementById('div45InnerTitle').textContent = t.div45InnerTitle;
-      document.getElementById('div45InnerDesc').textContent = t.div45InnerDesc;
-      document.getElementById('div45StatusChip').textContent = t.div45StatusChip;
-    }
+    document.addEventListener('keydown', e => {
+      if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '0') {
+        const openWhich = ['123', '45'].find(w => {
+          const m = document.getElementById(`divModal${w}`);
+          return m && !m.classList.contains('hidden') && divViewers[w].img;
+        });
+        if (!openWhich) return;
+        if (e.key === '+' || e.key === '=') stepDivZoom(openWhich, 0.45);
+        else if (e.key === '-') stepDivZoom(openWhich, -0.45);
+        else if (e.key === '0') resetDivZoom(openWhich, true);
+      }
+    });
 
     function applyHashView() {
       const h = (location.hash || '').replace('#', '').toLowerCase();
@@ -4235,35 +5156,42 @@
         });
       };
 
-      // Precarga inmediata del fondo y las dos imágenes (ES / EN) de Divinidad I, II y III
+      // Precarga prioritaria del fondo y de las imágenes ES / EN de I–III y IV–V
       const prewarmDivinityAssets = () => {
         const divBg = document.getElementById('divBgImage');
         if (divBg && divBg.complete && divBg.naturalWidth > 0) {
           handleDivBgLoaded(divBg);
         }
 
-        ['es', 'en'].forEach(lang => {
-          if (divinityImageCache[lang]) return;
-          const jpgSrc = `assets/divinidad_123_${lang}.jpg`;
-          const pngSrc = `assets/divinidad_123_${lang}.png`;
-          const probe = new Image();
-          probe.decoding = 'sync';
-          let triedPng = false;
+        const langOrder = currentLang === 'en' ? ['en', 'es'] : ['es', 'en'];
+        ['123', '45'].forEach(which => {
+          langOrder.forEach(lang => {
+            if (divinityImageCache[which][lang]) return;
+            const baseName = DIV_ASSET_NAMES[which][lang];
+            const jpgSrc = `assets/${baseName}.jpg`;
+            const pngSrc = `assets/${baseName}.png`;
+            const probe = new Image();
+            probe.decoding = 'sync';
+            try { probe.fetchPriority = 'high'; } catch (_) {}
+            let triedPng = false;
 
-          probe.onload = () => {
-            if (probe.decode) {
-              probe.decode().then(() => { divinityImageCache[lang] = probe; }).catch(() => { divinityImageCache[lang] = probe; });
-            } else {
-              divinityImageCache[lang] = probe;
-            }
-          };
-          probe.onerror = () => {
-            if (!triedPng) {
-              triedPng = true;
-              probe.src = pngSrc;
-            }
-          };
-          probe.src = jpgSrc;
+            probe.onload = () => {
+              if (probe.decode) {
+                probe.decode()
+                  .then(() => { divinityImageCache[which][lang] = probe; })
+                  .catch(() => { divinityImageCache[which][lang] = probe; });
+              } else {
+                divinityImageCache[which][lang] = probe;
+              }
+            };
+            probe.onerror = () => {
+              if (!triedPng) {
+                triedPng = true;
+                probe.src = pngSrc;
+              }
+            };
+            probe.src = jpgSrc;
+          });
         });
       };
 
@@ -4304,9 +5232,13 @@
           'assets/divinidad_123_es.jpg',
           'assets/divinidad_123_en.jpg',
           'assets/divinidad_123_es.png',
-          'assets/divinidad_123_en.png'
+          'assets/divinidad_123_en.png',
+          'assets/divinidad_45_es.jpg',
+          'assets/divinidad_45_en.jpg',
+          'assets/divinidad_45_es.png',
+          'assets/divinidad_45_en.png'
         ];
-        caches.open('endless-arena-assets-v3').then(cache => {
+        caches.open('endless-arena-assets-v4').then(cache => {
           assetsToCache.forEach(url => {
             cache.match(url).then(match => {
               if (!match) {
