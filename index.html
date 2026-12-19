@@ -2387,13 +2387,15 @@
     /* === BLOQUEO OBLIGATORIO DE PANTALLA COMPLETA EN #divinidad === */
     #divinidadView,
     #divModal123,
-    #divModal45 {
+    #divModal45,
+    #divModalTotal {
       transition: filter 0.32s ease;
     }
 
     body.view-divinidad:not(.div-fs-active) #divinidadView,
     body.view-divinidad:not(.div-fs-active) #divModal123,
-    body.view-divinidad:not(.div-fs-active) #divModal45 {
+    body.view-divinidad:not(.div-fs-active) #divModal45,
+    body.view-divinidad:not(.div-fs-active) #divModalTotal {
       filter: blur(18px) brightness(0.42) saturate(0.85);
       pointer-events: none !important;
       user-select: none !important;
@@ -2975,8 +2977,260 @@
     body.custom-cursor-active .div-float-btn,
     body.custom-cursor-active .div-flag-btn,
     body.custom-cursor-active .div-zoom-btn,
-    body.custom-cursor-active .div-rotate-hint {
+    body.custom-cursor-active .div-rotate-hint,
+    body.custom-cursor-active .div-total-btn {
       cursor: var(--active-pointer, pointer);
+    }
+
+    /* === BOTÓN "TOTAL" ABAJO DEL HÉROE (anclado a 2400×1080) === */
+    .div-total-btn {
+      position: absolute;
+      left: 41.2%;
+      top: 89.8%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45em;
+      padding: 0.48em 1.35em;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 190, 107, 0.72);
+      background: linear-gradient(160deg, rgba(16, 26, 40, 0.86), rgba(8, 13, 24, 0.94));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f8efcf;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(9.5px, min(1.25vw, 2.25vh), 15px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.62),
+        0 0 18px rgba(229, 190, 107, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      animation: totalBtnBreath 3s ease-in-out infinite;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease, color 0.2s ease;
+    }
+
+    @keyframes totalBtnBreath {
+      0%, 100% {
+        box-shadow:
+          0 8px 24px rgba(0, 0, 0, 0.62),
+          0 0 14px rgba(229, 190, 107, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      50% {
+        box-shadow:
+          0 8px 26px rgba(0, 0, 0, 0.68),
+          0 0 24px rgba(56, 226, 255, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    .div-total-btn:hover,
+    .div-total-btn:focus-visible {
+      outline: none;
+      border-color: var(--cyan);
+      color: #ffffff;
+      transform: translate(-50%, -50%) translateY(-2px) scale(1.04);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.7),
+        0 0 26px rgba(56, 226, 255, 0.5);
+      animation: none;
+    }
+
+    .div-total-btn:active {
+      transform: translate(-50%, -50%) scale(0.97);
+    }
+
+    .div-total-dot {
+      width: 0.42em;
+      height: 0.42em;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+      box-shadow: 0 0 8px var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* === MODAL ELEGANTE Y MINIMALISTA: RESUMEN GLOBAL (TOTAL) === */
+    #divModalTotal {
+      z-index: 9650;
+      padding:
+        max(0.85rem, env(safe-area-inset-top))
+        max(0.95rem, env(safe-area-inset-right))
+        max(0.85rem, env(safe-area-inset-bottom))
+        max(0.95rem, env(safe-area-inset-left));
+    }
+
+    .div-total-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: calc(100vh - 1.7rem);
+      max-height: calc(100dvh - 1.7rem);
+      overflow-y: auto;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 226, 255, 0.08), transparent 52%),
+        linear-gradient(170deg, #14222b 0%, #0d1720 65%, #091118 100%);
+      border: 1px solid rgba(194, 184, 151, 0.55);
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(56, 226, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .div-total-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), #c2b897, var(--cyan), transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .div-total-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid rgba(194, 184, 151, 0.22);
+      background: rgba(7, 13, 20, 0.6);
+      flex-wrap: wrap;
+    }
+
+    .div-total-body {
+      padding: 1.5rem 1.45rem 1.55rem;
+    }
+
+    .div-total-heading {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.2vw, 1.28rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #d6cba6;
+      margin-bottom: 0.5rem;
+    }
+
+    .div-total-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .div-total-divider::before,
+    .div-total-divider::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      max-width: 140px;
+      background: linear-gradient(90deg, transparent, rgba(194, 184, 151, 0.45), transparent);
+    }
+
+    .div-total-divider span {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      border: 1px solid #d6cba6;
+      background: rgba(56, 226, 255, 0.35);
+    }
+
+    .div-total-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .div-total-row {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 14px;
+      background: rgba(8, 16, 24, 0.58);
+      border: 1px solid rgba(56, 226, 255, 0.14);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .div-total-row:hover {
+      border-color: rgba(194, 184, 151, 0.4);
+      background: rgba(12, 22, 32, 0.75);
+    }
+
+    .div-total-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 226, 255, 0.15), rgba(6, 12, 19, 0.95));
+      border: 1px solid rgba(194, 184, 151, 0.32);
+    }
+
+    .div-total-icon svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .div-total-text {
+      font-size: clamp(0.88rem, 1.8vw, 0.98rem);
+      line-height: 1.45;
+      color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .div-total-accent {
+      color: #e06c65;
+      font-weight: 700;
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      .div-total-card {
+        max-width: 640px;
+        max-height: calc(100vh - 0.9rem);
+        max-height: calc(100dvh - 0.9rem);
+      }
+      .div-total-head {
+        padding: 0.45rem 0.85rem;
+      }
+      .div-total-body {
+        padding: 0.8rem 1rem 0.9rem;
+      }
+      .div-total-divider {
+        margin-bottom: 0.7rem;
+      }
+      .div-total-list {
+        gap: 0.48rem;
+      }
+      .div-total-row {
+        padding: 0.55rem 0.8rem;
+        gap: 0.75rem;
+      }
+      .div-total-icon {
+        width: 32px;
+        height: 32px;
+      }
+      .div-total-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .div-total-text {
+        font-size: 0.84rem;
+      }
     }
 
     footer {
@@ -3695,6 +3949,12 @@
           </g>
         </a>
       </svg>
+
+      <!-- Botón TOTAL centrado debajo del héroe -->
+      <button type="button" id="divTotalBtn" class="div-total-btn" onclick="openDivTotalModal()" aria-label="Ver resumen total de las 5 etapas">
+        <span class="div-total-dot" aria-hidden="true"></span>
+        <span>TOTAL</span>
+      </button>
     </div>
 
     <!-- Aviso interactivo en celulares verticales: activa horizontal + pantalla completa -->
@@ -3764,13 +4024,13 @@
     </div>
   </div>
 
-  <!-- MENÚ / MODAL 2: IV y V · SELLO SAGRADO (VISOR CON ZOOM INTERACTIVO ES / UK) -->
+  <!-- MENÚ / MODAL 2: IV y V (VISOR CON ZOOM INTERACTIVO ES / UK) -->
   <div id="divModal45" class="help-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="divModal45Title" onclick="if(event.target === this) closeDivModal('45')">
     <div class="help-modal-card div-modal-card">
       <div class="help-modal-head">
         <div class="help-modal-title-wrap">
           <span class="div-modal-badge">IV · V</span>
-          <h3 class="help-modal-title" id="divModal45Title">IV y V · Sello sagrado</h3>
+          <h3 class="help-modal-title" id="divModal45Title">IV y V</h3>
         </div>
         <div class="help-modal-actions">
           <div class="div-flag-switch" role="group" aria-label="Idioma / Language">
@@ -3821,6 +4081,92 @@
         <p class="help-modal-caption" id="divModal45Caption">
           Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.
         </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENÚ / MODAL 3: RESUMEN GLOBAL (TOTAL 5 ETAPAS · ES / EN) -->
+  <div id="divModalTotal" class="help-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="divTotalHeading" onclick="if(event.target === this) closeDivTotalModal()">
+    <div class="div-total-card">
+      <div class="div-total-head">
+        <div class="help-modal-title-wrap">
+          <span class="div-modal-badge">TOTAL</span>
+        </div>
+        <div class="help-modal-actions">
+          <div class="div-flag-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="div-flag-btn active" id="divTotalBtnEs" onclick="setDivTotalLang('es')" title="Español (España)">
+              <span class="flag-badge">
+                <svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="28" height="20" fill="#AA151B"/>
+                  <rect y="5" width="28" height="10" fill="#F1BF00"/>
+                  <rect x="6" y="7.5" width="3" height="5" rx="0.8" fill="#AA151B"/>
+                </svg>
+              </span>
+              <span>ES</span>
+            </button>
+            <button type="button" class="div-flag-btn" id="divTotalBtnEn" onclick="setDivTotalLang('en')" title="English (United Kingdom)">
+              <span class="flag-badge">
+                <svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <clipPath id="ukDiagClipTotal">
+                      <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/>
+                    </clipPath>
+                  </defs>
+                  <rect width="60" height="30" fill="#012169"/>
+                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/>
+                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4" clip-path="url(#ukDiagClipTotal)"/>
+                  <path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/>
+                  <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
+                </svg>
+              </span>
+              <span>EN</span>
+            </button>
+          </div>
+          <button type="button" class="help-modal-close" onclick="closeDivTotalModal()" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <div class="div-total-body">
+        <h3 class="div-total-heading" id="divTotalHeading">RESUMEN GLOBAL (5 ETAPAS)</h3>
+        <div class="div-total-divider" aria-hidden="true"><span></span></div>
+        <ul class="div-total-list">
+          <li class="div-total-row">
+            <span class="div-total-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20L19 5M15 4h5v5" stroke="#e2e8f0" stroke-width="2"/>
+                <path d="M20 20L5 5M9 4H4v5" stroke="#c2b897" stroke-width="2"/>
+                <path d="M7 14l3 3M17 14l-3 3" stroke="#94a3b8" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <p class="div-total-text" id="divTotalLine1">
+              <span class="div-total-accent">Poder Total</span> ganado por todas las 5 etapas de mejora de un solo Héroe, alcanza ≈ 933 354.
+            </p>
+          </li>
+          <li class="div-total-row">
+            <span class="div-total-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round">
+                <polygon points="12,2.5 18.5,11 12,15.5 5.5,11" fill="#2563eb" stroke="#93c5fd" stroke-width="1.2"/>
+                <path d="M4 13.5h16l-1.5 5.5H5.5L4 13.5Z" fill="#b48a34" stroke="#f7df99" stroke-width="1.2"/>
+                <circle cx="12" cy="16.2" r="1.4" fill="#38e2ff"/>
+              </svg>
+            </span>
+            <p class="div-total-text" id="divTotalLine2">
+              <span class="div-total-accent">12 817 000</span> – se requieren Divinidades Perdidas por las 5 etapas de un solo Héroe.
+            </p>
+          </li>
+          <li class="div-total-row">
+            <span class="div-total-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linejoin="round">
+                <polygon points="12,2 17,9 12,21 7,9" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1.2"/>
+                <polygon points="6.5,8 9.5,12 7.5,18.5 3.5,13" fill="#2563eb" stroke="#bfdbfe" stroke-width="1"/>
+                <polygon points="17.5,8 20.5,13 16.5,18.5 14.5,12" fill="#3b82f6" stroke="#bfdbfe" stroke-width="1"/>
+              </svg>
+            </span>
+            <p class="div-total-text" id="divTotalLine3">
+              <span class="div-total-accent">4 855</span> – se requieren Núcleos de Divinidad por las 5 etapas de un solo Héroe.
+            </p>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
@@ -3969,9 +4315,9 @@
         div123Caption: 'Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.',
         div123PlaceholderTitle: 'Imagen de Divinidad I, II y III (Español)',
         div123PlaceholderDesc: 'Sube tu imagen dentro de la carpeta assets con el nombre:',
-        div45Title: 'IV y V · Sello sagrado',
+        div45Title: 'IV y V',
         div45Caption: 'Cambia entre España (ES) y Reino Unido (EN). Pellizca, desliza o haz doble toque para acercar cualquier detalle.',
-        div45PlaceholderTitle: 'Imagen de Sello sagrado IV y V (Español)',
+        div45PlaceholderTitle: 'Imagen de IV y V (Español)',
         div45PlaceholderDesc: 'Sube tu imagen dentro de la carpeta assets con el nombre:'
       },
       en: {
@@ -4067,9 +4413,9 @@
         div123Caption: 'Switch between Spain (ES) and United Kingdom (EN). Pinch, drag, or double-tap to inspect any detail.',
         div123PlaceholderTitle: 'Divinity I, II & III Image (English)',
         div123PlaceholderDesc: 'Upload your image inside the assets folder named:',
-        div45Title: 'IV & V · Sacred Seal',
+        div45Title: 'IV & V',
         div45Caption: 'Switch between Spain (ES) and United Kingdom (EN). Pinch, drag, or double-tap to inspect any detail.',
-        div45PlaceholderTitle: 'Sacred Seal IV & V Image (English)',
+        div45PlaceholderTitle: 'IV & V Image (English)',
         div45PlaceholderDesc: 'Upload your image inside the assets folder named:'
       }
     };
@@ -4159,6 +4505,7 @@
         closeGearHelpModal();
         closeDivModal('123');
         closeDivModal('45');
+        closeDivTotalModal();
       }
     });
 
@@ -4393,7 +4740,7 @@
       document.body.classList.toggle('div-fs-active', fsActive);
 
       const locked = inDiv && !fsActive;
-      ['divinidadView', 'divModal123', 'divModal45'].forEach(id => {
+      ['divinidadView', 'divModal123', 'divModal45', 'divModalTotal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.inert = locked;
       });
@@ -4428,6 +4775,7 @@
       closeGearHelpModal();
       closeDivModal('123');
       closeDivModal('45');
+      closeDivTotalModal();
       if (view !== 'divinidad') {
         exitDivinidadHorizontal();
       }
@@ -4786,6 +5134,51 @@
       const el = document.getElementById(`divModal${which}`);
       if (el) el.classList.add('hidden');
       resetDivZoom(which, false);
+    }
+
+    let divTotalLang = 'es';
+    const DIV_TOTAL_COPY = {
+      es: {
+        title: 'RESUMEN GLOBAL (5 ETAPAS)',
+        line1: '<span class="div-total-accent">Poder Total</span> ganado por todas las 5 etapas de mejora de un solo Héroe, alcanza ≈ 933 354.',
+        line2: '<span class="div-total-accent">12 817 000</span> – se requieren Divinidades Perdidas por las 5 etapas de un solo Héroe.',
+        line3: '<span class="div-total-accent">4 855</span> – se requieren Núcleos de Divinidad por las 5 etapas de un solo Héroe.'
+      },
+      en: {
+        title: 'GLOBAL SUMMARY (5 STAGES)',
+        line1: '<span class="div-total-accent">Total Power</span> gained from all 5 upgrade stages of a single Hero reaches ≈ 933 354.',
+        line2: '<span class="div-total-accent">12 817 000</span> – Lost Divinities required for all 5 stages of a single Hero.',
+        line3: '<span class="div-total-accent">4 855</span> – Divinity Cores required for all 5 stages of a single Hero.'
+      }
+    };
+
+    function openDivTotalModal() {
+      divTotalLang = currentLang;
+      renderDivTotalModal();
+      const modal = document.getElementById('divModalTotal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDivTotalModal() {
+      const modal = document.getElementById('divModalTotal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function setDivTotalLang(lang) {
+      divTotalLang = lang;
+      renderDivTotalModal();
+    }
+
+    function renderDivTotalModal() {
+      const copy = DIV_TOTAL_COPY[divTotalLang] || DIV_TOTAL_COPY.es;
+      const btnEs = document.getElementById('divTotalBtnEs');
+      const btnEn = document.getElementById('divTotalBtnEn');
+      if (btnEs) btnEs.classList.toggle('active', divTotalLang === 'es');
+      if (btnEn) btnEn.classList.toggle('active', divTotalLang === 'en');
+      document.getElementById('divTotalHeading').textContent = copy.title;
+      document.getElementById('divTotalLine1').innerHTML = copy.line1;
+      document.getElementById('divTotalLine2').innerHTML = copy.line2;
+      document.getElementById('divTotalLine3').innerHTML = copy.line3;
     }
 
     function setDivModalLang(lang) {
